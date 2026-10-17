@@ -1,0 +1,36 @@
+{
+  "board": {
+    "design_settings": {
+      "rules": {
+        "min_track_width": 0.1,
+        "min_clearance": 0.1,
+        "min_via_diameter": 0.4,
+        "min_through_hole_diameter": 0.2
+      }
+    }
+  },
+  "meta": {
+    "filename": "16mb_cd32x.kicad_pro",
+    "version": 3
+  },
+  "net_settings": {
+    "classes": [
+      {
+        "name": "Default",
+        "clearance": 0.1,
+        "track_width": 0.15,
+        "via_diameter": 0.45,
+        "via_drill": 0.2
+      }
+    ],
+    "meta": {
+      "version": 4
+    }
+  },
+  "sheets": [
+    [
+      "8bb4b3ce-7f03-5c91-904c-ad7154b8a852",
+      "Root"
+    ]
+  ]
+}

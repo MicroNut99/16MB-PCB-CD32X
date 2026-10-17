@@ -1,0 +1,1548 @@
+(kicad_symbol_lib (version 20241209) (generator "kicad_symbol_editor") (generator_version "9.0")
+(symbol "BATTERY" (pin_names (offset 1.016)) (exclude_from_sim no) (in_bom yes) (on_board yes)
+(property "Reference" "BT" (at 0 5.08 0) (effects (font (size 1.27 1.27))))
+(property "Value" "BATTERY" (at 0 -5.08 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "Battery:BatteryHolder_Keystone_1058_1x2032" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "coin cell (as v01)" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "BATTERY_0_1" (rectangle (start -2.54 3.81) (end 2.54 -3.81) (stroke (width 0.254) (type default)) (fill (type background))))
+(symbol "BATTERY_1_1"
+(pin passive line (at 5.08 1.27 180) (length 2.54) (name "+" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+(pin passive line (at 5.08 -1.27 180) (length 2.54) (name "-" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+)
+(embedded_fonts no))
+(symbol "C" (pin_names (offset 1.016)) (exclude_from_sim no) (in_bom yes) (on_board yes)
+(property "Reference" "C" (at 0 3.81 0) (effects (font (size 1.27 1.27))))
+(property "Value" "C" (at 0 -3.81 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "capacitor" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "C_0_1" (rectangle (start -2.54 2.54) (end 2.54 -2.54) (stroke (width 0.254) (type default)) (fill (type background))))
+(symbol "C_1_1"
+(pin passive line (at -5.08 0 0) (length 2.54) (name "1" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+(pin passive line (at 5.08 0 180) (length 2.54) (name "2" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+)
+(embedded_fonts no))
+(symbol "CY62187EV30" (pin_names (offset 1.016)) (exclude_from_sim no) (in_bom yes) (on_board yes)
+(property "Reference" "U" (at 0 38.1 0) (effects (font (size 1.27 1.27))))
+(property "Value" "CY62187EV30" (at 0 -38.1 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "16MB_CD32X:FBGA-48_8x9.5mm_6x8_P0.75mm" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "64 Mbit (4M x 16) SRAM, 2.2-3.6 V, 48-ball FBGA" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "CY62187EV30_0_1" (rectangle (start -7.62 36.83) (end 7.62 -36.83) (stroke (width 0.254) (type default)) (fill (type background))))
+(symbol "CY62187EV30_1_1"
+(pin input line (at -10.16 -26.67 0) (length 2.54) (name "~{BLE}" (effects (font (size 1.27 1.27)))) (number "A1" (effects (font (size 1.27 1.27)))))
+(pin input line (at -10.16 -31.75 0) (length 2.54) (name "~{OE}" (effects (font (size 1.27 1.27)))) (number "A2" (effects (font (size 1.27 1.27)))))
+(pin input line (at -10.16 34.29 0) (length 2.54) (name "A0" (effects (font (size 1.27 1.27)))) (number "A3" (effects (font (size 1.27 1.27)))))
+(pin input line (at -10.16 31.75 0) (length 2.54) (name "A1" (effects (font (size 1.27 1.27)))) (number "A4" (effects (font (size 1.27 1.27)))))
+(pin input line (at -10.16 29.21 0) (length 2.54) (name "A2" (effects (font (size 1.27 1.27)))) (number "A5" (effects (font (size 1.27 1.27)))))
+(pin input line (at -10.16 -21.59 0) (length 2.54) (name "CE2" (effects (font (size 1.27 1.27)))) (number "A6" (effects (font (size 1.27 1.27)))))
+(pin bidirectional line (at 10.16 13.97 180) (length 2.54) (name "IO8" (effects (font (size 1.27 1.27)))) (number "B1" (effects (font (size 1.27 1.27)))))
+(pin input line (at -10.16 -24.13 0) (length 2.54) (name "~{BHE}" (effects (font (size 1.27 1.27)))) (number "B2" (effects (font (size 1.27 1.27)))))
+(pin input line (at -10.16 26.67 0) (length 2.54) (name "A3" (effects (font (size 1.27 1.27)))) (number "B3" (effects (font (size 1.27 1.27)))))
+(pin input line (at -10.16 24.13 0) (length 2.54) (name "A4" (effects (font (size 1.27 1.27)))) (number "B4" (effects (font (size 1.27 1.27)))))
+(pin input line (at -10.16 -29.21 0) (length 2.54) (name "~{CE1}" (effects (font (size 1.27 1.27)))) (number "B5" (effects (font (size 1.27 1.27)))))
+(pin bidirectional line (at 10.16 34.29 180) (length 2.54) (name "IO0" (effects (font (size 1.27 1.27)))) (number "B6" (effects (font (size 1.27 1.27)))))
+(pin bidirectional line (at 10.16 11.43 180) (length 2.54) (name "IO9" (effects (font (size 1.27 1.27)))) (number "C1" (effects (font (size 1.27 1.27)))))
+(pin bidirectional line (at 10.16 8.89 180) (length 2.54) (name "IO10" (effects (font (size 1.27 1.27)))) (number "C2" (effects (font (size 1.27 1.27)))))
+(pin input line (at -10.16 21.59 0) (length 2.54) (name "A5" (effects (font (size 1.27 1.27)))) (number "C3" (effects (font (size 1.27 1.27)))))
+(pin input line (at -10.16 19.05 0) (length 2.54) (name "A6" (effects (font (size 1.27 1.27)))) (number "C4" (effects (font (size 1.27 1.27)))))
+(pin bidirectional line (at 10.16 31.75 180) (length 2.54) (name "IO1" (effects (font (size 1.27 1.27)))) (number "C5" (effects (font (size 1.27 1.27)))))
+(pin bidirectional line (at 10.16 29.21 180) (length 2.54) (name "IO2" (effects (font (size 1.27 1.27)))) (number "C6" (effects (font (size 1.27 1.27)))))
+(pin power_in line (at 10.16 -11.43 180) (length 2.54) (name "VSS" (effects (font (size 1.27 1.27)))) (number "D1" (effects (font (size 1.27 1.27)))))
+(pin bidirectional line (at 10.16 6.35 180) (length 2.54) (name "IO11" (effects (font (size 1.27 1.27)))) (number "D2" (effects (font (size 1.27 1.27)))))
+(pin input line (at -10.16 -8.89 0) (length 2.54) (name "A17" (effects (font (size 1.27 1.27)))) (number "D3" (effects (font (size 1.27 1.27)))))
+(pin input line (at -10.16 16.51 0) (length 2.54) (name "A7" (effects (font (size 1.27 1.27)))) (number "D4" (effects (font (size 1.27 1.27)))))
+(pin bidirectional line (at 10.16 26.67 180) (length 2.54) (name "IO3" (effects (font (size 1.27 1.27)))) (number "D5" (effects (font (size 1.27 1.27)))))
+(pin power_in line (at 10.16 -6.35 180) (length 2.54) (name "VCC" (effects (font (size 1.27 1.27)))) (number "D6" (effects (font (size 1.27 1.27)))))
+(pin power_in line (at 10.16 -8.89 180) (length 2.54) (name "VCC" (effects (font (size 1.27 1.27)))) (number "E1" (effects (font (size 1.27 1.27)))))
+(pin bidirectional line (at 10.16 3.81 180) (length 2.54) (name "IO12" (effects (font (size 1.27 1.27)))) (number "E2" (effects (font (size 1.27 1.27)))))
+(pin input line (at -10.16 -19.05 0) (length 2.54) (name "A21" (effects (font (size 1.27 1.27)))) (number "E3" (effects (font (size 1.27 1.27)))))
+(pin input line (at -10.16 -6.35 0) (length 2.54) (name "A16" (effects (font (size 1.27 1.27)))) (number "E4" (effects (font (size 1.27 1.27)))))
+(pin bidirectional line (at 10.16 24.13 180) (length 2.54) (name "IO4" (effects (font (size 1.27 1.27)))) (number "E5" (effects (font (size 1.27 1.27)))))
+(pin power_in line (at 10.16 -13.97 180) (length 2.54) (name "VSS" (effects (font (size 1.27 1.27)))) (number "E6" (effects (font (size 1.27 1.27)))))
+(pin bidirectional line (at 10.16 -1.27 180) (length 2.54) (name "IO14" (effects (font (size 1.27 1.27)))) (number "F1" (effects (font (size 1.27 1.27)))))
+(pin bidirectional line (at 10.16 1.27 180) (length 2.54) (name "IO13" (effects (font (size 1.27 1.27)))) (number "F2" (effects (font (size 1.27 1.27)))))
+(pin input line (at -10.16 -1.27 0) (length 2.54) (name "A14" (effects (font (size 1.27 1.27)))) (number "F3" (effects (font (size 1.27 1.27)))))
+(pin input line (at -10.16 -3.81 0) (length 2.54) (name "A15" (effects (font (size 1.27 1.27)))) (number "F4" (effects (font (size 1.27 1.27)))))
+(pin bidirectional line (at 10.16 21.59 180) (length 2.54) (name "IO5" (effects (font (size 1.27 1.27)))) (number "F5" (effects (font (size 1.27 1.27)))))
+(pin bidirectional line (at 10.16 19.05 180) (length 2.54) (name "IO6" (effects (font (size 1.27 1.27)))) (number "F6" (effects (font (size 1.27 1.27)))))
+(pin bidirectional line (at 10.16 -3.81 180) (length 2.54) (name "IO15" (effects (font (size 1.27 1.27)))) (number "G1" (effects (font (size 1.27 1.27)))))
+(pin input line (at -10.16 -13.97 0) (length 2.54) (name "A19" (effects (font (size 1.27 1.27)))) (number "G2" (effects (font (size 1.27 1.27)))))
+(pin input line (at -10.16 3.81 0) (length 2.54) (name "A12" (effects (font (size 1.27 1.27)))) (number "G3" (effects (font (size 1.27 1.27)))))
+(pin input line (at -10.16 1.27 0) (length 2.54) (name "A13" (effects (font (size 1.27 1.27)))) (number "G4" (effects (font (size 1.27 1.27)))))
+(pin input line (at -10.16 -34.29 0) (length 2.54) (name "~{WE}" (effects (font (size 1.27 1.27)))) (number "G5" (effects (font (size 1.27 1.27)))))
+(pin bidirectional line (at 10.16 16.51 180) (length 2.54) (name "IO7" (effects (font (size 1.27 1.27)))) (number "G6" (effects (font (size 1.27 1.27)))))
+(pin input line (at -10.16 -11.43 0) (length 2.54) (name "A18" (effects (font (size 1.27 1.27)))) (number "H1" (effects (font (size 1.27 1.27)))))
+(pin input line (at -10.16 13.97 0) (length 2.54) (name "A8" (effects (font (size 1.27 1.27)))) (number "H2" (effects (font (size 1.27 1.27)))))
+(pin input line (at -10.16 11.43 0) (length 2.54) (name "A9" (effects (font (size 1.27 1.27)))) (number "H3" (effects (font (size 1.27 1.27)))))
+(pin input line (at -10.16 8.89 0) (length 2.54) (name "A10" (effects (font (size 1.27 1.27)))) (number "H4" (effects (font (size 1.27 1.27)))))
+(pin input line (at -10.16 6.35 0) (length 2.54) (name "A11" (effects (font (size 1.27 1.27)))) (number "H5" (effects (font (size 1.27 1.27)))))
+(pin input line (at -10.16 -16.51 0) (length 2.54) (name "A20" (effects (font (size 1.27 1.27)))) (number "H6" (effects (font (size 1.27 1.27)))))
+)
+(embedded_fonts no))
+(symbol "HEADER4" (pin_names (offset 1.016)) (exclude_from_sim no) (in_bom yes) (on_board yes)
+(property "Reference" "J" (at 0 7.62 0) (effects (font (size 1.27 1.27))))
+(property "Value" "HEADER4" (at 0 -7.62 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "programming header: 5V SDA SCL GND" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "HEADER4_0_1" (rectangle (start -7.62 6.35) (end 7.62 -6.35) (stroke (width 0.254) (type default)) (fill (type background))))
+(symbol "HEADER4_1_1"
+(pin passive line (at 10.16 3.81 180) (length 2.54) (name "1" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+(pin passive line (at 10.16 1.27 180) (length 2.54) (name "2" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+(pin passive line (at 10.16 -1.27 180) (length 2.54) (name "3" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))
+(pin passive line (at 10.16 -3.81 180) (length 2.54) (name "4" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27)))))
+)
+(embedded_fonts no))
+(symbol "MD_CART_EDGE"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "CON"
+				(at 0 17.78 0)
+				(effects
+					(font
+						(size 1.524 1.524)
+					)
+				)
+			)
+			(property "Value" "smd_cart_connector_edge"
+				(at 0 -71.12 0)
+				(effects
+					(font
+						(size 1.524 1.524)
+					)
+				)
+			)
+			(property "Footprint" "MegaDriveCart:md_cart_edge_conn"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.524 1.524)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.524 1.524)
+					)
+				)
+			)
+			(property "Description" "Pinout for cartridge's edge connector"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "MD_CART_EDGE_0_1"
+				(rectangle
+					(start -11.43 16.51)
+					(end 11.43 -69.85)
+					(stroke
+						(width 0)
+						(type solid)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "MD_CART_EDGE_1_1"
+				(pin output line
+					(at -16.51 13.97 0)
+					(length 5.08)
+					(name "A0"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A17"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at -16.51 11.43 0)
+					(length 5.08)
+					(name "A1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A15"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at -16.51 8.89 0)
+					(length 5.08)
+					(name "A2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A13"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at -16.51 6.35 0)
+					(length 5.08)
+					(name "A3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A11"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at -16.51 3.81 0)
+					(length 5.08)
+					(name "A4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A09"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at -16.51 1.27 0)
+					(length 5.08)
+					(name "A5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A07"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at -16.51 -1.27 0)
+					(length 5.08)
+					(name "A6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A05"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at -16.51 -3.81 0)
+					(length 5.08)
+					(name "A7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A03"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at -16.51 -6.35 0)
+					(length 5.08)
+					(name "A8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B04"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at -16.51 -8.89 0)
+					(length 5.08)
+					(name "A9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B05"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at -16.51 -11.43 0)
+					(length 5.08)
+					(name "A10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A04"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at -16.51 -13.97 0)
+					(length 5.08)
+					(name "A11"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A06"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at -16.51 -16.51 0)
+					(length 5.08)
+					(name "A12"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A08"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at -16.51 -19.05 0)
+					(length 5.08)
+					(name "A13"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at -16.51 -21.59 0)
+					(length 5.08)
+					(name "A14"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A12"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at -16.51 -24.13 0)
+					(length 5.08)
+					(name "A15"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A14"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at -16.51 -26.67 0)
+					(length 5.08)
+					(name "A16"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A16"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at -16.51 -29.21 0)
+					(length 5.08)
+					(name "A17"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B06"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at -16.51 -31.75 0)
+					(length 5.08)
+					(name "A18"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B07"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at -16.51 -34.29 0)
+					(length 5.08)
+					(name "A19"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B08"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at -16.51 -36.83 0)
+					(length 5.08)
+					(name "A20"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B09"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at -16.51 -39.37 0)
+					(length 5.08)
+					(name "A21"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at -16.51 -41.91 0)
+					(length 5.08)
+					(name "A22"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B11"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional inverted
+					(at -16.51 -46.99 0)
+					(length 5.08)
+					(name "~{68K_RESET}"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B27"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output inverted
+					(at -16.51 -49.53 0)
+					(length 5.08)
+					(name "~{LO_MEM}"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B26"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at -16.51 -52.07 0)
+					(length 5.08)
+					(name "~{AS}"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B18"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output clock
+					(at -16.51 -54.61 0)
+					(length 5.08)
+					(name "CLK"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B19"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_out line
+					(at -16.51 -57.15 0)
+					(length 5.08)
+					(name "Vcc"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A02"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -16.51 -59.69 0)
+					(length 5.08)
+					(name "Vcc"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A31"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_out line
+					(at -16.51 -62.23 0)
+					(length 5.08)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A01"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -16.51 -64.77 0)
+					(length 5.08)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A18"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -16.51 -67.31 0)
+					(length 5.08)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A32"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 16.51 13.97 180)
+					(length 5.08)
+					(name "D0"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A20"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 16.51 11.43 180)
+					(length 5.08)
+					(name "D1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A23"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 16.51 8.89 180)
+					(length 5.08)
+					(name "D2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A26"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 16.51 6.35 180)
+					(length 5.08)
+					(name "D3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A29"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 16.51 3.81 180)
+					(length 5.08)
+					(name "D4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A28"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 16.51 1.27 180)
+					(length 5.08)
+					(name "D5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A25"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 16.51 -1.27 180)
+					(length 5.08)
+					(name "D6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A22"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 16.51 -3.81 180)
+					(length 5.08)
+					(name "D7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A19"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 16.51 -6.35 180)
+					(length 5.08)
+					(name "D8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A21"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 16.51 -8.89 180)
+					(length 5.08)
+					(name "D9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A24"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 16.51 -11.43 180)
+					(length 5.08)
+					(name "D10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A27"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 16.51 -13.97 180)
+					(length 5.08)
+					(name "D11"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A30"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 16.51 -16.51 180)
+					(length 5.08)
+					(name "D12"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B25"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 16.51 -19.05 180)
+					(length 5.08)
+					(name "D13"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B24"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 16.51 -21.59 180)
+					(length 5.08)
+					(name "D14"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B23"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 16.51 -24.13 180)
+					(length 5.08)
+					(name "D15"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B22"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output inverted
+					(at 16.51 -29.21 180)
+					(length 5.08)
+					(name "~{LDSW}"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B28"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output inverted
+					(at 16.51 -31.75 180)
+					(length 5.08)
+					(name "~{UDSW}"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B29"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at 16.51 -34.29 180)
+					(length 5.08)
+					(name "~{CART_IN}"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B32"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output inverted
+					(at 16.51 -36.83 180)
+					(length 5.08)
+					(name "~{C_OE}"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B16"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output inverted
+					(at 16.51 -39.37 180)
+					(length 5.08)
+					(name "~{C_CE}"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B17"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input inverted
+					(at 16.51 -41.91 180)
+					(length 5.08)
+					(name "~{DTACK}"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B20"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input inverted
+					(at 16.51 -44.45 180)
+					(length 5.08)
+					(name "~{S_RESET}"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B30"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional inverted
+					(at 16.51 -46.99 180)
+					(length 5.08)
+					(name "~{H_RESET}"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B02"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 16.51 -49.53 180)
+					(length 5.08)
+					(name "VIDEO"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B12"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 16.51 -52.07 180)
+					(length 5.08)
+					(name "VSYNC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B13"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 16.51 -54.61 180)
+					(length 5.08)
+					(name "HSYNC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B14"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output clock
+					(at 16.51 -57.15 180)
+					(length 5.08)
+					(name "HS_CLK"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B15"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin unspecified line
+					(at 16.51 -59.69 180)
+					(length 5.08)
+					(name "SND_L"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B01"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin unspecified line
+					(at 16.51 -62.23 180)
+					(length 5.08)
+					(name "SND_R"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B03"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output inverted
+					(at 16.51 -64.77 180)
+					(length 5.08)
+					(name "~{CAS1}"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B21"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output inverted
+					(at 16.51 -67.31 180)
+					(length 5.08)
+					(name "~{TIME}"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B31"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+(symbol "R" (pin_names (offset 1.016)) (exclude_from_sim no) (in_bom yes) (on_board yes)
+(property "Reference" "R" (at 0 3.81 0) (effects (font (size 1.27 1.27))))
+(property "Value" "R" (at 0 -3.81 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "resistor" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "R_0_1" (rectangle (start -2.54 2.54) (end 2.54 -2.54) (stroke (width 0.254) (type default)) (fill (type background))))
+(symbol "R_1_1"
+(pin passive line (at -5.08 0 0) (length 2.54) (name "1" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+(pin passive line (at 5.08 0 180) (length 2.54) (name "2" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+)
+(embedded_fonts no))
+(symbol "SLG46826" (pin_names (offset 1.016)) (exclude_from_sim no) (in_bom yes) (on_board yes)
+(property "Reference" "U" (at 0 16.51 0) (effects (font (size 1.27 1.27))))
+(property "Value" "SLG46826" (at 0 -16.51 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "GreenPAK, mapper" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "SLG46826_0_1" (rectangle (start -7.62 15.24) (end 7.62 -15.24) (stroke (width 0.254) (type default)) (fill (type background))))
+(symbol "SLG46826_1_1"
+(pin bidirectional line (at 10.16 0 180) (length 2.54) (name "IO14" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+(pin bidirectional line (at 10.16 2.54 180) (length 2.54) (name "IO13" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+(pin bidirectional line (at 10.16 5.08 180) (length 2.54) (name "IO12" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))
+(pin bidirectional line (at 10.16 7.62 180) (length 2.54) (name "IO11" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27)))))
+(pin bidirectional line (at -10.16 -7.62 0) (length 2.54) (name "IO10" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27)))))
+(pin bidirectional line (at -10.16 -5.08 0) (length 2.54) (name "IO9" (effects (font (size 1.27 1.27)))) (number "6" (effects (font (size 1.27 1.27)))))
+(pin power_in line (at 10.16 -12.7 180) (length 2.54) (name "VDD2" (effects (font (size 1.27 1.27)))) (number "7" (effects (font (size 1.27 1.27)))))
+(pin bidirectional line (at -10.16 -2.54 0) (length 2.54) (name "IO8" (effects (font (size 1.27 1.27)))) (number "8" (effects (font (size 1.27 1.27)))))
+(pin output line (at 10.16 10.16 180) (length 2.54) (name "IO7" (effects (font (size 1.27 1.27)))) (number "9" (effects (font (size 1.27 1.27)))))
+(pin power_in line (at 10.16 -7.62 180) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "10" (effects (font (size 1.27 1.27)))))
+(pin output line (at 10.16 12.7 180) (length 2.54) (name "IO6" (effects (font (size 1.27 1.27)))) (number "11" (effects (font (size 1.27 1.27)))))
+(pin bidirectional line (at 10.16 -5.08 180) (length 2.54) (name "SDA" (effects (font (size 1.27 1.27)))) (number "12" (effects (font (size 1.27 1.27)))))
+(pin input line (at 10.16 -2.54 180) (length 2.54) (name "SCL" (effects (font (size 1.27 1.27)))) (number "13" (effects (font (size 1.27 1.27)))))
+(pin bidirectional line (at -10.16 0 0) (length 2.54) (name "IO5" (effects (font (size 1.27 1.27)))) (number "14" (effects (font (size 1.27 1.27)))))
+(pin bidirectional line (at -10.16 2.54 0) (length 2.54) (name "IO4" (effects (font (size 1.27 1.27)))) (number "15" (effects (font (size 1.27 1.27)))))
+(pin bidirectional line (at -10.16 5.08 0) (length 2.54) (name "IO3" (effects (font (size 1.27 1.27)))) (number "16" (effects (font (size 1.27 1.27)))))
+(pin bidirectional line (at -10.16 7.62 0) (length 2.54) (name "IO2" (effects (font (size 1.27 1.27)))) (number "17" (effects (font (size 1.27 1.27)))))
+(pin bidirectional line (at -10.16 10.16 0) (length 2.54) (name "IO1" (effects (font (size 1.27 1.27)))) (number "18" (effects (font (size 1.27 1.27)))))
+(pin bidirectional line (at -10.16 12.7 0) (length 2.54) (name "IO0" (effects (font (size 1.27 1.27)))) (number "19" (effects (font (size 1.27 1.27)))))
+(pin power_in line (at 10.16 -10.16 180) (length 2.54) (name "VDD" (effects (font (size 1.27 1.27)))) (number "20" (effects (font (size 1.27 1.27)))))
+)
+(embedded_fonts no))
+(symbol "SN74LVC08A" (pin_names (offset 1.016)) (exclude_from_sim no) (in_bom yes) (on_board yes)
+(property "Reference" "U" (at 0 12.7 0) (effects (font (size 1.27 1.27))))
+(property "Value" "SN74LVC08A" (at 0 -12.7 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "Package_SO:TSSOP-14_4.4x5mm_P0.65mm" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "quad AND, 3.3 V" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "SN74LVC08A_0_1" (rectangle (start -7.62 11.43) (end 7.62 -11.43) (stroke (width 0.254) (type default)) (fill (type background))))
+(symbol "SN74LVC08A_1_1"
+(pin input line (at -10.16 8.89 0) (length 2.54) (name "1A" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+(pin input line (at -10.16 6.35 0) (length 2.54) (name "1B" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+(pin output line (at 10.16 8.89 180) (length 2.54) (name "1Y" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))
+(pin input line (at -10.16 3.81 0) (length 2.54) (name "2A" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27)))))
+(pin input line (at -10.16 1.27 0) (length 2.54) (name "2B" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27)))))
+(pin output line (at 10.16 6.35 180) (length 2.54) (name "2Y" (effects (font (size 1.27 1.27)))) (number "6" (effects (font (size 1.27 1.27)))))
+(pin power_in line (at 10.16 -1.27 180) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "7" (effects (font (size 1.27 1.27)))))
+(pin output line (at 10.16 3.81 180) (length 2.54) (name "3Y" (effects (font (size 1.27 1.27)))) (number "8" (effects (font (size 1.27 1.27)))))
+(pin input line (at -10.16 -1.27 0) (length 2.54) (name "3A" (effects (font (size 1.27 1.27)))) (number "9" (effects (font (size 1.27 1.27)))))
+(pin input line (at -10.16 -3.81 0) (length 2.54) (name "3B" (effects (font (size 1.27 1.27)))) (number "10" (effects (font (size 1.27 1.27)))))
+(pin output line (at 10.16 1.27 180) (length 2.54) (name "4Y" (effects (font (size 1.27 1.27)))) (number "11" (effects (font (size 1.27 1.27)))))
+(pin input line (at -10.16 -6.35 0) (length 2.54) (name "4A" (effects (font (size 1.27 1.27)))) (number "12" (effects (font (size 1.27 1.27)))))
+(pin input line (at -10.16 -8.89 0) (length 2.54) (name "4B" (effects (font (size 1.27 1.27)))) (number "13" (effects (font (size 1.27 1.27)))))
+(pin power_in line (at 10.16 -3.81 180) (length 2.54) (name "VCC" (effects (font (size 1.27 1.27)))) (number "14" (effects (font (size 1.27 1.27)))))
+)
+(embedded_fonts no))
+(symbol "SN74LVC16244A" (pin_names (offset 1.016)) (exclude_from_sim no) (in_bom yes) (on_board yes)
+(property "Reference" "U" (at 0 38.1 0) (effects (font (size 1.27 1.27))))
+(property "Value" "SN74LVC16244A" (at 0 -38.1 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "Package_SO:TSSOP-48_6.1x12.5mm_P0.5mm" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "16-bit buffer, 3.3 V, 5 V tolerant inputs, Ioff" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "SN74LVC16244A_0_1" (rectangle (start -7.62 36.83) (end 7.62 -36.83) (stroke (width 0.254) (type default)) (fill (type background))))
+(symbol "SN74LVC16244A_1_1"
+(pin input line (at -10.16 24.13 0) (length 2.54) (name "1OE" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+(pin tri_state line (at 10.16 34.29 180) (length 2.54) (name "1Y1" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+(pin tri_state line (at 10.16 31.75 180) (length 2.54) (name "1Y2" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))
+(pin power_in line (at 10.16 -6.35 180) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27)))))
+(pin tri_state line (at 10.16 29.21 180) (length 2.54) (name "1Y3" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27)))))
+(pin tri_state line (at 10.16 26.67 180) (length 2.54) (name "1Y4" (effects (font (size 1.27 1.27)))) (number "6" (effects (font (size 1.27 1.27)))))
+(pin power_in line (at 10.16 -26.67 180) (length 2.54) (name "VCC" (effects (font (size 1.27 1.27)))) (number "7" (effects (font (size 1.27 1.27)))))
+(pin tri_state line (at 10.16 24.13 180) (length 2.54) (name "2Y1" (effects (font (size 1.27 1.27)))) (number "8" (effects (font (size 1.27 1.27)))))
+(pin tri_state line (at 10.16 21.59 180) (length 2.54) (name "2Y2" (effects (font (size 1.27 1.27)))) (number "9" (effects (font (size 1.27 1.27)))))
+(pin power_in line (at 10.16 -8.89 180) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "10" (effects (font (size 1.27 1.27)))))
+(pin tri_state line (at 10.16 19.05 180) (length 2.54) (name "2Y3" (effects (font (size 1.27 1.27)))) (number "11" (effects (font (size 1.27 1.27)))))
+(pin tri_state line (at 10.16 16.51 180) (length 2.54) (name "2Y4" (effects (font (size 1.27 1.27)))) (number "12" (effects (font (size 1.27 1.27)))))
+(pin tri_state line (at 10.16 13.97 180) (length 2.54) (name "3Y1" (effects (font (size 1.27 1.27)))) (number "13" (effects (font (size 1.27 1.27)))))
+(pin tri_state line (at 10.16 11.43 180) (length 2.54) (name "3Y2" (effects (font (size 1.27 1.27)))) (number "14" (effects (font (size 1.27 1.27)))))
+(pin power_in line (at 10.16 -11.43 180) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "15" (effects (font (size 1.27 1.27)))))
+(pin tri_state line (at 10.16 8.89 180) (length 2.54) (name "3Y3" (effects (font (size 1.27 1.27)))) (number "16" (effects (font (size 1.27 1.27)))))
+(pin tri_state line (at 10.16 6.35 180) (length 2.54) (name "3Y4" (effects (font (size 1.27 1.27)))) (number "17" (effects (font (size 1.27 1.27)))))
+(pin power_in line (at 10.16 -29.21 180) (length 2.54) (name "VCC" (effects (font (size 1.27 1.27)))) (number "18" (effects (font (size 1.27 1.27)))))
+(pin tri_state line (at 10.16 3.81 180) (length 2.54) (name "4Y1" (effects (font (size 1.27 1.27)))) (number "19" (effects (font (size 1.27 1.27)))))
+(pin tri_state line (at 10.16 1.27 180) (length 2.54) (name "4Y2" (effects (font (size 1.27 1.27)))) (number "20" (effects (font (size 1.27 1.27)))))
+(pin power_in line (at 10.16 -13.97 180) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "21" (effects (font (size 1.27 1.27)))))
+(pin tri_state line (at 10.16 -1.27 180) (length 2.54) (name "4Y3" (effects (font (size 1.27 1.27)))) (number "22" (effects (font (size 1.27 1.27)))))
+(pin tri_state line (at 10.16 -3.81 180) (length 2.54) (name "4Y4" (effects (font (size 1.27 1.27)))) (number "23" (effects (font (size 1.27 1.27)))))
+(pin input line (at -10.16 -13.97 0) (length 2.54) (name "4OE" (effects (font (size 1.27 1.27)))) (number "24" (effects (font (size 1.27 1.27)))))
+(pin input line (at -10.16 -1.27 0) (length 2.54) (name "3OE" (effects (font (size 1.27 1.27)))) (number "25" (effects (font (size 1.27 1.27)))))
+(pin input line (at -10.16 -11.43 0) (length 2.54) (name "4A4" (effects (font (size 1.27 1.27)))) (number "26" (effects (font (size 1.27 1.27)))))
+(pin input line (at -10.16 -8.89 0) (length 2.54) (name "4A3" (effects (font (size 1.27 1.27)))) (number "27" (effects (font (size 1.27 1.27)))))
+(pin power_in line (at 10.16 -16.51 180) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "28" (effects (font (size 1.27 1.27)))))
+(pin input line (at -10.16 -6.35 0) (length 2.54) (name "4A2" (effects (font (size 1.27 1.27)))) (number "29" (effects (font (size 1.27 1.27)))))
+(pin input line (at -10.16 -3.81 0) (length 2.54) (name "4A1" (effects (font (size 1.27 1.27)))) (number "30" (effects (font (size 1.27 1.27)))))
+(pin power_in line (at 10.16 -31.75 180) (length 2.54) (name "VCC" (effects (font (size 1.27 1.27)))) (number "31" (effects (font (size 1.27 1.27)))))
+(pin input line (at -10.16 1.27 0) (length 2.54) (name "3A4" (effects (font (size 1.27 1.27)))) (number "32" (effects (font (size 1.27 1.27)))))
+(pin input line (at -10.16 3.81 0) (length 2.54) (name "3A3" (effects (font (size 1.27 1.27)))) (number "33" (effects (font (size 1.27 1.27)))))
+(pin power_in line (at 10.16 -19.05 180) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "34" (effects (font (size 1.27 1.27)))))
+(pin input line (at -10.16 6.35 0) (length 2.54) (name "3A2" (effects (font (size 1.27 1.27)))) (number "35" (effects (font (size 1.27 1.27)))))
+(pin input line (at -10.16 8.89 0) (length 2.54) (name "3A1" (effects (font (size 1.27 1.27)))) (number "36" (effects (font (size 1.27 1.27)))))
+(pin input line (at -10.16 13.97 0) (length 2.54) (name "2A4" (effects (font (size 1.27 1.27)))) (number "37" (effects (font (size 1.27 1.27)))))
+(pin input line (at -10.16 16.51 0) (length 2.54) (name "2A3" (effects (font (size 1.27 1.27)))) (number "38" (effects (font (size 1.27 1.27)))))
+(pin power_in line (at 10.16 -21.59 180) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "39" (effects (font (size 1.27 1.27)))))
+(pin input line (at -10.16 19.05 0) (length 2.54) (name "2A2" (effects (font (size 1.27 1.27)))) (number "40" (effects (font (size 1.27 1.27)))))
+(pin input line (at -10.16 21.59 0) (length 2.54) (name "2A1" (effects (font (size 1.27 1.27)))) (number "41" (effects (font (size 1.27 1.27)))))
+(pin power_in line (at 10.16 -34.29 180) (length 2.54) (name "VCC" (effects (font (size 1.27 1.27)))) (number "42" (effects (font (size 1.27 1.27)))))
+(pin input line (at -10.16 26.67 0) (length 2.54) (name "1A4" (effects (font (size 1.27 1.27)))) (number "43" (effects (font (size 1.27 1.27)))))
+(pin input line (at -10.16 29.21 0) (length 2.54) (name "1A3" (effects (font (size 1.27 1.27)))) (number "44" (effects (font (size 1.27 1.27)))))
+(pin power_in line (at 10.16 -24.13 180) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "45" (effects (font (size 1.27 1.27)))))
+(pin input line (at -10.16 31.75 0) (length 2.54) (name "1A2" (effects (font (size 1.27 1.27)))) (number "46" (effects (font (size 1.27 1.27)))))
+(pin input line (at -10.16 34.29 0) (length 2.54) (name "1A1" (effects (font (size 1.27 1.27)))) (number "47" (effects (font (size 1.27 1.27)))))
+(pin input line (at -10.16 11.43 0) (length 2.54) (name "2OE" (effects (font (size 1.27 1.27)))) (number "48" (effects (font (size 1.27 1.27)))))
+)
+(embedded_fonts no))
+(symbol "SN74LVC16245A" (pin_names (offset 1.016)) (exclude_from_sim no) (in_bom yes) (on_board yes)
+(property "Reference" "U" (at 0 38.1 0) (effects (font (size 1.27 1.27))))
+(property "Value" "SN74LVC16245A" (at 0 -38.1 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "Package_SO:TSSOP-48_6.1x12.5mm_P0.5mm" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "16-bit transceiver, 3.3 V, 5 V tolerant I/O, Ioff" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "SN74LVC16245A_0_1" (rectangle (start -7.62 36.83) (end 7.62 -36.83) (stroke (width 0.254) (type default)) (fill (type background))))
+(symbol "SN74LVC16245A_1_1"
+(pin input line (at -10.16 13.97 0) (length 2.54) (name "1DIR" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+(pin bidirectional line (at 10.16 34.29 180) (length 2.54) (name "1B1" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+(pin bidirectional line (at 10.16 31.75 180) (length 2.54) (name "1B2" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))
+(pin power_in line (at 10.16 -6.35 180) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27)))))
+(pin bidirectional line (at 10.16 29.21 180) (length 2.54) (name "1B3" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27)))))
+(pin bidirectional line (at 10.16 26.67 180) (length 2.54) (name "1B4" (effects (font (size 1.27 1.27)))) (number "6" (effects (font (size 1.27 1.27)))))
+(pin power_in line (at 10.16 -26.67 180) (length 2.54) (name "VCC" (effects (font (size 1.27 1.27)))) (number "7" (effects (font (size 1.27 1.27)))))
+(pin bidirectional line (at 10.16 24.13 180) (length 2.54) (name "1B5" (effects (font (size 1.27 1.27)))) (number "8" (effects (font (size 1.27 1.27)))))
+(pin bidirectional line (at 10.16 21.59 180) (length 2.54) (name "1B6" (effects (font (size 1.27 1.27)))) (number "9" (effects (font (size 1.27 1.27)))))
+(pin power_in line (at 10.16 -8.89 180) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "10" (effects (font (size 1.27 1.27)))))
+(pin bidirectional line (at 10.16 19.05 180) (length 2.54) (name "1B7" (effects (font (size 1.27 1.27)))) (number "11" (effects (font (size 1.27 1.27)))))
+(pin bidirectional line (at 10.16 16.51 180) (length 2.54) (name "1B8" (effects (font (size 1.27 1.27)))) (number "12" (effects (font (size 1.27 1.27)))))
+(pin bidirectional line (at 10.16 13.97 180) (length 2.54) (name "2B1" (effects (font (size 1.27 1.27)))) (number "13" (effects (font (size 1.27 1.27)))))
+(pin bidirectional line (at 10.16 11.43 180) (length 2.54) (name "2B2" (effects (font (size 1.27 1.27)))) (number "14" (effects (font (size 1.27 1.27)))))
+(pin power_in line (at 10.16 -11.43 180) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "15" (effects (font (size 1.27 1.27)))))
+(pin bidirectional line (at 10.16 8.89 180) (length 2.54) (name "2B3" (effects (font (size 1.27 1.27)))) (number "16" (effects (font (size 1.27 1.27)))))
+(pin bidirectional line (at 10.16 6.35 180) (length 2.54) (name "2B4" (effects (font (size 1.27 1.27)))) (number "17" (effects (font (size 1.27 1.27)))))
+(pin power_in line (at 10.16 -29.21 180) (length 2.54) (name "VCC" (effects (font (size 1.27 1.27)))) (number "18" (effects (font (size 1.27 1.27)))))
+(pin bidirectional line (at 10.16 3.81 180) (length 2.54) (name "2B5" (effects (font (size 1.27 1.27)))) (number "19" (effects (font (size 1.27 1.27)))))
+(pin bidirectional line (at 10.16 1.27 180) (length 2.54) (name "2B6" (effects (font (size 1.27 1.27)))) (number "20" (effects (font (size 1.27 1.27)))))
+(pin power_in line (at 10.16 -13.97 180) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "21" (effects (font (size 1.27 1.27)))))
+(pin bidirectional line (at 10.16 -1.27 180) (length 2.54) (name "2B7" (effects (font (size 1.27 1.27)))) (number "22" (effects (font (size 1.27 1.27)))))
+(pin bidirectional line (at 10.16 -3.81 180) (length 2.54) (name "2B8" (effects (font (size 1.27 1.27)))) (number "23" (effects (font (size 1.27 1.27)))))
+(pin input line (at -10.16 -11.43 0) (length 2.54) (name "2DIR" (effects (font (size 1.27 1.27)))) (number "24" (effects (font (size 1.27 1.27)))))
+(pin input line (at -10.16 -13.97 0) (length 2.54) (name "2OE" (effects (font (size 1.27 1.27)))) (number "25" (effects (font (size 1.27 1.27)))))
+(pin bidirectional line (at -10.16 -8.89 0) (length 2.54) (name "2A8" (effects (font (size 1.27 1.27)))) (number "26" (effects (font (size 1.27 1.27)))))
+(pin bidirectional line (at -10.16 -6.35 0) (length 2.54) (name "2A7" (effects (font (size 1.27 1.27)))) (number "27" (effects (font (size 1.27 1.27)))))
+(pin power_in line (at 10.16 -16.51 180) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "28" (effects (font (size 1.27 1.27)))))
+(pin bidirectional line (at -10.16 -3.81 0) (length 2.54) (name "2A6" (effects (font (size 1.27 1.27)))) (number "29" (effects (font (size 1.27 1.27)))))
+(pin bidirectional line (at -10.16 -1.27 0) (length 2.54) (name "2A5" (effects (font (size 1.27 1.27)))) (number "30" (effects (font (size 1.27 1.27)))))
+(pin power_in line (at 10.16 -31.75 180) (length 2.54) (name "VCC" (effects (font (size 1.27 1.27)))) (number "31" (effects (font (size 1.27 1.27)))))
+(pin bidirectional line (at -10.16 1.27 0) (length 2.54) (name "2A4" (effects (font (size 1.27 1.27)))) (number "32" (effects (font (size 1.27 1.27)))))
+(pin bidirectional line (at -10.16 3.81 0) (length 2.54) (name "2A3" (effects (font (size 1.27 1.27)))) (number "33" (effects (font (size 1.27 1.27)))))
+(pin power_in line (at 10.16 -19.05 180) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "34" (effects (font (size 1.27 1.27)))))
+(pin bidirectional line (at -10.16 6.35 0) (length 2.54) (name "2A2" (effects (font (size 1.27 1.27)))) (number "35" (effects (font (size 1.27 1.27)))))
+(pin bidirectional line (at -10.16 8.89 0) (length 2.54) (name "2A1" (effects (font (size 1.27 1.27)))) (number "36" (effects (font (size 1.27 1.27)))))
+(pin bidirectional line (at -10.16 16.51 0) (length 2.54) (name "1A8" (effects (font (size 1.27 1.27)))) (number "37" (effects (font (size 1.27 1.27)))))
+(pin bidirectional line (at -10.16 19.05 0) (length 2.54) (name "1A7" (effects (font (size 1.27 1.27)))) (number "38" (effects (font (size 1.27 1.27)))))
+(pin power_in line (at 10.16 -21.59 180) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "39" (effects (font (size 1.27 1.27)))))
+(pin bidirectional line (at -10.16 21.59 0) (length 2.54) (name "1A6" (effects (font (size 1.27 1.27)))) (number "40" (effects (font (size 1.27 1.27)))))
+(pin bidirectional line (at -10.16 24.13 0) (length 2.54) (name "1A5" (effects (font (size 1.27 1.27)))) (number "41" (effects (font (size 1.27 1.27)))))
+(pin power_in line (at 10.16 -34.29 180) (length 2.54) (name "VCC" (effects (font (size 1.27 1.27)))) (number "42" (effects (font (size 1.27 1.27)))))
+(pin bidirectional line (at -10.16 26.67 0) (length 2.54) (name "1A4" (effects (font (size 1.27 1.27)))) (number "43" (effects (font (size 1.27 1.27)))))
+(pin bidirectional line (at -10.16 29.21 0) (length 2.54) (name "1A3" (effects (font (size 1.27 1.27)))) (number "44" (effects (font (size 1.27 1.27)))))
+(pin power_in line (at 10.16 -24.13 180) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "45" (effects (font (size 1.27 1.27)))))
+(pin bidirectional line (at -10.16 31.75 0) (length 2.54) (name "1A2" (effects (font (size 1.27 1.27)))) (number "46" (effects (font (size 1.27 1.27)))))
+(pin bidirectional line (at -10.16 34.29 0) (length 2.54) (name "1A1" (effects (font (size 1.27 1.27)))) (number "47" (effects (font (size 1.27 1.27)))))
+(pin input line (at -10.16 11.43 0) (length 2.54) (name "1OE" (effects (font (size 1.27 1.27)))) (number "48" (effects (font (size 1.27 1.27)))))
+)
+(embedded_fonts no))
+(symbol "SW_DPDT" (pin_names (offset 1.016)) (exclude_from_sim no) (in_bom yes) (on_board yes)
+(property "Reference" "SW" (at 0 6.35 0) (effects (font (size 1.27 1.27))))
+(property "Value" "SW_DPDT" (at 0 -6.35 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "Button_Switch_SMD:SW_DPDT_CK_JS202011JCQN" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "MD/CD switch (as v01)" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "SW_DPDT_0_1" (rectangle (start -7.62 5.08) (end 7.62 -5.08) (stroke (width 0.254) (type default)) (fill (type background))))
+(symbol "SW_DPDT_1_1"
+(pin passive line (at -10.16 2.54 0) (length 2.54) (name "A1" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+(pin passive line (at -10.16 -2.54 0) (length 2.54) (name "C1" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+(pin passive line (at -10.16 0 0) (length 2.54) (name "B1" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))
+(pin passive line (at 10.16 2.54 180) (length 2.54) (name "A2" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27)))))
+(pin passive line (at 10.16 -2.54 180) (length 2.54) (name "C2" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27)))))
+(pin passive line (at 10.16 0 180) (length 2.54) (name "B2" (effects (font (size 1.27 1.27)))) (number "6" (effects (font (size 1.27 1.27)))))
+)
+(embedded_fonts no))
+(symbol "TLV75533P" (pin_names (offset 1.016)) (exclude_from_sim no) (in_bom yes) (on_board yes)
+(property "Reference" "U" (at 0 6.35 0) (effects (font (size 1.27 1.27))))
+(property "Value" "TLV75533P" (at 0 -6.35 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "LDO 3.3 V 500 mA" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "TLV75533P_0_1" (rectangle (start -7.62 5.08) (end 7.62 -5.08) (stroke (width 0.254) (type default)) (fill (type background))))
+(symbol "TLV75533P_1_1"
+(pin power_in line (at -10.16 -2.54 0) (length 2.54) (name "IN" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+(pin power_in line (at -10.16 0 0) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+(pin input line (at -10.16 2.54 0) (length 2.54) (name "EN" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))
+(pin no_connect line (at 10.16 2.54 180) (length 2.54) (name "NC" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27)))))
+(pin power_out line (at 10.16 0 180) (length 2.54) (name "OUT" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27)))))
+)
+(embedded_fonts no))
+(symbol "TPS3613-01" (pin_names (offset 1.016)) (exclude_from_sim no) (in_bom yes) (on_board yes)
+(property "Reference" "U" (at 0 10.16 0) (effects (font (size 1.27 1.27))))
+(property "Value" "TPS3613-01" (at 0 -10.16 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "Package_SO:MSOP-10_3x3mm_P0.5mm" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "battery-backup supervisor with chip-enable gating" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "TPS3613-01_0_1" (rectangle (start -8.89 8.89) (end 8.89 -8.89) (stroke (width 0.254) (type default)) (fill (type background))))
+(symbol "TPS3613-01_1_1"
+(pin power_out line (at 11.43 1.27 180) (length 2.54) (name "VOUT" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+(pin power_in line (at -11.43 -3.81 0) (length 2.54) (name "VDD" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+(pin power_in line (at -11.43 3.81 0) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))
+(pin input line (at -11.43 -6.35 0) (length 2.54) (name "~{MR}" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27)))))
+(pin input line (at -11.43 6.35 0) (length 2.54) (name "CEIN" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27)))))
+(pin output line (at 11.43 6.35 180) (length 2.54) (name "CEOUT" (effects (font (size 1.27 1.27)))) (number "6" (effects (font (size 1.27 1.27)))))
+(pin output line (at 11.43 3.81 180) (length 2.54) (name "RESET" (effects (font (size 1.27 1.27)))) (number "7" (effects (font (size 1.27 1.27)))))
+(pin input line (at -11.43 1.27 0) (length 2.54) (name "SENSE" (effects (font (size 1.27 1.27)))) (number "8" (effects (font (size 1.27 1.27)))))
+(pin output line (at 11.43 -1.27 180) (length 2.54) (name "~{RESET}" (effects (font (size 1.27 1.27)))) (number "9" (effects (font (size 1.27 1.27)))))
+(pin power_in line (at -11.43 -1.27 0) (length 2.54) (name "VBAT" (effects (font (size 1.27 1.27)))) (number "10" (effects (font (size 1.27 1.27)))))
+)
+(embedded_fonts no))
+)

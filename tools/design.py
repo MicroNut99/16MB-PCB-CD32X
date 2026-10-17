@@ -1,0 +1,270 @@
+"""16MB-PCB-CD32X - the whole circuit as data: every part, every pin, every net.
+
+tools/gen_schematic.py turns this into the KiCad schematic (hardware/16mb_cd32x.kicad_sch) and the
+netlist / BOM reports. Change the circuit here, not in the .kicad_sch, then run the generator again.
+
+Sources for every pin number (checked Oct 17 2026):
+  CY62187EV30      Infineon datasheet 001-48998 Rev *N, Figure 1 (ball map) and Figure 10 (package)
+  SN74LVC16244A    TI datasheet, DGG (TSSOP-48) pin table
+  SN74LVC16245A    TI datasheet, DGG (TSSOP-48) pin table
+  SN74LVC08A       TI datasheet (SN74LVC08A-Q1 SCES480E), PW (TSSOP-14) pin table
+  SLG46826         Renesas datasheet, TSSOP-20 pin table
+  TPS3613-01       TI datasheet, DGS (MSOP-10) pin table
+  TLV75533P        TI datasheet TLV755P, DBV (SOT-23-5) pin table
+  edge connector   MiGeRA's Mega RAM-Cart v01 (MegaDriveCart library, CERN OHL v1.2) - pads as built
+
+Net names: CA1..CA21 = 68000 address A1..A21 at the cart edge, CD0..CD15 = data at the cart edge,
+SA0..SA21 / SD0..SD15 = the SRAM side (3.3 V), n... = active low.
+"""
+
+# ---- the cart edge (pad -> net). Pads as wired on v01 (its symbol names the address lines 0-based:
+# its "A0" at pad A17 is the 68000's A1).
+EDGE = {
+    'A17': 'CA1', 'A15': 'CA2', 'A13': 'CA3', 'A11': 'CA4', 'A09': 'CA5', 'A07': 'CA6', 'A05': 'CA7',
+    'A03': 'CA8', 'B04': 'CA9', 'B05': 'CA10', 'A04': 'CA11', 'A06': 'CA12', 'A08': 'CA13', 'A10': 'CA14',
+    'A12': 'CA15', 'A14': 'CA16', 'A16': 'CA17', 'B06': 'CA18', 'B07': 'CA19', 'B08': 'CA20', 'B09': 'CA21',
+    'A20': 'CD0', 'A23': 'CD1', 'A26': 'CD2', 'A29': 'CD3', 'A28': 'CD4', 'A25': 'CD5', 'A22': 'CD6',
+    'A19': 'CD7', 'A21': 'CD8', 'A24': 'CD9', 'A27': 'CD10', 'A30': 'CD11', 'B25': 'CD12', 'B24': 'CD13',
+    'B23': 'CD14', 'B22': 'CD15',
+    'B17': 'nCE', 'B16': 'nOE', 'B28': 'nLWR', 'B29': 'nUWR', 'B31': 'nTIME', 'B27': 'nRESET',
+    'B32': 'nCART',
+    'A02': '+5V', 'A31': '+5V', 'A01': 'GND', 'A18': 'GND', 'A32': 'GND',
+}
+# every other edge pad (A22/A23 of the 68000, video, sound, /AS, /DTACK, ...) is left open, as on v01
+
+# ---- part definitions: pins = [(number, name, type, side)]  side L/R = drawn on the left/right
+def P(num, name, typ, side):
+    return (str(num), name, typ, side)
+
+def sram_pins():
+    # Figure 1, rows A..H, columns 1..6 (datasheet Rev *N)
+    grid = {
+        'A': ['nBLE', 'nOE', 'A0', 'A1', 'A2', 'CE2'],
+        'B': ['IO8', 'nBHE', 'A3', 'A4', 'nCE1', 'IO0'],
+        'C': ['IO9', 'IO10', 'A5', 'A6', 'IO1', 'IO2'],
+        'D': ['VSS', 'IO11', 'A17', 'A7', 'IO3', 'VCC'],
+        'E': ['VCC', 'IO12', 'A21', 'A16', 'IO4', 'VSS'],
+        'F': ['IO14', 'IO13', 'A14', 'A15', 'IO5', 'IO6'],
+        'G': ['IO15', 'A19', 'A12', 'A13', 'nWE', 'IO7'],
+        'H': ['A18', 'A8', 'A9', 'A10', 'A11', 'A20'],
+    }
+    pins = []
+    for row, names in grid.items():
+        for col, n in enumerate(names, 1):
+            if n.startswith('A'):
+                t, s = 'input', 'L'
+            elif n.startswith('IO'):
+                t, s = 'bidirectional', 'R'
+            elif n in ('VCC', 'VSS'):
+                t, s = 'power_in', 'R'
+            else:
+                t, s = 'input', 'L'
+            pins.append(P(f'{row}{col}', n, t, s))
+    return pins
+
+def lvc16244_pins():
+    t = {1: '1OE', 2: '1Y1', 3: '1Y2', 4: 'GND', 5: '1Y3', 6: '1Y4', 7: 'VCC', 8: '2Y1', 9: '2Y2', 10: 'GND',
+         11: '2Y3', 12: '2Y4', 13: '3Y1', 14: '3Y2', 15: 'GND', 16: '3Y3', 17: '3Y4', 18: 'VCC', 19: '4Y1',
+         20: '4Y2', 21: 'GND', 22: '4Y3', 23: '4Y4', 24: '4OE', 25: '3OE', 26: '4A4', 27: '4A3', 28: 'GND',
+         29: '4A2', 30: '4A1', 31: 'VCC', 32: '3A4', 33: '3A3', 34: 'GND', 35: '3A2', 36: '3A1', 37: '2A4',
+         38: '2A3', 39: 'GND', 40: '2A2', 41: '2A1', 42: 'VCC', 43: '1A4', 44: '1A3', 45: 'GND', 46: '1A2',
+         47: '1A1', 48: '2OE'}
+    out = []
+    for n, nm in t.items():
+        if nm in ('GND', 'VCC'):
+            out.append(P(n, nm, 'power_in', 'R'))
+        elif nm[1] == 'Y':
+            out.append(P(n, nm, 'tri_state', 'R'))
+        else:
+            out.append(P(n, nm, 'input', 'L'))
+    return out
+
+def lvc16245_pins():
+    t = {1: '1DIR', 2: '1B1', 3: '1B2', 4: 'GND', 5: '1B3', 6: '1B4', 7: 'VCC', 8: '1B5', 9: '1B6', 10: 'GND',
+         11: '1B7', 12: '1B8', 13: '2B1', 14: '2B2', 15: 'GND', 16: '2B3', 17: '2B4', 18: 'VCC', 19: '2B5',
+         20: '2B6', 21: 'GND', 22: '2B7', 23: '2B8', 24: '2DIR', 25: '2OE', 26: '2A8', 27: '2A7', 28: 'GND',
+         29: '2A6', 30: '2A5', 31: 'VCC', 32: '2A4', 33: '2A3', 34: 'GND', 35: '2A2', 36: '2A1', 37: '1A8',
+         38: '1A7', 39: 'GND', 40: '1A6', 41: '1A5', 42: 'VCC', 43: '1A4', 44: '1A3', 45: 'GND', 46: '1A2',
+         47: '1A1', 48: '1OE'}
+    out = []
+    for n, nm in t.items():
+        if nm in ('GND', 'VCC'):
+            out.append(P(n, nm, 'power_in', 'R'))
+        elif nm[1] in 'AB' and nm[1:] not in ('DIR',):
+            out.append(P(n, nm, 'bidirectional', 'L' if nm[1] == 'A' else 'R'))
+        else:
+            out.append(P(n, nm, 'input', 'L'))
+    return out
+
+LVC08 = [P(1, '1A', 'input', 'L'), P(2, '1B', 'input', 'L'), P(3, '1Y', 'output', 'R'), P(4, '2A', 'input', 'L'),
+         P(5, '2B', 'input', 'L'), P(6, '2Y', 'output', 'R'), P(7, 'GND', 'power_in', 'R'), P(8, '3Y', 'output', 'R'),
+         P(9, '3A', 'input', 'L'), P(10, '3B', 'input', 'L'), P(11, '4Y', 'output', 'R'), P(12, '4A', 'input', 'L'),
+         P(13, '4B', 'input', 'L'), P(14, 'VCC', 'power_in', 'R')]
+
+SLG46826 = [P(1, 'IO14', 'bidirectional', 'R'), P(2, 'IO13', 'bidirectional', 'R'), P(3, 'IO12', 'bidirectional', 'R'),
+            P(4, 'IO11', 'bidirectional', 'R'), P(5, 'IO10', 'bidirectional', 'L'), P(6, 'IO9', 'bidirectional', 'L'),
+            P(7, 'VDD2', 'power_in', 'R'), P(8, 'IO8', 'bidirectional', 'L'), P(9, 'IO7', 'output', 'R'),
+            P(10, 'GND', 'power_in', 'R'), P(11, 'IO6', 'output', 'R'), P(12, 'SDA', 'bidirectional', 'R'),
+            P(13, 'SCL', 'input', 'R'), P(14, 'IO5', 'bidirectional', 'L'), P(15, 'IO4', 'bidirectional', 'L'),
+            P(16, 'IO3', 'bidirectional', 'L'), P(17, 'IO2', 'bidirectional', 'L'), P(18, 'IO1', 'bidirectional', 'L'),
+            P(19, 'IO0', 'bidirectional', 'L'), P(20, 'VDD', 'power_in', 'R')]
+
+TPS3613 = [P(1, 'VOUT', 'power_out', 'R'), P(2, 'VDD', 'power_in', 'L'), P(3, 'GND', 'power_in', 'L'),
+           P(4, 'nMR', 'input', 'L'), P(5, 'CEIN', 'input', 'L'), P(6, 'CEOUT', 'output', 'R'),
+           P(7, 'RESET', 'output', 'R'), P(8, 'SENSE', 'input', 'L'), P(9, 'nRESET', 'output', 'R'),
+           P(10, 'VBAT', 'power_in', 'L')]
+
+TLV755 = [P(1, 'IN', 'power_in', 'L'), P(2, 'GND', 'power_in', 'L'), P(3, 'EN', 'input', 'L'),
+          P(4, 'NC', 'no_connect', 'R'), P(5, 'OUT', 'power_out', 'R')]
+
+TWO = [P(1, '1', 'passive', 'L'), P(2, '2', 'passive', 'R')]
+BAT = [P(1, '+', 'passive', 'R'), P(2, '-', 'passive', 'R')]
+SW_DPDT = [P(1, 'A1', 'passive', 'L'), P(2, 'C1', 'passive', 'L'), P(3, 'B1', 'passive', 'L'),
+           P(4, 'A2', 'passive', 'R'), P(5, 'C2', 'passive', 'R'), P(6, 'B2', 'passive', 'R')]
+HDR4 = [P(1, '1', 'passive', 'R'), P(2, '2', 'passive', 'R'), P(3, '3', 'passive', 'R'), P(4, '4', 'passive', 'R')]
+
+# symbol name -> (pins, footprint, default value, reference prefix, description)
+SYMBOLS = {
+    'CY62187EV30': (sram_pins(), '16MB_CD32X:FBGA-48_8x9.5mm_6x8_P0.75mm', 'CY62187EV30LL-55BAXI', 'U',
+                    '64 Mbit (4M x 16) SRAM, 2.2-3.6 V, 48-ball FBGA'),
+    'SN74LVC16244A': (lvc16244_pins(), 'Package_SO:TSSOP-48_6.1x12.5mm_P0.5mm', 'SN74LVC16244ADGGR', 'U',
+                      '16-bit buffer, 3.3 V, 5 V tolerant inputs, Ioff'),
+    'SN74LVC16245A': (lvc16245_pins(), 'Package_SO:TSSOP-48_6.1x12.5mm_P0.5mm', 'SN74LVC16245ADGGR', 'U',
+                      '16-bit transceiver, 3.3 V, 5 V tolerant I/O, Ioff'),
+    'SN74LVC08A': (LVC08, 'Package_SO:TSSOP-14_4.4x5mm_P0.65mm', 'SN74LVC08APWR', 'U', 'quad AND, 3.3 V'),
+    'SLG46826': (SLG46826, 'Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm', 'SLG46826G', 'U', 'GreenPAK, mapper'),
+    'TPS3613-01': (TPS3613, 'Package_SO:MSOP-10_3x3mm_P0.5mm', 'TPS3613-01DGSR', 'U',
+                   'battery-backup supervisor with chip-enable gating'),
+    'TLV75533P': (TLV755, 'Package_TO_SOT_SMD:SOT-23-5', 'TLV75533PDBVR', 'U', 'LDO 3.3 V 500 mA'),
+    'R': (TWO, 'Resistor_SMD:R_0603_1608Metric', '100k', 'R', 'resistor'),
+    'C': (TWO, 'Capacitor_SMD:C_0603_1608Metric', '100n', 'C', 'capacitor'),
+    'BATTERY': (BAT, 'Battery:BatteryHolder_Keystone_1058_1x2032', 'CR2032', 'BT', 'coin cell (as v01)'),
+    'SW_DPDT': (SW_DPDT, 'Button_Switch_SMD:SW_DPDT_CK_JS202011JCQN', 'JS202011JCQN', 'SW', 'MD/CD switch (as v01)'),
+    'HEADER4': (HDR4, 'Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical', 'GreenPAK I2C', 'J',
+                'programming header: 5V SDA SCL GND'),
+}
+
+# ---- the parts: ref -> (symbol, value or None, {pin number: net})  (unlisted pins = no connect)
+PARTS = {}
+
+def sram(ref, ce2):
+    m = {}
+    for num, name, _, _ in SYMBOLS['CY62187EV30'][0]:
+        if name.startswith('A'):
+            m[num] = 'SA' + name[1:]
+        elif name.startswith('IO'):
+            m[num] = 'SD' + name[2:]
+        else:
+            m[num] = {'VCC': 'VSRAM', 'VSS': 'GND', 'nCE1': 'S_nCE1', 'CE2': ce2, 'nOE': 'S_nOE',
+                      'nWE': 'S_nWE', 'nBHE': 'S_nBHE', 'nBLE': 'S_nBLE'}[name]
+    return m
+
+PARTS['U1'] = ('CY62187EV30', None, sram('U1', 'S_CE2_0'))   # pages 0-3 (front)
+PARTS['U2'] = ('CY62187EV30', None, sram('U2', 'S_CE2_1'))   # pages 4-7 (back)
+
+def buf(ins):  # 16244: ins = {'1A1': net in, ...} -> outputs named by the caller
+    m = {}
+    for num, name, _, _ in SYMBOLS['SN74LVC16244A'][0]:
+        if name == 'GND':
+            m[num] = 'GND'
+        elif name == 'VCC':
+            m[num] = '+3V3'
+        elif name.endswith('OE'):
+            m[num] = 'GND'                       # always on (the outputs only drive the SRAM side)
+    return m
+
+U3 = buf(None)   # address A1..A16 -> SA0..SA15
+U4 = buf(None)   # address A17..A20, pages, chip selects, /CE, /OE
+p16244 = {name: num for num, name, _, _ in SYMBOLS['SN74LVC16244A'][0]}
+for i in range(16):
+    g, b = i // 4 + 1, i % 4 + 1
+    U3[p16244[f'{g}A{b}']] = f'CA{i + 1}'
+    U3[p16244[f'{g}Y{b}']] = f'SA{i}'
+u4map = [('CA17', 'SA16'), ('CA18', 'SA17'), ('CA19', 'SA18'), ('CA20', 'SA19'),
+         ('PG20', 'SA20'), ('PG21', 'SA21'), ('PCS0', 'S_CE2_0'), ('PCS1', 'S_CE2_1'),
+         ('nCE', 'S_CEIN'), ('nOE', 'S_nOE')]
+for i in range(16):
+    g, b = i // 4 + 1, i % 4 + 1
+    if i < len(u4map):
+        U4[p16244[f'{g}A{b}']] = u4map[i][0]
+        U4[p16244[f'{g}Y{b}']] = u4map[i][1]
+    else:
+        U4[p16244[f'{g}A{b}']] = 'GND'          # unused inputs tied low, outputs open
+PARTS['U3'] = ('SN74LVC16244A', None, U3)
+PARTS['U4'] = ('SN74LVC16244A', None, U4)
+
+U5 = {}
+for num, name, _, _ in SYMBOLS['SN74LVC16245A'][0]:
+    if name == 'GND':
+        U5[num] = 'GND'
+    elif name == 'VCC':
+        U5[num] = '+3V3'
+    elif name.endswith('DIR'):
+        U5[num] = 'nOE'      # read (/OE low): B (SRAM) -> A (cart); otherwise A -> B
+    elif name.endswith('OE'):
+        U5[num] = 'nCE'      # only while the cart is selected
+    else:
+        bank, side, bit = int(name[0]), name[1], int(name[2])
+        d = (bank - 1) * 8 + bit - 1
+        U5[num] = ('CD' if side == 'A' else 'SD') + str(d)
+PARTS['U5'] = ('SN74LVC16245A', None, U5)
+
+PARTS['U6'] = ('SN74LVC08A', None, {
+    '1': 'nLWR', '2': 'nUWR', '3': 'S_nWE',      # write if either byte strobe is low
+    '4': 'nLWR', '5': 'nOE', '6': 'S_nBLE',       # low byte on a low-byte write or any read
+    '9': 'nUWR', '10': 'nOE', '8': 'S_nBHE',      # high byte on a high-byte write or any read
+    '12': 'GND', '13': 'GND',                     # spare gate, output 11 open
+    '7': 'GND', '14': '+3V3'})
+
+PARTS['U7'] = ('SLG46826', None, {
+    '19': 'nTIME', '18': 'nLWR', '17': 'CA1', '16': 'CA2', '15': 'CA21', '14': 'nRESET',
+    '8': 'CD0', '6': 'CD1', '5': 'CD2',
+    '4': 'PG20', '3': 'PG21', '2': 'PCS0', '1': 'PCS1',
+    '12': 'GP_SDA', '13': 'GP_SCL', '20': '+5V', '7': '+5V', '10': 'GND'})
+
+PARTS['U8'] = ('TPS3613-01', None, {
+    '1': 'VSRAM', '2': '+3V3', '3': 'GND', '4': '+3V3', '5': 'S_CEIN', '6': 'S_nCE1',
+    '8': 'SENSE', '10': 'VBAT'})                 # 7 RESET and 9 /RESET not used
+
+PARTS['U9'] = ('TLV75533P', None, {'1': '+5V', '2': 'GND', '3': '+5V', '5': '+3V3'})
+
+PARTS['BT1'] = ('BATTERY', None, {'1': 'VBAT', '2': 'GND'})
+PARTS['SW1'] = ('SW_DPDT', None, {'2': 'nCART', '5': 'nCART', '3': 'GND', '6': 'GND'})   # as v01 SW2
+PARTS['J2'] = ('HEADER4', None, {'1': '+5V', '2': 'GP_SDA', '3': 'GP_SCL', '4': 'GND'})
+
+RES = [  # ref, value, net1, net2, why
+    ('R1', '4.7k', '+5V', 'nCART', '/CART pull-up (as v01 R1); SW1 grounds it'),
+    ('R2', '330k', '+5V', 'SENSE', 'power-fail divider: trips at 1.15 V x 450/120 = 4.3 V'),
+    ('R3', '120k', 'SENSE', 'GND', 'power-fail divider'),
+    ('R4', '4.7k', '+5V', 'GP_SDA', 'I2C pull-up for programming the GreenPAK'),
+    ('R5', '4.7k', '+5V', 'GP_SCL', 'I2C pull-up'),
+    ('R6', '100k', 'S_CE2_0', 'GND', 'keeps U1 deselected while the console is off (datasheet: CE2 at CMOS level)'),
+    ('R7', '100k', 'S_CE2_1', 'GND', 'keeps U2 deselected while the console is off'),
+    ('R8', '100k', 'SA20', 'GND', 'A20 at CMOS level in standby (datasheet)'),
+    ('R9', '100k', 'SA21', 'GND', 'A21 at CMOS level in standby (datasheet)'),
+    ('R10', '100k', 'VSRAM', 'S_nBLE', 'BLE at CMOS level in standby (datasheet)'),
+    ('R11', '100k', 'VSRAM', 'S_nBHE', 'BHE at CMOS level in standby (datasheet)'),
+    ('R12', '100k', 'VSRAM', 'S_nWE', 'no stray write while U6 is unpowered'),
+]
+for ref, val, a, b, why in RES:
+    PARTS[ref] = ('R', val, {'1': a, '2': b})
+
+CAPS = [  # ref, value, net, why
+    ('C1', '100n', 'VSRAM', 'U1 ball D6'), ('C2', '100n', 'VSRAM', 'U1 ball E1'),
+    ('C3', '100n', 'VSRAM', 'U2 ball D6'), ('C4', '100n', 'VSRAM', 'U2 ball E1'),
+    ('C5', '100n', '+3V3', 'U3 pin 7'), ('C6', '100n', '+3V3', 'U3 pin 18'), ('C7', '100n', '+3V3', 'U3 pin 31'),
+    ('C8', '100n', '+3V3', 'U3 pin 42'),
+    ('C9', '100n', '+3V3', 'U4 pin 7'), ('C10', '100n', '+3V3', 'U4 pin 18'), ('C11', '100n', '+3V3', 'U4 pin 31'),
+    ('C12', '100n', '+3V3', 'U4 pin 42'),
+    ('C13', '100n', '+3V3', 'U5 pin 7'), ('C14', '100n', '+3V3', 'U5 pin 18'), ('C15', '100n', '+3V3', 'U5 pin 31'),
+    ('C16', '100n', '+3V3', 'U5 pin 42'),
+    ('C17', '100n', '+3V3', 'U6 pin 14'), ('C18', '100n', '+5V', 'U7 VDD / VDD2'),
+    ('C19', '100n', '+3V3', 'U8 VDD'), ('C20', '1u', 'VSRAM', 'U8 VOUT'),
+    ('C21', '1u', '+5V', 'U9 IN (datasheet: >= 1 uF)'), ('C22', '1u', '+3V3', 'U9 OUT (datasheet: >= 1 uF, X5R/X7R)'),
+    ('C23', '10u', '+5V', 'bulk at the edge connector'),
+]
+for ref, val, net, why in CAPS:
+    PARTS[ref] = ('C', val, {'1': net, '2': 'GND'})
+
+# nets with no output-type driver in the schematic, marked with a PWR_FLAG for the ERC
+PWR_FLAGS = ['VBAT']

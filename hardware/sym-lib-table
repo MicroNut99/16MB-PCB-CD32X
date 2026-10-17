@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "16MB_CD32X")(type "KiCad")(uri "${KIPRJMOD}/16MB_CD32X.kicad_sym")(options "")(descr "16MB-PCB-CD32X project symbols (generated)"))
+)

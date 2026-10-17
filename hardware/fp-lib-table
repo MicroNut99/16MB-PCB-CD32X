@@ -1,0 +1,5 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "16MB_CD32X")(type "KiCad")(uri "${KIPRJMOD}/16MB_CD32X.pretty")(options "")(descr "CY62187 FBGA-48 footprint (generated)"))
+  (lib (name "MegaDriveCart")(type "KiCad")(uri "${KIPRJMOD}/MegaDriveCart.pretty")(options "")(descr "MiGeRA's Mega Drive cart footprints (v01, CERN OHL v1.2)"))
+)
