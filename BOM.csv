@@ -23,7 +23,7 @@ C20,1u,Capacitor_SMD:C_0603_1608Metric,capacitor
 C21,1u,Capacitor_SMD:C_0603_1608Metric,capacitor
 C22,1u,Capacitor_SMD:C_0603_1608Metric,capacitor
 C23,10u,Capacitor_SMD:C_0603_1608Metric,capacitor
-J1,MD cart edge,MegaDriveCart:md_cart_edge_conn,cart edge (v01)
+J1,MD cart edge,MegaDriveCart:md_cart_edge_conn,"cart edge (v01, MiGeRA)"
 J2,GreenPAK I2C,Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical,programming header: 5V SDA SCL GND
 R1,4.7k,Resistor_SMD:R_0603_1608Metric,resistor
 R2,330k,Resistor_SMD:R_0603_1608Metric,resistor

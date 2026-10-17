@@ -1,4 +1,4 @@
-# 16MB-PCB-CD32X - design notes (rev 0.1, schematic draft)
+# 16MB-PCB-CD32X - design notes (rev 0.2, schematic draft)
 
 16 MB of battery-backed SRAM on a Mega Drive cart for the Sega CD + 32X (and plain Mega Drive),
 built on MiGeRA's Mega RAM-Cart 4MB (CERN OHL v1.2) as remixed by MicroNut99 (v01).

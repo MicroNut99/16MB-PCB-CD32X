@@ -5,14 +5,14 @@ two Infineon CY62187EV30 (64 Mbit each), 3.3 V buffers to the 5 V cart bus, a Gr
 and TPS3613 battery backup. Based on **Mega RAM-Cart 4MB by MiGeRA**, remixed by MicroNut99,
 CERN OHL v1.2 (see `LICENSE-CERN-OHL-1.2.txt`).
 
-> **Status: rev 0.1, schematic draft.** No board layout yet. Not built, not tested.
+> **Status: rev 0.2, schematic draft (one A3 sheet in 7 blocks).** Board layout in progress. Not built, not tested.
 
 ## What's here
 
 | Path | What |
 |---|---|
 | `hardware/16mb_cd32x.kicad_pro` | KiCad 9 project (open this) |
-| `hardware/16mb_cd32x.kicad_sch` | schematic, one A2 sheet: every pin carries its net label |
+| `hardware/16mb_cd32x.kicad_sch` | schematic, one A3 sheet in 7 blocks (cart edge, buffers, SRAM, data, logic, mapper, power) |
 | `hardware/16MB_CD32X.kicad_sym` | project symbols |
 | `hardware/16MB_CD32X.pretty/` | CY62187 48-ball FBGA footprint (0.75 mm pitch) |
 | `hardware/MegaDriveCart.pretty/` | MiGeRA's cart-edge footprints from v01 |

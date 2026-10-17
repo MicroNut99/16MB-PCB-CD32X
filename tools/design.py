@@ -268,3 +268,70 @@ for ref, val, net, why in CAPS:
 
 # nets with no output-type driver in the schematic, marked with a PWR_FLAG for the ERC
 PWR_FLAGS = ['VBAT']
+
+# ---- how each symbol is drawn: pin numbers top-to-bottom on the left / right side (None = gap),
+# left-to-right on the top / bottom edge (power pins). Used by tools/gen_schematic.py.
+def _sram_layout():
+    by = {name: num for num, name, _, _ in SYMBOLS['CY62187EV30'][0]}
+    return dict(left=[by[f'A{i}'] for i in range(22)],
+                right=[by[f'IO{i}'] for i in range(16)] + [None] +
+                      [by[n] for n in ('nCE1', 'CE2', 'nOE', 'nWE', 'nBLE', 'nBHE')],
+                top=[by_n for by_n in [n for n, nm, _, _ in SYMBOLS['CY62187EV30'][0] if nm == 'VCC']],
+                bottom=[n for n, nm, _, _ in SYMBOLS['CY62187EV30'][0] if nm == 'VSS'])
+
+S = lambda *a: [None if x is None else str(x) for x in a]
+LAYOUT = {
+    'CY62187EV30': _sram_layout(),
+    'SN74LVC16244A': dict(left=S(47, 46, 44, 43, None, 41, 40, 38, 37, None, 36, 35, 33, 32, None, 30, 29, 27, 26, None,
+                                 1, 48, 25, 24),
+                          right=S(2, 3, 5, 6, None, 8, 9, 11, 12, None, 13, 14, 16, 17, None, 19, 20, 22, 23),
+                          top=S(7, 18, 31, 42), bottom=S(4, 10, 15, 21, 28, 34, 39, 45)),
+    'SN74LVC16245A': dict(left=S(47, 46, 44, 43, 41, 40, 38, 37, None, 36, 35, 33, 32, 30, 29, 27, 26, None, 1, 48, 24, 25),
+                          right=S(2, 3, 5, 6, 8, 9, 11, 12, None, 13, 14, 16, 17, 19, 20, 22, 23),
+                          top=S(7, 18, 31, 42), bottom=S(4, 10, 15, 21, 28, 34, 39, 45)),
+    'SN74LVC08A': dict(left=S(1, 2, None, 4, 5, None, 9, 10, None, 12, 13),
+                       right=S(None, 3, None, None, 6, None, None, 8, None, None, 11), top=S(14), bottom=S(7)),
+    'SLG46826': dict(left=S(19, 18, 17, 16, 15, 14, None, 8, 6, 5),
+                     right=S(4, 3, 2, 1, None, 11, 9, None, 12, 13), top=S(20, 7), bottom=S(10)),
+    'TPS3613-01': dict(left=S(10, 8, 4, 5), right=S(1, 6, 7, 9), top=S(2), bottom=S(3)),
+    'TLV75533P': dict(left=S(1, 3), right=S(5, 4), top=[], bottom=S(2)),
+    'SW_DPDT': dict(left=S(1, 2, 3), right=S(4, 5, 6), top=[], bottom=[]),
+    'HEADER4': dict(left=[], right=S(1, 2, 3, 4), top=[], bottom=[]),
+}
+POWER_NETS = ['+5V', '+3V3', 'VSRAM', 'VBAT', 'GND']
+
+# where each part goes on the A3 sheet (mm, sheet coordinates: x right, y down) and the block frames
+BLOCKS = [  # title, x1, y1, x2, y2, note
+    ('1  CART EDGE', 12, 12, 95, 150, 'MiGeRA v01 connector. CA1..CA21 = 68000 A1..A21.'),
+    ('2  ADDRESS + CONTROL BUFFERS 5 V -> 3.3 V', 97, 12, 215, 125, 'LVC: 5 V tolerant inputs, Ioff when unpowered.'),
+    ('3  SRAM 2 x CY62187EV30', 217, 12, 315, 125, 'U1 = pages 0-3 (front), U2 = pages 4-7 (back).'),
+    ('4  DATA TRANSCEIVER', 317, 12, 408, 125, 'On only while /CE is low. /OE low = read.'),
+    ('5  WRITE / BYTE LOGIC + STANDBY PULLS', 12, 153, 130, 285, 'Pulls hold SRAM inputs at CMOS levels on battery.'),
+    ('6  MAPPER (GreenPAK)', 132, 128, 245, 285, 'Registers 0xA130F1 / 0xA130F3, see docs/DESIGN.md.'),
+    ('7  POWER + BATTERY BACKUP', 247, 128, 408, 250, 'U8: VSRAM from the battery, /CE1 blocked below 4.3 V.'),
+]
+PLACE = {  # ref: (x, y)   centre of the symbol
+    'J1': (52.07, 50.8), 'SW1': (80.01, 137.16),
+    'U3': (125.73, 63.5), 'U4': (186.69, 63.5),
+    'U1': (241.3, 63.5), 'U2': (292.1, 63.5),
+    'U5': (360.68, 63.5),
+    'U6': (40.64, 210.82),
+    'U7': (171.45, 190.5), 'J2': (227.33, 195.58),
+    'U9': (274.32, 151.13), 'U8': (350.52, 171.45), 'BT1': (320.04, 203.2),
+}
+# small parts: ref -> (x, y)   (resistors and capacitors are drawn upright, pin 1 at the top)
+PLACE_SMALL = {
+    'R1': (67.31, 133.35),
+    'R6': (78.74, 180.34), 'R7': (88.9, 180.34), 'R8': (99.06, 180.34), 'R9': (109.22, 180.34),
+    'R10': (78.74, 233.68), 'R11': (88.9, 233.68), 'R12': (99.06, 233.68),
+    'C17': (25.4, 254.0),
+    'C5': (114.3, 111.76), 'C6': (121.92, 111.76), 'C7': (129.54, 111.76), 'C8': (137.16, 111.76),
+    'C9': (175.26, 111.76), 'C10': (182.88, 111.76), 'C11': (190.5, 111.76), 'C12': (198.12, 111.76),
+    'C1': (232.41, 111.76), 'C2': (240.03, 111.76), 'C3': (283.21, 111.76), 'C4': (290.83, 111.76),
+    'C13': (349.25, 111.76), 'C14': (356.87, 111.76), 'C15': (364.49, 111.76), 'C16': (372.11, 111.76),
+    'C18': (152.4, 233.68), 'R4': (209.55, 167.64), 'R5': (217.17, 167.64),
+    'C23': (254.0, 167.64), 'C21': (261.62, 167.64), 'C22': (294.64, 167.64),
+    'R2': (317.5, 151.13), 'R3': (317.5, 166.37), 'C19': (373.38, 151.13), 'C20': (382.27, 189.23),
+}
+# pins joined by a drawn wire instead of two labels (the net keeps one label, on the first pin)
+WIRES = [('R2.2', 'R3.1'), ('R1.2', 'SW1.2')]
