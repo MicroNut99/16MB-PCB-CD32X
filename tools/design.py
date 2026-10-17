@@ -8,6 +8,7 @@ Sources for every pin number (checked Oct 17 2026):
   SN74LVC16244A    TI datasheet, DGG (TSSOP-48) pin table
   SN74LVC16245A    TI datasheet, DGG (TSSOP-48) pin table
   SN74LVC08A       TI datasheet (SN74LVC08A-Q1 SCES480E), PW (TSSOP-14) pin table
+  SN74LVC1G32      DBV (SOT-23-5): 1, 2 inputs, 3 GND, 4 Y, 5 VCC (OR gate: the two inputs are interchangeable)
   SLG46826         Renesas datasheet, TSSOP-20 pin table
   TPS3613-01       TI datasheet, DGS (MSOP-10) pin table
   TLV75533P        TI datasheet TLV755P, DBV (SOT-23-5) pin table
@@ -117,6 +118,8 @@ TPS3613 = [P(1, 'VOUT', 'power_out', 'R'), P(2, 'VDD', 'power_in', 'L'), P(3, 'G
 TLV755 = [P(1, 'IN', 'power_in', 'L'), P(2, 'GND', 'power_in', 'L'), P(3, 'EN', 'input', 'L'),
           P(4, 'NC', 'no_connect', 'R'), P(5, 'OUT', 'power_out', 'R')]
 
+LVC1G32 = [P(1, 'A', 'input', 'L'), P(2, 'B', 'input', 'L'), P(3, 'GND', 'power_in', 'R'), P(4, 'Y', 'output', 'R'),
+           P(5, 'VCC', 'power_in', 'R')]
 TWO = [P(1, '1', 'passive', 'L'), P(2, '2', 'passive', 'R')]
 BAT = [P(1, '+', 'passive', 'R'), P(2, '-', 'passive', 'R')]
 SW_DPDT = [P(1, 'A1', 'passive', 'L'), P(2, 'C1', 'passive', 'L'), P(3, 'B1', 'passive', 'L'),
@@ -135,6 +138,7 @@ SYMBOLS = {
     'SLG46826': (SLG46826, 'Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm', 'SLG46826G', 'U', 'GreenPAK, mapper'),
     'TPS3613-01': (TPS3613, 'Package_SO:MSOP-10_3x3mm_P0.5mm', 'TPS3613-01DGSR', 'U',
                    'battery-backup supervisor with chip-enable gating'),
+    'SN74LVC1G32': (LVC1G32, 'Package_TO_SOT_SMD:SOT-23-5', 'SN74LVC1G32DBVR', 'U', 'single OR, 3.3 V, 5 V tolerant inputs'),
     'TLV75533P': (TLV755, 'Package_TO_SOT_SMD:SOT-23-5', 'TLV75533PDBVR', 'U', 'LDO 3.3 V 500 mA'),
     'R': (TWO, 'Resistor_SMD:R_0603_1608Metric', '100k', 'R', 'resistor'),
     'C': (TWO, 'Capacitor_SMD:C_0603_1608Metric', '100n', 'C', 'capacitor'),
@@ -202,7 +206,7 @@ for num, name, _, _ in SYMBOLS['SN74LVC16245A'][0]:
     elif name.endswith('DIR'):
         U5[num] = 'nOE'      # read (/OE low): B (SRAM) -> A (cart); otherwise A -> B
     elif name.endswith('OE'):
-        U5[num] = 'nCE'      # only while the cart is selected
+        U5[num] = 'nXCVR'    # rev 0.3: on only while the cart is selected AND a read or write strobe is low (U10)
     else:
         bank, side, bit = int(name[0]), name[1], int(name[2])
         d = (bank - 1) * 8 + bit - 1
@@ -213,12 +217,12 @@ PARTS['U6'] = ('SN74LVC08A', None, {
     '1': 'nLWR', '2': 'nUWR', '3': 'S_nWE',      # write if either byte strobe is low
     '4': 'nLWR', '5': 'nOE', '6': 'S_nBLE',       # low byte on a low-byte write or any read
     '9': 'nUWR', '10': 'nOE', '8': 'S_nBHE',      # high byte on a high-byte write or any read
-    '12': 'GND', '13': 'GND',                     # spare gate, output 11 open
+    '12': 'nOE', '13': 'S_nWE', '11': 'nACC',     # rev 0.3: low while a read or a write strobe is active
     '7': 'GND', '14': '+3V3'})
 
-PARTS['U7'] = ('SLG46826', None, {
-    '19': 'nTIME', '18': 'nLWR', '17': 'CA1', '16': 'CA2', '15': 'CA21', '14': 'nRESET',
-    '8': 'CD0', '6': 'CD1', '5': 'CD2',
+PARTS['U7'] = ('SLG46826', None, {   # rev 0.3 (review): even-byte registers 0xA130F0 / 0xA130F2 via /UWR, D8..D10
+    '19': 'nTIME', '18': 'nUWR', '17': 'CA1', '16': 'CA2', '15': 'CA21', '14': 'nRESET',
+    '8': 'CD8', '6': 'CD9', '5': 'CD10',
     '4': 'PG20', '3': 'PG21', '2': 'PCS0', '1': 'PCS1',
     '12': 'GP_SDA', '13': 'GP_SCL', '20': '+5V', '7': '+5V', '10': 'GND'})
 
@@ -227,6 +231,7 @@ PARTS['U8'] = ('TPS3613-01', None, {
     '8': 'SENSE', '10': 'VBAT'})                 # 7 RESET and 9 /RESET not used
 
 PARTS['U9'] = ('TLV75533P', None, {'1': '+5V', '2': 'GND', '3': '+5V', '5': '+3V3'})
+PARTS['U10'] = ('SN74LVC1G32', None, {'1': 'nCE', '2': 'nACC', '3': 'GND', '4': 'nXCVR', '5': '+3V3'})   # U5 enable
 
 PARTS['BT1'] = ('BATTERY', None, {'1': 'VBAT', '2': 'GND'})
 PARTS['SW1'] = ('SW_DPDT', None, {'2': 'nCART', '5': 'nCART', '3': 'GND', '6': 'GND'})   # as v01 SW2
@@ -242,9 +247,9 @@ RES = [  # ref, value, net1, net2, why
     ('R7', '100k', 'S_CE2_1', 'GND', 'keeps U2 deselected while the console is off'),
     ('R8', '100k', 'SA20', 'GND', 'A20 at CMOS level in standby (datasheet)'),
     ('R9', '100k', 'SA21', 'GND', 'A21 at CMOS level in standby (datasheet)'),
-    ('R10', '100k', 'VSRAM', 'S_nBLE', 'BLE at CMOS level in standby (datasheet)'),
-    ('R11', '100k', 'VSRAM', 'S_nBHE', 'BHE at CMOS level in standby (datasheet)'),
-    ('R12', '100k', 'VSRAM', 'S_nWE', 'no stray write while U6 is unpowered'),
+    ('R10', '47k', 'VSRAM', 'S_nBLE', 'BLE at CMOS level in standby (datasheet); 47k against LVC Ioff (review)'),
+    ('R11', '47k', 'VSRAM', 'S_nBHE', 'BHE at CMOS level in standby (datasheet)'),
+    ('R12', '47k', 'VSRAM', 'S_nWE', 'no stray write while U6 is unpowered'),
 ]
 for ref, val, a, b, why in RES:
     PARTS[ref] = ('R', val, {'1': a, '2': b})
@@ -260,8 +265,10 @@ CAPS = [  # ref, value, net, why
     ('C16', '100n', '+3V3', 'U5 pin 42'),
     ('C17', '100n', '+3V3', 'U6 pin 14'), ('C18', '100n', '+5V', 'U7 VDD / VDD2'),
     ('C19', '100n', '+3V3', 'U8 VDD'), ('C20', '1u', 'VSRAM', 'U8 VOUT'),
-    ('C21', '1u', '+5V', 'U9 IN (datasheet: >= 1 uF)'), ('C22', '1u', '+3V3', 'U9 OUT (datasheet: >= 1 uF, X5R/X7R)'),
+    ('C21', '2.2u', '+5V', 'U9 IN (datasheet: >= 1 uF; 2.2u for DC-bias derating)'),
+    ('C22', '2.2u', '+3V3', 'U9 OUT (datasheet: >= 1 uF effective, X5R/X7R)'),
     ('C23', '10u', '+5V', 'bulk at the edge connector'),
+    ('C24', '100n', '+5V', 'U7 VDD2 (pin 7)'), ('C25', '10u', 'VSRAM', 'SRAM bulk'), ('C26', '100n', '+3V3', 'U10'),
 ]
 for ref, val, net, why in CAPS:
     PARTS[ref] = ('C', val, {'1': net, '2': 'GND'})
@@ -295,6 +302,7 @@ LAYOUT = {
                      right=S(4, 3, 2, 1, None, 11, 9, None, 12, 13), top=S(20, 7), bottom=S(10)),
     'TPS3613-01': dict(left=S(10, 8, 4, 5), right=S(1, 6, 7, 9), top=S(2), bottom=S(3)),
     'TLV75533P': dict(left=S(1, 3), right=S(5, 4), top=[], bottom=S(2)),
+    'SN74LVC1G32': dict(left=S(1, 2), right=S(4), top=S(5), bottom=S(3)),
     'SW_DPDT': dict(left=S(1, 2, 3), right=S(4, 5, 6), top=[], bottom=[]),
     'HEADER4': dict(left=[], right=S(1, 2, 3, 4), top=[], bottom=[]),
 }
@@ -305,7 +313,7 @@ BLOCKS = [  # title, x1, y1, x2, y2, note
     ('1  CART EDGE', 12, 12, 95, 150, 'MiGeRA v01 connector. CA1..CA21 = 68000 A1..A21.'),
     ('2  ADDRESS + CONTROL BUFFERS 5 V -> 3.3 V', 97, 12, 215, 125, 'LVC: 5 V tolerant inputs, Ioff when unpowered.'),
     ('3  SRAM 2 x CY62187EV30', 217, 12, 315, 125, 'U1 = pages 0-3 (front), U2 = pages 4-7 (back).'),
-    ('4  DATA TRANSCEIVER', 317, 12, 408, 125, 'On only while /CE is low. /OE low = read.'),
+    ('4  DATA TRANSCEIVER', 317, 12, 408, 125, 'On only while /CE and a read or write strobe are low (U10). /OE low = read.'),
     ('5  WRITE / BYTE LOGIC + STANDBY PULLS', 12, 153, 130, 285, 'Pulls hold SRAM inputs at CMOS levels on battery.'),
     ('6  MAPPER (GreenPAK)', 132, 128, 245, 285, 'Registers 0xA130F1 / 0xA130F3, see docs/DESIGN.md.'),
     ('7  POWER + BATTERY BACKUP', 247, 128, 408, 250, 'U8: VSRAM from the battery, /CE1 blocked below 4.3 V.'),
@@ -314,7 +322,7 @@ PLACE = {  # ref: (x, y)   centre of the symbol
     'J1': (52.07, 50.8), 'SW1': (80.01, 137.16),
     'U3': (125.73, 63.5), 'U4': (186.69, 63.5),
     'U1': (241.3, 63.5), 'U2': (292.1, 63.5),
-    'U5': (360.68, 63.5),
+    'U5': (360.68, 63.5), 'U10': (393.7, 101.6),
     'U6': (40.64, 210.82),
     'U7': (171.45, 190.5), 'J2': (227.33, 195.58),
     'U9': (274.32, 151.13), 'U8': (350.52, 171.45), 'BT1': (320.04, 203.2),
@@ -332,6 +340,7 @@ PLACE_SMALL = {
     'C18': (152.4, 233.68), 'R4': (209.55, 167.64), 'R5': (217.17, 167.64),
     'C23': (254.0, 167.64), 'C21': (261.62, 167.64), 'C22': (294.64, 167.64),
     'R2': (317.5, 151.13), 'R3': (317.5, 166.37), 'C19': (373.38, 151.13), 'C20': (382.27, 189.23),
+    'C24': (160.02, 233.68), 'C25': (298.45, 111.76), 'C26': (402.59, 111.76),
 }
 # pins joined by a drawn wire instead of two labels (the net keeps one label, on the first pin)
 WIRES = [('R2.2', 'R3.1'), ('R1.2', 'SW1.2')]

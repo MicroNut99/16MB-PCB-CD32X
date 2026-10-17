@@ -20,9 +20,12 @@ C17,100n,Capacitor_SMD:C_0603_1608Metric,capacitor
 C18,100n,Capacitor_SMD:C_0603_1608Metric,capacitor
 C19,100n,Capacitor_SMD:C_0603_1608Metric,capacitor
 C20,1u,Capacitor_SMD:C_0603_1608Metric,capacitor
-C21,1u,Capacitor_SMD:C_0603_1608Metric,capacitor
-C22,1u,Capacitor_SMD:C_0603_1608Metric,capacitor
+C21,2.2u,Capacitor_SMD:C_0603_1608Metric,capacitor
+C22,2.2u,Capacitor_SMD:C_0603_1608Metric,capacitor
 C23,10u,Capacitor_SMD:C_0603_1608Metric,capacitor
+C24,100n,Capacitor_SMD:C_0603_1608Metric,capacitor
+C25,10u,Capacitor_SMD:C_0603_1608Metric,capacitor
+C26,100n,Capacitor_SMD:C_0603_1608Metric,capacitor
 J1,MD cart edge,MegaDriveCart:md_cart_edge_conn,"cart edge (v01, MiGeRA)"
 J2,GreenPAK I2C,Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical,programming header: 5V SDA SCL GND
 R1,4.7k,Resistor_SMD:R_0603_1608Metric,resistor
@@ -34,9 +37,9 @@ R6,100k,Resistor_SMD:R_0603_1608Metric,resistor
 R7,100k,Resistor_SMD:R_0603_1608Metric,resistor
 R8,100k,Resistor_SMD:R_0603_1608Metric,resistor
 R9,100k,Resistor_SMD:R_0603_1608Metric,resistor
-R10,100k,Resistor_SMD:R_0603_1608Metric,resistor
-R11,100k,Resistor_SMD:R_0603_1608Metric,resistor
-R12,100k,Resistor_SMD:R_0603_1608Metric,resistor
+R10,47k,Resistor_SMD:R_0603_1608Metric,resistor
+R11,47k,Resistor_SMD:R_0603_1608Metric,resistor
+R12,47k,Resistor_SMD:R_0603_1608Metric,resistor
 SW1,JS202011JCQN,Button_Switch_SMD:SW_DPDT_CK_JS202011JCQN,MD/CD switch (as v01)
 U1,CY62187EV30LL-55BAXI,16MB_CD32X:FBGA-48_8x9.5mm_6x8_P0.75mm,"64 Mbit (4M x 16) SRAM, 2.2-3.6 V, 48-ball FBGA"
 U2,CY62187EV30LL-55BAXI,16MB_CD32X:FBGA-48_8x9.5mm_6x8_P0.75mm,"64 Mbit (4M x 16) SRAM, 2.2-3.6 V, 48-ball FBGA"
@@ -47,3 +50,4 @@ U6,SN74LVC08APWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,"quad AND, 3.3 V"
 U7,SLG46826G,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,"GreenPAK, mapper"
 U8,TPS3613-01DGSR,Package_SO:MSOP-10_3x3mm_P0.5mm,battery-backup supervisor with chip-enable gating
 U9,TLV75533PDBVR,Package_TO_SOT_SMD:SOT-23-5,LDO 3.3 V 500 mA
+U10,SN74LVC1G32DBVR,Package_TO_SOT_SMD:SOT-23-5,"single OR, 3.3 V, 5 V tolerant inputs"
