@@ -63,7 +63,8 @@ for b in blocks(s, '(footprint "'):
         n = re.search(r'\(net \d+ "([^"]*)"\)', p)
         px, py = xf(X, Y, rot, float(a.group(1)), float(a.group(2)))
         lay = re.search(r'\(layers ([^)]*)\)', p).group(1)
-        pside = ('F' if '"F.Cu"' in lay or '*.Cu' in lay else '') + ('B' if '"B.Cu"' in lay or '*.Cu' in lay else '')
+        pside = ('F' if '"F.Cu"' in lay or '*.Cu' in lay else '') + ('B' if '"B.Cu"' in lay or '*.Cu' in lay else '') + \
+            ('I' if '*.Cu' in lay else '')
         pads.append((num.group(1), num.group(2), px, py, float(sz.group(1)), float(sz.group(2)), n.group(1) if n else None, pside))
     fps.append(dict(ref=ref, side=side, X=X, Y=Y, rot=rot, crt=crt, pads=pads))
 
@@ -109,8 +110,8 @@ if '--png' in sys.argv:
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
     out = sys.argv[sys.argv.index('--png') + 1]
-    fig, axs = plt.subplots(1, 2, figsize=(22, 7))
-    for ax, side in zip(axs, 'FB'):
+    fig, axs = plt.subplots(3, 1, figsize=(13, 20))
+    for ax, side in zip(axs, 'FIB'):
         ax.add_patch(plt.Rectangle((OUT[0], OUT[1]), OUT[2] - OUT[0], OUT[3] - OUT[1], fc='#1f4d2b', ec='y'))
         for hx, hy in HOLES:
             ax.add_patch(plt.Circle((hx, hy), 3.375, fc='k'))
@@ -127,14 +128,14 @@ if '--png' in sys.argv:
                 ax.text((bx[0] + bx[2]) / 2, (bx[1] + bx[3]) / 2, fp['ref'], color='w', fontsize=7, ha='center', va='center', weight='bold')
         for m in re.finditer(r'\(segment \(start ([\d.-]+) ([\d.-]+)\) \(end ([\d.-]+) ([\d.-]+)\) \(width ([\d.]+)\) \(layer "([^"]+)"\)', s):
             x1_, y1_, x2_, y2_, w_ = map(float, m.groups()[:5])
-            if m.group(6) == ('F.Cu' if side == 'F' else 'B.Cu'):
-                ax.plot([x1_, x2_], [y1_, y2_], color='#e05050' if side == 'F' else '#5080ff', lw=w_ * 4, solid_capstyle='round')
+            if m.group(6) == {'F': 'F.Cu', 'I': 'In2.Cu', 'B': 'B.Cu'}[side]:
+                ax.plot([x1_, x2_], [y1_, y2_], color={'F': '#e05050', 'I': '#40c060', 'B': '#5080ff'}[side], lw=w_ * 4, solid_capstyle='round')
         for m in re.finditer(r'\(via \(at ([\d.-]+) ([\d.-]+)\) \(size ([\d.]+)\)', s):
             ax.add_patch(plt.Circle((float(m.group(1)), float(m.group(2))), float(m.group(3)) / 2, fc='#ddd', ec='k', lw=0.2))
         ax.set_xlim(OUT[0] - 1, OUT[2] + 1)
         ax.set_ylim(OUT[3] + 1, OUT[1] - 1)
         ax.set_aspect('equal')
-        ax.set_title('top (F)' if side == 'F' else 'bottom (B), seen from the top')
+        ax.set_title({'F': 'top (F.Cu)', 'I': 'inner signal layer (In2.Cu), seen from the top', 'B': 'bottom (B.Cu), seen from the top'}[side])
     plt.tight_layout()
     plt.savefig(out, dpi=130)
 
