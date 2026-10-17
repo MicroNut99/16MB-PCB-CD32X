@@ -238,7 +238,11 @@ def fanout(comps):
                 return False
         return True
     for c, p in pads:
-        if p['net'] not in PLANES or p['typ'] != 'smd' or (c['ref'], p['num']) in done:
+        if p['typ'] != 'smd' or (c['ref'], p['num']) in done:
+            continue
+        # GND: every SMD pad. +3V3 (routed, not a plane): the IC pins get a fixed stub and via too,
+        # so the dense signal routing around the buffers can't shut a supply pin in
+        if not (p['net'] in PLANES or (p['net'] == '+3V3' and c['ref'].startswith('U'))):
             continue
         layer = p['layers'][0]
         # a stub that starts inside its own pad only has to stay clear of other copper on its layer
@@ -275,7 +279,7 @@ def fanout(comps):
             print(f'  fanout: no room next to {c["ref"]}.{p["num"]} ({p["net"]})')
     return stubs, vias
 
-def write_dsn(comps, path, stubs, fvias):
+def write_dsn(comps, path, stubs, fvias, routed=None):
     padstacks, images, nets = {}, [], {}
     o = ['(pcb 16mb_cd32x', '(parser (string_quote ") (space_in_quoted_tokens on) (host_cad "KiCad\'s Pcbnew") (host_version "9.0"))',
          '(resolution um 10) (unit um)', '(structure']
@@ -367,6 +371,14 @@ def write_dsn(comps, path, stubs, fvias):
         w.append(f'(wire (path {layer} {um(width)} {um(ax)} {-um(ay)} {um(bx)} {-um(by)}){tag(net)} (type fix))')
     for net, x, y in fvias:
         w.append(f'(via "Via[0-3]_450:200_um" {um(x)} {-um(y)}{tag(net)} (type fix))')
+    if routed:   # a previous run's tracks, as ordinary routes the router may move or rip up
+        segs, vias = routed
+        for net, layer, width, (ax, ay), (bx, by) in segs:
+            if net in nets and math.hypot(bx - ax, by - ay) > 0.001:
+                w.append(f'(wire (path {layer} {um(width)} {um(ax)} {-um(ay)} {um(bx)} {-um(by)}) (net "{net}") (type route))')
+        for net, vname, x, y in vias:
+            if net in nets:
+                w.append(f'(via "{vname}" {um(x)} {-um(y)} (net "{net}") (type route))')
     w.append(')')
     o.append(' '.join(w))
     o.append(')')
@@ -397,6 +409,8 @@ def import_ses(s, ses, stubs=(), fvias=()):
     netnum = {m.group(2): m.group(1) for m in re.finditer(r'^\t\(net (\d+) "([^"]*)"\)', s, re.M)}
     out = []
     for name, layer, w, (ax, ay), (bx, by) in segs:
+        if math.hypot(bx - ax, by - ay) < 0.001:   # Freerouting leaves a few zero-length pieces
+            continue
         out.append(f'(segment (start {ax:.4f} {ay:.4f}) (end {bx:.4f} {by:.4f}) (width {w:.3f}) (layer "{layer}") '
                    f'(net {netnum[name]}) (uuid "{uuid.uuid4()}"))')
     for name, vname, x, y in vias:
@@ -413,21 +427,25 @@ def strip_routes(s):
     return re.sub(r'\n?\(via \(at [^\n]*\)', '', s)
 
 def main():
-    if sys.argv[1] == '--import':   # python3 tools/autoroute.py --import board.ses  (a finished Freerouting run)
+    """python3 tools/autoroute.py <jar> [passes] [--dsn-only] [--continue previous.ses]
+       python3 tools/autoroute.py --import board.ses
+    --continue loads a previous run's tracks as unfixed routes, so Freerouting carries on from there."""
+    if sys.argv[1] == '--import':   # a finished Freerouting run
         s = strip_routes(open(PCB).read())
         stubs, fvias = fanout(read_board(s))
         import_ses(s, sys.argv[2], stubs, fvias)
         return
     jar = sys.argv[1]
-    passes = sys.argv[2] if len(sys.argv) > 2 else '8'
+    passes = sys.argv[2] if len(sys.argv) > 2 and not sys.argv[2].startswith('--') else '8'
+    prev = sys.argv[sys.argv.index('--continue') + 1] if '--continue' in sys.argv else None
     s = strip_routes(open(PCB).read())
     comps = read_board(s)
     stubs, fvias = fanout(comps)
-    print(f'fanout: {len(fvias)} plane vias')
+    print(f'fanout: {len(fvias)} fixed vias')
     work = tempfile.mkdtemp()
     dsn, ses = os.path.join(work, 'board.dsn'), os.path.join(work, 'board.ses')
-    write_dsn(comps, dsn, stubs, fvias)
-    if len(sys.argv) > 3 and sys.argv[3] == '--dsn-only':
+    write_dsn(comps, dsn, stubs, fvias, read_ses(prev) if prev else None)
+    if '--dsn-only' in sys.argv:
         print(dsn)
         return
     shutil.copy(dsn, os.path.join(ROOT, 'hardware', '16mb_cd32x.dsn'))
