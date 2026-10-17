@@ -293,7 +293,104 @@ def fanout(comps):
                 break
         else:
             print(f'  fanout: no room next to {c["ref"]}.{p["num"]} ({p["net"]})')
+    preroutes(comps, stubs, vias)
     return stubs, vias
+
+def grid_route(comps, stubs, vias, net, start, goal, layer, width, clr, step=0.1):
+    """A* on a grid over one layer of the still-empty board, for the odd connection the autorouter
+    can't finish. Obstacles: other nets' pads and fixed stubs on the layer, every fixed via, the
+    mounting-hole rings, the board edge. Returns the path as a list of points (45-degree moves)."""
+    import heapq
+    x0, y0, x1, y1 = OUTLINE[0], OUTLINE[1], OUTLINE[2], FINGER_TOP
+    nx, ny = int((x1 - x0) / step) + 1, int((y1 - y0) / step) + 1
+    blocked = bytearray(nx * ny)
+    def block_circle(cx, cy, r):
+        for i in range(max(0, int((cx - r - x0) / step)), min(nx, int((cx + r - x0) / step) + 2)):
+            for j in range(max(0, int((cy - r - y0) / step)), min(ny, int((cy + r - y0) / step) + 2)):
+                if math.hypot(x0 + i * step - cx, y0 + j * step - cy) < r:
+                    blocked[j * nx + i] = 1
+    def block_box(bx1, by1, bx2, by2, m):
+        for i in range(max(0, int((bx1 - m - x0) / step)), min(nx, int((bx2 + m - x0) / step) + 2)):
+            for j in range(max(0, int((by1 - m - y0) / step)), min(ny, int((by2 + m - y0) / step) + 2)):
+                px, py = x0 + i * step, y0 + j * step
+                if math.hypot(max(bx1 - px, 0, px - bx2), max(by1 - py, 0, py - by2)) < m:
+                    blocked[j * nx + i] = 1
+    m = width / 2 + clr
+    for c in comps:
+        for p in c['pads']:
+            if p['net'] == net or layer not in p['layers'] and p['typ'] != 'np_thru_hole':
+                continue
+            if p['typ'] == 'np_thru_hole':
+                block_circle(p['x'], p['y'], max(p['w'], p['h']) / 2 + m)
+            else:
+                block_box(p['x'] - p['w'] / 2, p['y'] - p['h'] / 2, p['x'] + p['w'] / 2, p['y'] + p['h'] / 2, m)
+    for n2, vx, vy in vias:
+        if n2 != net:
+            block_circle(vx, vy, VIA_D / 2 + m)
+    for n2, l2, (ax, ay), (bx, by), sw in stubs:
+        if n2 != net and l2 == layer:
+            L = max(1, int(math.hypot(bx - ax, by - ay) / step))
+            for k in range(L + 1):
+                block_circle(ax + (bx - ax) * k / L, ay + (by - ay) * k / L, sw / 2 + m)
+    for i in range(nx):
+        for j in range(ny):
+            px, py = x0 + i * step, y0 + j * step
+            if px < x0 + 0.5 + m or px > OUTLINE[2] - 0.5 - m or py < y0 + 0.5 + m + 4 and (px < x0 + 4.5 or px > OUTLINE[2] - 5.5):
+                blocked[j * nx + i] = 1
+    cell = lambda x, y: (int(round((x - x0) / step)), int(round((y - y0) / step)))
+    s0, g0 = cell(*start), cell(*goal)
+    for (i, j) in (s0, g0):
+        blocked[j * nx + i] = 0
+    moves = [(1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (1, -1), (-1, 1), (-1, -1)]
+    h = lambda i, j: math.hypot(i - g0[0], j - g0[1])
+    openq = [(h(*s0), 0.0, s0, None)]
+    came, cost = {}, {(s0, None): 0.0}
+    while openq:
+        f_, g_, cur, d = heapq.heappop(openq)
+        if (cur, d) in came and cost.get((cur, d), 1e18) < g_:
+            continue
+        if cur == g0:
+            path, key = [cur], (cur, d)
+            while key in came:
+                key = came[key]
+                path.append(key[0])
+            path.reverse()
+            pts = [(x0 + i * step, y0 + j * step) for i, j in path]
+            pts[0], pts[-1] = start, goal
+            out = [pts[0]]
+            for k in range(1, len(pts) - 1):   # keep only the corners
+                ax, ay = out[-1]; bx, by = pts[k]; cx, cy = pts[k + 1]
+                if abs((bx - ax) * (cy - by) - (by - ay) * (cx - bx)) > 1e-9:
+                    out.append(pts[k])
+            out.append(pts[-1])
+            return out
+        for mv in moves:
+            ni, nj = cur[0] + mv[0], cur[1] + mv[1]
+            if not (0 <= ni < nx and 0 <= nj < ny) or blocked[nj * nx + ni]:
+                continue
+            ng = g_ + math.hypot(*mv) + (0.5 if d is not None and mv != d else 0)   # fewer bends
+            key = ((ni, nj), mv)
+            if ng < cost.get(key, 1e18):
+                cost[key] = ng
+                came[key] = (cur, d)
+                heapq.heappush(openq, (ng + h(ni, nj), ng, (ni, nj), mv))
+    raise SystemExit(f'grid_route: no path for {net} from {start} to {goal} on {layer}')
+
+def preroutes(comps, stubs, vias):
+    """Connections laid in before the autorouter runs, because it leaves them unrouted otherwise:
+    the left +5V finger (A02) to J2 pin 1 (+5V, through-hole) on In2.Cu, 0.3 mm."""
+    C = {c['ref']: c for c in comps}
+    if 'J1' not in C or 'J2' not in C:
+        return
+    a02 = [p for p in C['J1']['pads'] if p['num'] == 'A02'][0]
+    j21 = [p for p in C['J2']['pads'] if p['num'] == '1'][0]
+    sv = [v for v in vias if v[0] == '+5V' and abs(v[1] - a02['x']) < 0.6 and v[2] > FINGER_TOP - 1.5]
+    if not sv:
+        raise SystemExit('preroutes: no strap via at J1.A02')
+    start = (sv[-1][1], sv[-1][2])
+    pts = grid_route(comps, stubs, vias, '+5V', start, (j21['x'], j21['y']), 'In2.Cu', 0.3, 0.15)
+    for a, b in zip(pts, pts[1:]):
+        stubs.append(('+5V', 'In2.Cu', a, b, 0.3))
 
 def write_dsn(comps, path, stubs, fvias, routed=None):
     padstacks, images, nets = {}, [], {}
