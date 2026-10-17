@@ -176,7 +176,7 @@ def power_lib(name):
         vy, ref = 3.556, '#PWR'
     pw = '' if flag else ' (power)'
     base = name.replace('+', 'P')
-    return (f'(symbol "power:{name}"{" (power)" if True else ""} (pin_numbers (hide yes)) (pin_names (offset 0) (hide yes)) '
+    return (f'(symbol "{LIB}:{name}"{" (power)" if True else ""} (pin_numbers (hide yes)) (pin_names (offset 0) (hide yes)) '
             f'(exclude_from_sim no) (in_bom yes) (on_board yes)\n'
             f'{prop("Reference", ref, 0, -6.35 if gnd else 6.35, hide=True)}\n{prop("Value", name, 0, vy)}\n'
             f'{prop("Footprint", "", 0, 0, hide=True)}\n{prop("Datasheet", "", 0, 0, hide=True)}\n'
@@ -211,7 +211,7 @@ class Sheet:
         rot = {('up', True): 0, ('down', True): 180, ('left', True): 90, ('right', True): 270,
                ('down', False): 0, ('up', False): 180, ('left', False): 270, ('right', False): 90}[(direction, base_up)]
         off = {'up': (0, -4.2), 'down': (0, 4.4), 'left': (-5.0, -1.0), 'right': (5.0, -1.0)}[direction]
-        self.symbol(f'power:{net}', ref, net, '', x, y, ['1'], rot=rot, ref_xy=(x, y), val_xy=(x + off[0], y + off[1]),
+        self.symbol(f'{LIB}:{net}', ref, net, '', x, y, ['1'], rot=rot, ref_xy=(x, y), val_xy=(x + off[0], y + off[1]),
                     power=True)
         self.nets.setdefault(net, []).append(f'{ref}.1')
 
@@ -322,7 +322,7 @@ def main():
     for i, net in enumerate(D.PWR_FLAGS):   # PWR_FLAG next to the battery
         bx, by = D.PLACE['BT1']
         x, y = snap(bx - 7.62), snap(by - 3.81)
-        sh.symbol('power:PWR_FLAG', f'#FLG0{i + 1}', 'PWR_FLAG', '', x, y, ['1'], ref_xy=(x, y), val_xy=(x, y - 4.2), power=True)
+        sh.symbol(f'{LIB}:PWR_FLAG', f'#FLG0{i + 1}', 'PWR_FLAG', '', x, y, ['1'], ref_xy=(x, y), val_xy=(x, y - 4.2), power=True)
         sh.nets.setdefault(net, []).append(f'#FLG0{i + 1}.1')
         sh.power(net, x, y, 'down')
         sh.nets[net].pop()   # the label-like power symbol, not a part pin
@@ -339,7 +339,8 @@ def main():
            '\n(sheet_instances (path "/" (page "1")))\n(embedded_fonts no)\n)\n')
     open(os.path.join(HW, f'{PROJECT}.kicad_sch'), 'w').write(sch)
     lib = ('(kicad_symbol_lib (version 20241209) (generator "kicad_symbol_editor") (generator_version "9.0")\n' +
-           '\n'.join(syms[s].lib_text(prefix=False) for s in used) + '\n)\n')
+           '\n'.join(syms[s].lib_text(prefix=False) for s in used) + '\n' +
+           '\n'.join(power_lib(n).replace(f'(symbol "{LIB}:{n}"', f'(symbol "{n}"', 1) for n in D.POWER_NETS + ['PWR_FLAG']) + '\n)\n')
     open(os.path.join(HW, f'{LIB}.kicad_sym'), 'w').write(lib)
 
     nets = {}
