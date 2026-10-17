@@ -246,12 +246,13 @@ def fanout(comps):
             continue
         # GND: every SMD pad. +3V3 (routed, not a plane): the IC pins get a fixed stub and via too,
         # so the dense signal routing around the buffers can't shut a supply pin in
-        if not (p['net'] in PLANES or (p['net'] == '+3V3' and c['ref'].startswith('U'))):
+        if not (p['net'] in PLANES or (p['net'] == '+3V3' and c['ref'].startswith('U')) or
+                (c['ref'] == 'J1' and p['net'] == '+5V')):
             continue
         layer = p['layers'][0]
-        if c['ref'] == 'J1' and p['net'] in PLANES:
-            # a GND finger carries the cart's whole return current: a 1 mm strap from the finger up to
-            # two vias side by side just above the finger strip
+        if c['ref'] == 'J1':
+            # a GND or +5V finger carries the cart's whole supply or return current: a 1 mm strap from
+            # the finger up to two vias side by side just above the finger strip
             top = FINGER_TOP - 0.6 - VIA_D / 2 - 0.05
             pts = [(p['x'] - 0.4, top), (p['x'] + 0.4, top)]
             if all(clear_pt(vx, vy, VIA_D / 2, p['net'], ['F.Cu', 'B.Cu']) for vx, vy in pts):
