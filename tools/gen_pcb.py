@@ -194,7 +194,7 @@ SMALL_B = {  # 0603 parts on the back: ref -> (x, y, rot)
 SMALL_F = {  # 0603 parts on the top strip
     'C24': (96.0, 147.0, 90), 'C17': (123.0, 147.0, 90), 'C18': (86.0, 147.0, 90), 'C19': (132.5, 146.5, 90), 'C20': (128.0, 150.5, 0),
     'C21': (77.0, 145.0, 90), 'C22': (84.0, 145.0, 90), 'C23': (80.5, 149.5, 0),
-    'R1': (113.0, 140.0, 0), 'R2': (124.0, 142.5, 0), 'R3': (128.0, 142.5, 0), 'R4': (88.5, 140.6, 90), 'R5': (90.5, 140.6, 90),
+    'R1': (113.0, 140.0, 0), 'C27': (113.0, 142.2, 0), 'R2': (124.0, 142.5, 0), 'R3': (128.0, 142.5, 0), 'R4': (88.5, 140.6, 90), 'R5': (90.5, 140.6, 90),
 }
 
 FP_FILES = {
@@ -211,6 +211,89 @@ FP_FILES = {
 }
 
 NETNUM = {}
+
+def place_refs(body):
+    """Puts each reference designator where its silkscreen box clears every pad, the other references,
+    the mounting holes, the board edge and the finger strip: inside the part (between pad rows), else
+    above, below, left or right of its courtyard, horizontal or vertical. A reference with no free spot
+    is hidden (it stays on the Fab layer). Returns the new board text and the hidden ones."""
+    OUT, HOLES, FT = (63.68, 136.01, 147.48, 185.01), [(70.580827, 149.513838), (140.580827, 149.513838)], 177.6
+    def xf(X, Y, t, x, y):
+        t = math.radians(t)
+        return X + x * math.cos(t) + y * math.sin(t), Y - x * math.sin(t) + y * math.cos(t)
+    fps = []
+    for b in blocks(body, '(footprint "'):
+        side = 'B' if b.startswith('(footprint') and '(layer "B.Cu")' in b[:200] else 'F'
+        at = re.search(r'\(at ([\d.-]+) ([\d.-]+)(?: ([\d.-]+))?\)', b)
+        X, Y, rot = float(at.group(1)), float(at.group(2)), float(at.group(3) or 0)
+        ref = re.search(r'\(property "Reference" "([^"]+)"', b).group(1)
+        pads, crt = [], []
+        for p in blocks(b, '(pad "'):
+            a2 = re.search(r'\(at ([\d.-]+) ([\d.-]+)(?: ([\d.-]+))?\)', p)
+            sz = re.search(r'\(size ([\d.]+) ([\d.]+)\)', p)
+            lay = re.search(r'\(layers ([^)]*)\)', p).group(1)
+            px, py = xf(X, Y, rot, float(a2.group(1)), float(a2.group(2)))
+            w, h = float(sz.group(1)), float(sz.group(2))
+            if round(float(a2.group(3) or 0)) % 180 == 90:
+                w, h = h, w
+            sides = ('F' if '"F.Cu"' in lay or '*.Cu' in lay else '') + ('B' if '"B.Cu"' in lay or '*.Cu' in lay else '')
+            pads.append((px - w / 2, py - h / 2, px + w / 2, py + h / 2, sides))
+        for m in re.finditer(r'\(fp_(?:line|rect) \(start ([\d.-]+) ([\d.-]+)\) \(end ([\d.-]+) ([\d.-]+)\)[^\n]*?\(layer "[FB].CrtYd"\)', b):
+            crt += [xf(X, Y, rot, float(m.group(1)), float(m.group(2))), xf(X, Y, rot, float(m.group(3)), float(m.group(4)))]
+        for m in re.finditer(r'\(fp_circle \(center ([\d.-]+) ([\d.-]+)\) \(end ([\d.-]+) ([\d.-]+)\)[^\n]*?\(layer "[FB].CrtYd"\)', b):
+            cx, cy, ex, ey = map(float, m.groups())
+            r = math.hypot(ex - cx, ey - cy)
+            crt += [xf(X, Y, rot, cx - r, cy - r), xf(X, Y, rot, cx + r, cy + r)]
+        fps.append(dict(b=b, side=side, X=X, Y=Y, rot=rot, ref=ref, pads=pads, crt=crt))
+    allpads = [(p, fp['side']) for fp in fps for p in fp['pads']]
+    def cbox(fp):
+        xs, ys = [p[0] for p in fp['crt']], [p[1] for p in fp['crt']]
+        return min(xs), min(ys), max(xs), max(ys)
+    bodies = [(fp['ref'], fp['side'], cbox(fp)) for fp in fps if fp['crt'] and fp['ref'] != 'J1' and not fp['ref'].startswith('DRL')]
+    placed, hidden, new = [], [], body
+    hit = lambda a, b: a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]
+    for fp in sorted(fps, key=lambda d: d['ref']):
+        if fp['ref'] in ('J1',) or fp['ref'].startswith('DRL') or not fp['crt']:
+            continue
+        xs, ys = [p[0] for p in fp['crt']], [p[1] for p in fp['crt']]
+        x1, y1, x2, y2 = min(xs), min(ys), max(xs), max(ys)
+        cx, cy = (x1 + x2) / 2, (y1 + y2) / 2
+        L = len(fp['ref']) * 0.72 + 0.12   # 0.8 mm stroke font, 0.12 line
+        H = 0.95
+        cands = [(cx, cy, 0), (cx, cy, 90), (cx, y1 - H / 2 - 0.15, 0), (cx, y2 + H / 2 + 0.15, 0),
+                 (x1 - L / 2 - 0.15, cy, 0), (x2 + L / 2 + 0.15, cy, 0),
+                 (x1 - H / 2 - 0.15, cy, 90), (x2 + H / 2 + 0.15, cy, 90)]
+        for tx, ty, ang in cands:
+            w, h = (L, H) if ang == 0 else (H, L)
+            box = (tx - w / 2, ty - h / 2, tx + w / 2, ty + h / 2)
+            grow = (box[0] - 0.1, box[1] - 0.1, box[2] + 0.1, box[3] + 0.1)
+            if box[0] < OUT[0] + 0.4 or box[2] > OUT[2] - 0.4 or box[1] < OUT[1] + 0.4 or box[3] > FT - 0.2:
+                continue
+            if any(math.hypot(min(max(hx, box[0]), box[2]) - hx, min(max(hy, box[1]), box[3]) - hy) < 4.2 for hx, hy in HOLES):
+                continue
+            if any(fp['side'] in sd and hit(grow, p) for p, sd0 in allpads for sd in [p[4]]):
+                continue
+            if any(sd == fp['side'] and hit(grow, b2) for b2, sd in placed):
+                continue
+            # not on another part's body (it would be covered once assembled); BT1's courtyard is
+            # mostly empty board, only its tabs and the cell circle count
+            if any(r != fp['ref'] and sd == fp['side'] and r != 'BT1' and hit(box, bx) for r, sd, bx in bodies):
+                continue
+            if fp['side'] == 'F' and math.hypot(min(max(105.5, box[0]), box[2]) - 105.5, min(max(163.25, box[1]), box[3]) - 163.25) < 10.2:
+                continue
+            break
+        else:
+            hidden.append(fp['ref'])
+            nb = re.sub(r'(\(property "Reference" "[^"]+" \(at [^)]*\) \(layer "[^"]+"\))', r'\1 (hide yes)', fp['b'], count=1)
+            new = new.replace(fp['b'], nb, 1)
+            continue
+        placed.append((box, fp['side']))
+        t = math.radians(fp['rot'])
+        dx, dy = tx - fp['X'], ty - fp['Y']
+        lx, ly = dx * math.cos(t) - dy * math.sin(t), dx * math.sin(t) + dy * math.cos(t)
+        nb = re.sub(r'\(property "Reference" "([^"]+)" \(at [^)]*\)', lambda m: f'(property "Reference" "{m.group(1)}" (at {f(lx)} {f(ly)} {ang})', fp['b'], count=1)
+        new = new.replace(fp['b'], nb, 1)
+    return new, hidden
 
 def main():
     sch = open(os.path.join(HW, '16mb_cd32x.kicad_sch')).read()
@@ -276,11 +359,11 @@ def main():
 			(layer "F.Paste" (type "Top Solder Paste"))
 			(layer "F.Mask" (type "Top Solder Mask") (thickness 0.01))
 			(layer "F.Cu" (type "copper") (thickness 0.035))
-			(layer "dielectric 1" (type "prepreg") (thickness 0.1) (material "FR4") (epsilon_r 4.5) (loss_tangent 0.02))
-			(layer "In1.Cu" (type "copper") (thickness 0.035))
-			(layer "dielectric 2" (type "core") (thickness 1.24) (material "FR4") (epsilon_r 4.5) (loss_tangent 0.02))
-			(layer "In2.Cu" (type "copper") (thickness 0.035))
-			(layer "dielectric 3" (type "prepreg") (thickness 0.1) (material "FR4") (epsilon_r 4.5) (loss_tangent 0.02))
+			(layer "dielectric 1" (type "prepreg") (thickness 0.2104) (material "FR4") (epsilon_r 4.5) (loss_tangent 0.02))
+			(layer "In1.Cu" (type "copper") (thickness 0.0152))
+			(layer "dielectric 2" (type "core") (thickness 1.065) (material "FR4") (epsilon_r 4.5) (loss_tangent 0.02))
+			(layer "In2.Cu" (type "copper") (thickness 0.0152))
+			(layer "dielectric 3" (type "prepreg") (thickness 0.2104) (material "FR4") (epsilon_r 4.5) (loss_tangent 0.02))
 			(layer "B.Cu" (type "copper") (thickness 0.035))
 			(layer "B.Mask" (type "Bottom Solder Mask") (thickness 0.01))
 			(layer "B.Paste" (type "Bottom Solder Paste"))
@@ -290,9 +373,9 @@ def main():
 		)'''
     head = head.replace(stack_old, stack_new)
     tb = blocks(head, '(title_block')[0]
-    head = head.replace(tb, '(title_block (title "16MB SRAM cart for Sega CD32X / Mega Drive") (rev "0.2") '
+    head = head.replace(tb, '(title_block (title "16MB SRAM cart for Sega CD32X / Mega Drive") (rev "0.3") '
                             '(comment 1 "Based on Mega RAM-Cart 4MB by MiGeRA (CERN OHL v1.2), remixed by MicroNut99") '
-                            '(comment 2 "PLACED, NOT ROUTED - draft"))')
+                            '(comment 2 "Not built, not tested"))')
     nettxt = '\t(net 0 "")\n' + ''.join(f'\t(net {NETNUM[n]} {q(n)})\n' for n in nets)
     # GND plane on In1; +3V3 zone on In2 (a signal layer: the zone fills around the tracks), 0.5 mm inside the outline
     x1, y1, x2, y2 = 64.18, 136.51, 146.98, 177.5
@@ -301,8 +384,8 @@ def main():
                 f'(connect_pads (clearance 0.2)) (min_thickness 0.2) (filled_areas_thickness no) '
                 f'(fill yes (thermal_gap 0.3) (thermal_bridge_width 0.3)) '
                 f'(polygon (pts (xy {f(x1)} {f(y1)}) (xy {f(x2)} {f(y1)}) (xy {f(x2)} {f(y2)}) (xy {f(x1)} {f(y2)}))))')
-    # no top copper under the coin cell (it rests on the board: check the Keystone 1058 drawing for
-    # whether the cell's negative side needs a pad there)
+    # no top copper under the coin cell. The Keystone 1058 has both contacts on the holder (plastic
+    # body, two solder tabs), so no pad is needed under the cell; this keep-out is a margin.
     bx, by = PCB_PLACE['BT1'][:2]
     pts = ' '.join(f'(xy {f(bx + 10.5 * math.cos(math.radians(a)))} {f(by + 10.5 * math.sin(math.radians(a)))})' for a in range(0, 360, 15))
     keep = (f'(zone (net 0) (net_name "") (layer "F.Cu") (uuid {q(uid())}) (name "no top copper under the coin cell") (hatch edge 0.5) '
@@ -311,7 +394,8 @@ def main():
             f'(placement (enabled no) (sheetname "")) (fill (thermal_gap 0.5) (thermal_bridge_width 0.5)) (polygon (pts {pts})))')
     body = head + nettxt + '\n'.join(out_fp) + '\n' + '\n'.join(edge) + '\n' + zone('GND', 'In1.Cu') + '\n' + \
         zone('+3V3', 'In2.Cu') + '\n' + keep + '\n(embedded_fonts no)\n)\n'
+    body, hidden = place_refs(body)
     open(os.path.join(HW, '16mb_cd32x.kicad_pcb'), 'w').write(body)
-    print(f'{len(out_fp)} footprints, {len(nets)} nets')
+    print(f'{len(out_fp)} footprints, {len(nets)} nets' + (f'; references hidden (no room on the silkscreen): {" ".join(hidden)}' if hidden else ''))
 
 main()

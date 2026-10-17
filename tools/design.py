@@ -294,6 +294,7 @@ CAPS = [  # ref, value, net, why
     ('C22', '2.2u', '+3V3', 'U9 OUT (datasheet: >= 1 uF effective, X5R/X7R)'),
     ('C23', '10u', '+5V', 'bulk at the edge connector'),
     ('C24', '100n', '+5V', 'U7 VDD2 (pin 7)'), ('C25', '10u', 'VSRAM', 'SRAM bulk'), ('C26', '100n', '+3V3', 'U10'),
+    ('C27', '10n', 'nCART', '/CART: damps crosstalk from the bus onto this high-impedance line (review)'),
 ]
 for ref, val, net, why in CAPS:
     PARTS[ref] = ('C', val, {'1': net, '2': 'GND'})
@@ -354,7 +355,7 @@ PLACE = {  # ref: (x, y)   centre of the symbol
 }
 # small parts: ref -> (x, y)   (resistors and capacitors are drawn upright, pin 1 at the top)
 PLACE_SMALL = {
-    'R1': (67.31, 133.35),
+    'R1': (67.31, 133.35), 'C27': (57.15, 133.35),
     'R6': (78.74, 180.34), 'R7': (88.9, 180.34), 'R8': (99.06, 180.34), 'R9': (109.22, 180.34),
     'R10': (78.74, 233.68), 'R11': (88.9, 233.68), 'R12': (99.06, 233.68),
     'C17': (25.4, 254.0),

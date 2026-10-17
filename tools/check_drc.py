@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """A design-rule check of hardware/16mb_cd32x.kicad_pcb, written because KiCad isn't available here.
-Checks copper clearance between different nets on F.Cu, In2.Cu and B.Cu (pads, tracks, vias), using
-the net-class clearances from the .kicad_pro (the larger of the two nets' classes), drill-to-drill
-spacing, copper to the mounting holes, and copper to the board edge (the cart fingers excepted).
+Checks copper clearance between different nets on F.Cu, In2.Cu and B.Cu (pads, tracks, vias, the
+mounting holes' copper rings), using the net-class clearances from the .kicad_pro (the larger of the
+two nets' classes); other-net copper to every drill (min_hole_clearance); drill-to-drill spacing;
+and copper to the board edge including the rounded corners (the cart fingers excepted).
 The In1.Cu GND plane and the In2.Cu +3V3 zone are left out: KiCad cuts them around everything when
 they're filled. Run KiCad's own DRC as well once the zones are filled.
 
@@ -10,7 +11,7 @@ they're filled. Run KiCad's own DRC as well once the zones are filled.
 import os, re, sys, math, json
 from collections import defaultdict
 sys.path.insert(0, os.path.dirname(__file__))
-from autoroute import read_board, blocks, seg_dist, OUTLINE, HOLES   # noqa: E402
+from autoroute import read_board, blocks, seg_dist, OUTLINE   # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 s = open(os.path.join(ROOT, 'hardware', '16mb_cd32x.kicad_pcb')).read()
@@ -23,14 +24,14 @@ HOLE_CLR, EDGE_CLR, DRILL_GAP = 0.25, 0.5, 0.25   # as in the .kicad_pro (and v0
 
 # items: (kind, net, layer, geometry). Capsule = ('c', ax, ay, bx, by, r); box = ('b', x1, y1, x2, y2)
 items = []
-holes = []   # (x, y, r, what)
+holes = []   # (x, y, r, what, net)
 for c in read_board(s):
     for p in c['pads']:
         what = f'{c["ref"]}.{p["num"]}'
         if p['drill']:
-            holes.append((p['x'], p['y'], p['drill'] / 2, what))
-        if p['typ'] == 'np_thru_hole':
-            continue
+            holes.append((p['x'], p['y'], p['drill'] / 2, what, p['net']))
+        if not p['layers']:
+            continue   # (a mounting hole's NPTH pad has an 8 mm copper ring on every layer: it's kept, no net)
         if p['shape'] == 'circle' or (p['shape'] == 'oval' and abs(p['w'] - p['h']) < 1e-6):
             g = ('c', p['x'], p['y'], p['x'], p['y'], p['w'] / 2)
         elif p['shape'] == 'oval':
@@ -49,9 +50,19 @@ for m in re.finditer(r'\(segment \(start ([\d.-]+) ([\d.-]+)\) \(end ([\d.-]+) (
 for m in re.finditer(r'\(via \(at ([\d.-]+) ([\d.-]+)\) \(size ([\d.]+)\) \(drill ([\d.]+)\) \(layers [^)]*\) \(net (\d+)\)', s):
     x, y, d, dr = map(float, m.groups()[:4])
     net = netname[m.group(5)]
-    holes.append((x, y, dr / 2, f'via {net}'))
+    holes.append((x, y, dr / 2, f'via {net} ({x:.2f}, {y:.2f})', net))
     for l in LAYERS:
         items.append(('via', net, l, ('c', x, y, x, y, d / 2)))
+
+def edge_gap(x1, y1, x2, y2):
+    """distance from a bounding box to the outline: straight sides, plus the two rounded top corners
+    (top-left r 4 about (67.68, 140.01), top-right r 5 about (142.48, 141.01), from Edge.Cuts)"""
+    gap = min(x1 - OUTLINE[0], OUTLINE[2] - x2, y1 - OUTLINE[1], OUTLINE[3] - y2)
+    for cx, cy, r, sx, sy in ((67.680827, 140.013838, 4.0, -1, -1), (142.480827, 141.013838, 5.0, 1, -1)):
+        px, py = (x1 if sx < 0 else x2), y1          # the box corner facing that board corner
+        if (px - cx) * sx > 0 and (py - cy) * sy > 0:
+            gap = min(gap, r - math.hypot(px - cx, py - cy))
+    return gap
 
 def box_seg(b, ax, ay, bx, by):
     x1, y1, x2, y2 = b[1:]
@@ -115,16 +126,28 @@ for layer in LAYERS:
                                   f'near ({(bbox(A[3])[0] + bbox(A[3])[2]) / 2:.2f}, {(bbox(A[3])[1] + bbox(A[3])[3]) / 2:.2f})')
     for it in L:
         x1, y1, x2, y2 = bbox(it[3])
-        if not it[0].startswith('J1.') and (x1 < OUTLINE[0] + EDGE_CLR or x2 > OUTLINE[2] - EDGE_CLR or
-                                            y1 < OUTLINE[1] + EDGE_CLR or y2 > OUTLINE[3] - EDGE_CLR):
-            errors.append(f'{layer}: {it[0]} ({it[1]}) closer than {EDGE_CLR} mm to the board edge')
-        for hx, hy in HOLES:
-            if dist(it[3], ('c', hx, hy, hx, hy, 0)) < 3.375 + HOLE_CLR:
-                errors.append(f'{layer}: {it[0]} ({it[1]}) too close to the mounting hole at ({hx:.1f}, {hy:.1f})')
+        if not it[0].startswith('J1.') and edge_gap(x1, y1, x2, y2) < EDGE_CLR - 1e-4:
+            errors.append(f'{layer}: {it[0]} ({it[1]}) closer than {EDGE_CLR} mm to the board edge near ({(x1 + x2) / 2:.2f}, {(y1 + y2) / 2:.2f})')
+    # copper to drill: other-net copper at least HOLE_CLR from the edge of every drill (min_hole_clearance)
+    for hx, hy, hr, what, hnet in holes:
+        for gx in range(int((hx - hr - 0.5) // CELL), int((hx + hr + 0.5) // CELL) + 1):
+            for gy in range(int((hy - hr - 0.5) // CELL), int((hy + hr + 0.5) // CELL) + 1):
+                for i in grid.get((gx, gy), ()):
+                    A = L[i]
+                    if A[0] == what or (hnet is not None and A[1] == hnet):
+                        continue
+                    if A[0] == 'via' and abs((bbox(A[3])[0] + bbox(A[3])[2]) / 2 - hx) < 1e-4 and abs((bbox(A[3])[1] + bbox(A[3])[3]) / 2 - hy) < 1e-4:
+                        continue   # the via's own copper
+                    d = dist(A[3], ('c', hx, hy, hx, hy, hr))
+                    if d < HOLE_CLR - 1e-4:
+                        errors.append(f'{layer}: {A[0]} ({A[1]}) {d:.3f} mm from the drill of {what} < {HOLE_CLR}')
 for i, a in enumerate(holes):
     for b in holes[i + 1:]:
-        if a[3] != b[3] and math.hypot(a[0] - b[0], a[1] - b[1]) - a[2] - b[2] < DRILL_GAP and a[:2] != b[:2]:
-            errors.append(f'drills {a[3]} and {b[3]} closer than {DRILL_GAP} mm at ({a[0]:.2f}, {a[1]:.2f})')
+        if (round(a[0], 4), round(a[1], 4)) == (round(b[0], 4), round(b[1], 4)):
+            continue
+        if math.hypot(a[0] - b[0], a[1] - b[1]) - a[2] - b[2] < DRILL_GAP:
+            errors.append(f'drills {a[3]} and {b[3]} closer than {DRILL_GAP} mm')
+errors = list(dict.fromkeys(errors))   # a pair can be seen from several grid cells
 
 print(f'{len(items)} copper items, {len(holes)} drills')
 if errors:

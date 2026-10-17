@@ -98,13 +98,14 @@ and I can't produce that file.
   left to the autorouter. The outer two rings fan out at 45 degrees on F.Cu (U1) and B.Cu (U2) with
   identical patterns. A shared net ends in a via joining both chips; GND ends in a via to the plane.
   The 8 inner balls and the two VSRAM pairs get vias at diagonal gaps and leave on In2. 0.15 mm
-  tracks, at least 0.1 mm from anything else. Vias in the ball field are 0.45 / 0.2 mm, 0.155 mm
-  from the balls.
+  tracks, at least 0.1 mm from anything else. Vias in the ball field are 0.5 / 0.2 mm, 0.13 mm
+  from the balls (JLCPCB's BGA guide asks for 0.1).
 - **Rules:** signals 0.15 mm track / 0.1 mm clearance, power (+5V, +3V3, VSRAM, VBAT) 0.3 / 0.15,
-  vias 0.45 / 0.2. GND is the plane and uses the default clearance. No vias in the finger strip, no
+  vias 0.5 / 0.2 (power 0.6 / 0.3), so other copper stays 0.25 mm from every drill. The two VSRAM
+  vias in the ball field are 0.45 / 0.2, to stay 0.15 mm from the balls (0.28 mm from their drill to
+  the nearest copper). Copper 0.5 mm from the edge, 0.25 mm hole clearance and hole-to-hole (as v01).
+  The three GND fingers each get a 1 mm strap to two vias. GND is the plane and uses the default clearance. No vias in the finger strip, no
   tracks between fingers, no top copper under the coin cell.
-- **Result (rev 0.3):** 1818 track segments, 271 vias, 0 unrouted, no loose ends, no copper between
-  the fingers, no clearance, drill or edge errors on `tools/check_drc.py`.
 - **Checks:** `tools/check_routing.py` (every net connected, loose ends, the finger strip), `tools/check_drc.py` (clearances,
   drills, edge and hole distances; written because KiCad isn't available here). Run KiCad's DRC as
   well after filling the zones.
@@ -128,6 +129,30 @@ VDD2, C25 10 µF on VSRAM, 2.2 µF on the LDO). Still open, to check on the firs
 - **Read timing:** /BLE and /BHE come from /OE through U6, so a read takes 55 ns (tDBE) from /OE rather than 25 ns (tDOE). Fine for the 68000. Unverified for 32X SH2 cart reads.
 - **BGA footprint orientation:** Figure 10 shows the PIN 1 DOT top-left in the top view, with the columns 1-6 left to right and A1 = top-left. The footprint uses exactly that (tools/gen_bga_footprint.py). Check it once more against the part when ordering.
 
+## Second review, Oct 17 (after routing)
+
+Independently re-checked and found right: U2's pin swap (a permutation of SA0-SA21 with A20/A21
+unchanged, data within bytes, control and power untouched; the datasheet's standby notes only need
+CE1, CE2, A20, A21, BHE and BLE at CMOS levels, which is what R6-R12 do), every pad's net, copper
+clearances with exact pad shapes, connectivity, the GND plane around the BGA via field (one region,
+at least 30 mm of copper in every cross-section), the fingers and the BGA geometry against JLCPCB's
+BGA guide. Fixed after it:
+- **Copper to drill:** 0.45 mm vias left other copper 0.227-0.25 mm from the drill, under the 0.25 mm
+  rule. Vias are now 0.5 mm; `tools/check_drc.py` checks this rule too.
+- **GND fingers:** were tied to the plane by a 0.2 mm stub and one via each; now a 1 mm strap and two vias.
+- **/CART:** a static, high-impedance line that ran beside bus lines on In2. C27 (10 nF) at R1 damps
+  what couples onto it.
+- **Silkscreen:** references no longer sit on pads or other parts (`gen_pcb.py` place_refs); title
+  block says rev 0.3; the stack-up matches JLCPCB's 7628 4-layer (0.21 / 1.065 / 0.21 mm).
+Notes, not changed:
+- The CE2 lines are the most sensitive to crosstalk (a glitch on a deselected chip's CE2 during a
+  write would write both chips). Their neighbours don't switch while /WE is low, and the estimate is
+  under 0.2 V, but look at CE2 with a scope during writes on the first board.
+- The Keystone 1058 has both contacts on the holder (plastic body, solder tabs): no pad is needed
+  under the cell.
+- U2 is exactly under U1, so the two ball arrays overlap in an X-ray, and reworking one disturbs the other.
+- KiCad shouldn't flag the fingers at the edge: their nearest copper is 0.514 mm from it.
+
 ## v01 finding (the 4 MB board)
 
 On v01 the 74HC08 has gate 1 output (pin 3) on the same net as its own input 1A (pin 1), the '138
@@ -137,9 +162,9 @@ the chip's /WE (and the same for gate 2).
 
 ## Open items
 
-1. Open the board in KiCad, fill the zones (B) and run KiCad's DRC. Expect the cart fingers to show as
-   too close to the board edge (they run to the edge on purpose, as on v01). Check that the GND plane
-   still joins up around the BGA via field and that the In2 +3V3 zone has no isolated islands left.
+1. Open the board in KiCad, fill the zones (B) and run KiCad's DRC. The In2 +3V3 zone breaks into
+   islands between the signals; KiCad removes the small ones (+3V3 is connected by its tracks).
+   Confirm the fab's hole-to-copper minimum is 0.25 mm or less.
 2. GreenPAK project (GreenPAK Designer) from the logic above.
 3. Check footprints in KiCad: the TSSOP and MSOP parts use KiCad's standard library; the BGA is generated from Figure 10 (tools/gen_bga_footprint.py).
 4. Check the timing on the first board, especially in Sega CD mode and with the 32X.

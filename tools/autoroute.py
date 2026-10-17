@@ -8,7 +8,9 @@ Signals route on F.Cu, In2.Cu and B.Cu. GND (In1.Cu) is a plane: every SMD GND p
 short stub and via to it (fanout(), here), then GND is left out of the autorouting and the stubs are
 fixed obstacles. +3V3 is routed like the other power nets, and In2.Cu also carries a +3V3 zone that
 fills the space the signals leave (fill it in KiCad). In2 is a signal layer because the two BGAs sit
-back to back: their inner balls can only get out through vias and a layer with no balls on it. Rules: signals 0.15 mm track / 0.1 mm clearance, power 0.3 / 0.15, vias 0.45 / 0.2 mm.
+back to back: their inner balls can only get out through vias and a layer with no balls on it. Rules: signals 0.15 mm track / 0.1 mm clearance, power 0.3 / 0.15, vias 0.5 / 0.2 mm (0.6 / 0.3 power): a 0.15 mm ring
+plus 0.1 mm clearance keeps every other net 0.25 mm from the drill (min_hole_clearance). The two VSRAM
+vias inside the BGA are 0.45 mm, to stay 0.15 mm from the balls; their nearest copper is 0.28 mm from the drill.
 No top copper under the coin cell, nothing inside the mounting-hole keep-outs.
 The board's own tracks and vias are replaced on every run."""
 import os, re, sys, math, subprocess, uuid, shutil, tempfile
@@ -77,7 +79,8 @@ def read_board(s):
         comps.append(dict(ref=ref, X=X, Y=Y, pads=pads))
     return comps
 
-VIA_D, VIA_CLR, STUB_W = 0.45, 0.15, 0.2
+VIA_D, VIA_CLR, STUB_W = 0.5, 0.15, 0.2
+SMALL_VIAS = set()   # (x, y) of the 0.45 mm VSRAM vias in the BGA, filled by bga_fanout()
 FINGER_TOP = 177.6   # the cart-edge fingers start below this line: no vias, no stray copper
 
 P = 0.75   # BGA pitch
@@ -190,6 +193,7 @@ def bga_fanout(comps):
                     poly('VSRAM', sd + '.Cu', [(xs(c), ys(r)), (gx, 0.0)])
                     done.add(('U1' if sd == 'F' else 'U2', p['num']))
         via('VSRAM', gx, 0.0)
+        SMALL_VIAS.add((round(X + gx, 4), round(Y, 4)))
     # the outer two rings
     for (r, c), pts in bga_escape_paths().items():
         nf, nb = ball(r, c, 'F')['net'], ball(r, c, 'B')['net']
@@ -245,6 +249,17 @@ def fanout(comps):
         if not (p['net'] in PLANES or (p['net'] == '+3V3' and c['ref'].startswith('U'))):
             continue
         layer = p['layers'][0]
+        if c['ref'] == 'J1' and p['net'] in PLANES:
+            # a GND finger carries the cart's whole return current: a 1 mm strap from the finger up to
+            # two vias side by side just above the finger strip
+            top = FINGER_TOP - 0.6 - VIA_D / 2 - 0.05
+            pts = [(p['x'] - 0.4, top), (p['x'] + 0.4, top)]
+            if all(clear_pt(vx, vy, VIA_D / 2, p['net'], ['F.Cu', 'B.Cu']) for vx, vy in pts):
+                stubs.append((p['net'], layer, (p['x'], p['y']), (p['x'], top), 1.0))
+                stubs.append((p['net'], layer, pts[0], pts[1], 1.0))
+                for vx, vy in pts:
+                    vias.append((p['net'], vx, vy))
+                continue
         # a stub that starts inside its own pad only has to stay clear of other copper on its layer
         cx = sum(q['x'] for q in c['pads']) / len(c['pads'])
         cy = sum(q['y'] for q in c['pads']) / len(c['pads'])
@@ -309,7 +324,7 @@ def write_dsn(comps, path, stubs, fvias, routed=None):
     ring = ' '.join(f'{um(BT[0] + 10.5 * math.cos(math.radians(a)))} {-um(BT[1] + 10.5 * math.sin(math.radians(a)))}' for a in range(0, 361, 15))
     o.append(f'(keepout "coin" (polygon F.Cu 0 {ring}))')
     o.append(f'(via_keepout "coin" (polygon F.Cu 0 {ring}))')
-    o.append('(via "Via[0-3]_450:200_um" "Via[0-3]_600:300_um")')
+    o.append('(via "Via[0-3]_500:200_um" "Via[0-3]_600:300_um")')
     o.append('(rule (width 150) (clearance 100) (clearance 100 (type smd_smd)))')
     o.append(')')
     o.append('(placement')
@@ -351,7 +366,7 @@ def write_dsn(comps, path, stubs, fvias, routed=None):
         lib.append(' '.join(img))
     for key, (name, shapes) in padstacks.items():
         lib.append(f'(padstack {name} {" ".join(shapes)} (attach off))')
-    for d, dr in ((450, 200), (600, 300)):
+    for d, dr in ((500, 200), (450, 200), (600, 300)):
         lib.append(f'(padstack "Via[0-3]_{d}:{dr}_um" ' + ' '.join(f'(shape (circle {l} {d}))' for l in SIGNAL) + ' (attach off))')
     lib.append(')')
     o += lib
@@ -361,7 +376,7 @@ def write_dsn(comps, path, stubs, fvias, routed=None):
     sig = [n for n in nets if n not in POWER]
     pw = [n for n in nets if n in POWER]
     o.append('(class kicad_default ' + ' '.join(f'"{n}"' for n in sorted(sig)) +
-             ' (circuit (use_via "Via[0-3]_450:200_um")) (rule (width 150) (clearance 100)))')
+             ' (circuit (use_via "Via[0-3]_500:200_um")) (rule (width 150) (clearance 100)))')
     o.append('(class Power ' + ' '.join(f'"{n}"' for n in sorted(pw)) +
              ' (circuit (use_via "Via[0-3]_600:300_um")) (rule (width 300) (clearance 150)))')
     o.append(')')
@@ -370,7 +385,8 @@ def write_dsn(comps, path, stubs, fvias, routed=None):
     for net, layer, (ax, ay), (bx, by), width in stubs:
         w.append(f'(wire (path {layer} {um(width)} {um(ax)} {-um(ay)} {um(bx)} {-um(by)}){tag(net)} (type fix))')
     for net, x, y in fvias:
-        w.append(f'(via "Via[0-3]_450:200_um" {um(x)} {-um(y)}{tag(net)} (type fix))')
+        ps = '450' if (round(x, 4), round(y, 4)) in SMALL_VIAS else '500'
+        w.append(f'(via "Via[0-3]_{ps}:200_um" {um(x)} {-um(y)}{tag(net)} (type fix))')
     if routed:   # a previous run's tracks, as ordinary routes the router may move or rip up
         segs, vias = routed
         for net, layer, width, (ax, ay), (bx, by) in segs:
@@ -471,7 +487,7 @@ def prune(segs, vias, comps):
 def import_ses(s, ses, stubs=(), fvias=()):
     segs, vias = read_ses(ses)
     segs = [(n, l, sw, a, b) for n, l, a, b, sw in stubs] + segs
-    vias = [(n, 'Via450', x, y) for n, x, y in fvias] + vias
+    vias = [(n, 'Via450' if (round(x, 4), round(y, 4)) in SMALL_VIAS else 'Via500', x, y) for n, x, y in fvias] + vias
     n0 = (len(segs), len(vias))
     segs, vias = prune(segs, vias, read_board(s))
     print(f'pruned {n0[0] - len(segs)} unused track pieces and {n0[1] - len(vias)} vias')
@@ -483,7 +499,7 @@ def import_ses(s, ses, stubs=(), fvias=()):
         out.append(f'(segment (start {ax:.4f} {ay:.4f}) (end {bx:.4f} {by:.4f}) (width {w:.3f}) (layer "{layer}") '
                    f'(net {netnum[name]}) (uuid "{uuid.uuid4()}"))')
     for name, vname, x, y in vias:
-        d, dr = (0.6, 0.3) if '600' in vname else (0.45, 0.2)
+        d, dr = (0.6, 0.3) if '600' in vname else (0.45, 0.2) if '450' in vname else (0.5, 0.2)
         out.append(f'(via (at {x:.4f} {y:.4f}) (size {d}) (drill {dr}) (layers "F.Cu" "B.Cu") (net {netnum[name]}) (uuid "{uuid.uuid4()}"))')
     s = s.rstrip()
     assert s.endswith(')')
