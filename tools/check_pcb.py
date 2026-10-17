@@ -124,6 +124,12 @@ if '--png' in sys.argv:
                 bx = boxes[fp['ref']][1]
                 ax.add_patch(plt.Rectangle((bx[0], bx[1]), bx[2] - bx[0], bx[3] - bx[1], fc='none', ec='#ff6', lw=0.6))
                 ax.text((bx[0] + bx[2]) / 2, (bx[1] + bx[3]) / 2, fp['ref'], color='w', fontsize=7, ha='center', va='center', weight='bold')
+        for m in re.finditer(r'\(segment \(start ([\d.-]+) ([\d.-]+)\) \(end ([\d.-]+) ([\d.-]+)\) \(width ([\d.]+)\) \(layer "([^"]+)"\)', s):
+            x1_, y1_, x2_, y2_, w_ = map(float, m.groups()[:5])
+            if m.group(6) == ('F.Cu' if side == 'F' else 'B.Cu'):
+                ax.plot([x1_, x2_], [y1_, y2_], color='#e05050' if side == 'F' else '#5080ff', lw=w_ * 4, solid_capstyle='round')
+        for m in re.finditer(r'\(via \(at ([\d.-]+) ([\d.-]+)\) \(size ([\d.]+)\)', s):
+            ax.add_patch(plt.Circle((float(m.group(1)), float(m.group(2))), float(m.group(3)) / 2, fc='#ddd', ec='k', lw=0.2))
         ax.set_xlim(OUT[0] - 1, OUT[2] + 1)
         ax.set_ylim(OUT[3] + 1, OUT[1] - 1)
         ax.set_aspect('equal')
