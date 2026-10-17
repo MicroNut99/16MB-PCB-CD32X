@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Connectivity of the routed board: for every net, are all its pads joined by tracks, vias and (for
-GND and +3V3) the inner planes? Prints the nets that are still split, like KiCad's 'unrouted' count.
+GND) the inner plane? Also flags loose track ends, vias that join nothing, and copper in the\nfinger strip. Prints the nets that are still split, like KiCad's 'unrouted' count.
 
   python3 tools/check_routing.py"""
 import os, re, sys, math
@@ -81,8 +81,41 @@ for net in sorted(pads):
         groups.setdefault(find(name), []).append(name)
     if len(groups) > 1:
         problems.append((net, sorted(groups.values(), key=len)))
+# loose ends: a track end that touches nothing of its own net, or a via that joins fewer than two
+# things (a GND via is fine with one: it lands on the plane)
+loose = []
+for net in sorted(pads):
+    nsegs = [g for g in segs if g[0] == net]
+    nvias = [v for v in vias if v[0] == net]
+    for k, (_, layer, x1, y1, x2, y2, w) in enumerate(nsegs):
+        for (x, y) in ((x1, y1), (x2, y2)):
+            hit = any(layer in p['layers'] and abs(x - p['x']) <= p['w'] / 2 + E and abs(y - p['y']) <= p['h'] / 2 + E
+                      for _, p in pads[net])
+            hit = hit or any(near(x, y, vx, vy, 0.05) for _, vx, vy in nvias)
+            hit = hit or any(j != k and l2 == layer and on_seg(x, y, a1, b1, a2, b2)
+                             for j, (_, l2, a1, b1, a2, b2, _) in enumerate(nsegs))
+            if not hit:
+                loose.append(f'{net}: track end on {layer} at ({x:.3f}, {y:.3f})')
+    for _, vx, vy in nvias:
+        n = sum(1 for (_, l, x1, y1, x2, y2, _) in nsegs if on_seg(vx, vy, x1, y1, x2, y2, 0.05))
+        n += sum(1 for _, p in pads[net] if abs(vx - p['x']) <= p['w'] / 2 + E and abs(vy - p['y']) <= p['h'] / 2 + E)
+        if n < (1 if net in PLANES else 2):
+            loose.append(f'{net}: via at ({vx:.3f}, {vy:.3f}) joins {n} item(s)')
+# the cart edge: no via in the finger strip, no track below the top of the fingers except on a finger
+ftop = min(p['y'] - p['h'] / 2 for c in comps if c['ref'] == 'J1' for p in c['pads'])
+fingers = [p for c in comps if c['ref'] == 'J1' for p in c['pads']]
+for net, vx, vy in vias:
+    if vy > 177.6 - 0.225:
+        loose.append(f'{net}: via at ({vx:.3f}, {vy:.3f}) in the finger strip')
+for net, layer, x1, y1, x2, y2, w in segs:
+    for (x, y) in ((x1, y1), (x2, y2)):
+        if y > ftop + 0.3 and not any(layer in p['layers'] and abs(x - p['x']) <= p['w'] / 2 for p in fingers):
+            loose.append(f'{net}: track on {layer} between the fingers at ({x:.3f}, {y:.3f})')
 total = sum(len(g) - 1 for _, g in problems)
 print(f'{len(pads)} nets, {len(segs)} segments, {len(vias)} vias; {total} unrouted connections in {len(problems)} nets')
 for net, g in problems:
     print(f'  {net}: ' + ' | '.join(' '.join(x) for x in g))
-sys.exit(1 if problems else 0)
+print(f'{len(loose)} loose ends or edge-strip problems')
+for x in loose[:60]:
+    print('  ' + x)
+sys.exit(1 if problems or loose else 0)

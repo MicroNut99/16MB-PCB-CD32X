@@ -402,10 +402,79 @@ def read_ses(path):
             vias.append((name, m.group(1), int(m.group(2)) / scale, -int(m.group(3)) / scale))
     return segs, vias
 
+def prune(segs, vias, comps):
+    """Trims what the router left unused: a fixed escape or stub whose far end leads nowhere because the
+    router joined the net further in. A loose track end is cut back to the last point where something
+    else of its net touches the track, or the piece is dropped; a signal via that joins fewer than two
+    things is dropped. Repeats until nothing changes."""
+    E = 0.02
+    pads = {}
+    for c in comps:
+        for p in c['pads']:
+            if p['net']:
+                pads.setdefault(p['net'], []).append(p)
+    def on_pad(net, layer, x, y):
+        return any((layer is None or layer in p['layers']) and abs(x - p['x']) <= p['w'] / 2 + E and
+                   abs(y - p['y']) <= p['h'] / 2 + E for p in pads.get(net, []))
+    segs, vias = [g for g in segs if math.hypot(g[4][0] - g[3][0], g[4][1] - g[3][1]) >= 0.001], list(vias)
+    changed = True
+    while changed:
+        changed = False
+        by_net = {}
+        for i, g in enumerate(segs):
+            by_net.setdefault(g[0], []).append(i)
+        def touches(i, x, y, layer, net):
+            if on_pad(net, layer, x, y) or any(v[0] == net and math.hypot(v[2] - x, v[3] - y) <= 0.05 for v in vias):
+                return True
+            return any(j != i and segs[j][1] == layer and seg_dist(x, y, *segs[j][3], *segs[j][4]) <= E for j in by_net[net])
+        for i, (net, layer, w, a, b) in enumerate(segs):
+            for end, other in ((a, b), (b, a)):
+                if touches(i, end[0], end[1], layer, net):
+                    continue
+                # points along this piece where something else of the net meets it
+                cut = []
+                for j in by_net[net]:
+                    if j != i and segs[j][1] == layer:
+                        for q in (segs[j][3], segs[j][4]):
+                            if seg_dist(q[0], q[1], *a, *b) <= E:
+                                cut.append(q)
+                for v in vias:
+                    if v[0] == net and seg_dist(v[2], v[3], *a, *b) <= 0.05:
+                        cut.append((v[2], v[3]))
+                for p in pads.get(net, []):
+                    if layer in p['layers'] and seg_dist(p['x'], p['y'], *a, *b) <= E:
+                        cut.append((p['x'], p['y']))
+                cut = [q for q in cut if math.hypot(q[0] - end[0], q[1] - end[1]) > 0.001]
+                if cut:
+                    q = min(cut, key=lambda q: math.hypot(q[0] - end[0], q[1] - end[1]))
+                    segs[i] = (net, layer, w, q, other) if end is a else (net, layer, w, a, q)
+                else:
+                    segs[i] = None
+                changed = True
+                break
+            if changed:
+                break
+        segs = [g for g in segs if g and math.hypot(g[4][0] - g[3][0], g[4][1] - g[3][1]) >= 0.001]
+        if changed:
+            continue
+        for k, (net, vname, x, y) in enumerate(vias):
+            if net in PLANES:
+                continue
+            n = sum(1 for g in segs if g[0] == net and seg_dist(x, y, *g[3], *g[4]) <= 0.05)
+            n += 1 if on_pad(net, None, x, y) else 0
+            if n < 2:
+                del vias[k]
+                changed = True
+                break
+    return segs, vias
+
 def import_ses(s, ses, stubs=(), fvias=()):
     segs, vias = read_ses(ses)
     segs = [(n, l, sw, a, b) for n, l, a, b, sw in stubs] + segs
     vias = [(n, 'Via450', x, y) for n, x, y in fvias] + vias
+    n0 = (len(segs), len(vias))
+    segs, vias = prune(segs, vias, read_board(s))
+    print(f'pruned {n0[0] - len(segs)} unused track pieces and {n0[1] - len(vias)} vias')
     netnum = {m.group(2): m.group(1) for m in re.finditer(r'^\t\(net (\d+) "([^"]*)"\)', s, re.M)}
     out = []
     for name, layer, w, (ax, ay), (bx, by) in segs:

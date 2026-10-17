@@ -5,7 +5,7 @@ two Infineon CY62187EV30 (64 Mbit each), 3.3 V buffers to the 5 V cart bus, a Gr
 and TPS3613 battery backup. Based on **Mega RAM-Cart 4MB by MiGeRA**, remixed by MicroNut99,
 CERN OHL v1.2 (see `LICENSE-CERN-OHL-1.2.txt`).
 
-> **Status: rev 0.3 (after an independent review).** Schematic done, 4-layer board placed, routing in progress. Not built, not tested.
+> **Status: rev 0.3 (after an independent review).** Schematic done, 4-layer board placed and fully routed (0 unrouted, clean on `tools/check_drc.py`). Not yet checked with KiCad's own DRC. Not built, not tested.
 
 ## What's here
 
@@ -36,7 +36,20 @@ python3 tools/gen_schematic.py && python3 tools/check_schematic.py
 python3 tools/gen_pcb.py && python3 tools/check_pcb.py
 ```
 
-Once the board layout exists, schematic edits made directly in KiCad stop matching `design.py`.
+The board is regenerated unrouted by `gen_pcb.py`. The routing comes from one Freerouting run, kept in
+`hardware/routing/` (the DSN that went in, the SES that came out); Freerouting isn't deterministic, so
+to get exactly this board back, regenerate and import that SES:
+
+```
+python3 tools/gen_pcb.py && python3 tools/autoroute.py --import hardware/routing/16mb_cd32x_rev03.ses
+python3 tools/check_routing.py && python3 tools/check_drc.py
+```
+
+A new run: `python3 tools/autoroute.py <freerouting-1.9.0.jar> 100` (needs Java 17+ and, headless,
+Xvfb; this run took about an hour, most of it optimizing). After that, open the board in KiCad, press
+B to fill the zones, and run its DRC.
+
+Once you edit the board in KiCad, schematic edits made directly in KiCad stop matching `design.py`.
 From then on, KiCad is the source and `design.py` is only the record of rev 0.3.
 
 ## Datasheets used (not included here; links)

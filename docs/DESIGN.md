@@ -3,7 +3,7 @@
 16 MB of battery-backed SRAM on a Mega Drive cart for the Sega CD + 32X (and plain Mega Drive),
 built on MiGeRA's Mega RAM-Cart 4MB (CERN OHL v1.2) as remixed by MicroNut99 (v01).
 
-**State:** schematic done; 4-layer board placed, BGA escape fixed, routing in progress. Nothing here has been built or tested.
+**State:** schematic done; 4-layer board placed and fully routed. Nothing here has been built or tested.
 Rev 0.3 takes in an independent review (section *Review, Oct 17*).
 
 ## Block diagram
@@ -103,7 +103,9 @@ and I can't produce that file.
 - **Rules:** signals 0.15 mm track / 0.1 mm clearance, power (+5V, +3V3, VSRAM, VBAT) 0.3 / 0.15,
   vias 0.45 / 0.2. GND is the plane and uses the default clearance. No vias in the finger strip, no
   tracks between fingers, no top copper under the coin cell.
-- **Checks:** `tools/check_routing.py` (every net connected), `tools/check_drc.py` (clearances,
+- **Result (rev 0.3):** 1818 track segments, 271 vias, 0 unrouted, no loose ends, no copper between
+  the fingers, no clearance, drill or edge errors on `tools/check_drc.py`.
+- **Checks:** `tools/check_routing.py` (every net connected, loose ends, the finger strip), `tools/check_drc.py` (clearances,
   drills, edge and hole distances; written because KiCad isn't available here). Run KiCad's DRC as
   well after filling the zones.
 
@@ -135,7 +137,9 @@ the chip's /WE (and the same for gate 2).
 
 ## Open items
 
-1. Routing (tools/autoroute.py), then KiCad's own DRC with the zones filled.
+1. Open the board in KiCad, fill the zones (B) and run KiCad's DRC. Expect the cart fingers to show as
+   too close to the board edge (they run to the edge on purpose, as on v01). Check that the GND plane
+   still joins up around the BGA via field and that the In2 +3V3 zone has no isolated islands left.
 2. GreenPAK project (GreenPAK Designer) from the logic above.
 3. Check footprints in KiCad: the TSSOP and MSOP parts use KiCad's standard library; the BGA is generated from Figure 10 (tools/gen_bga_footprint.py).
 4. Check the timing on the first board, especially in Sega CD mode and with the 32X.
