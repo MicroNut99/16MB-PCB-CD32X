@@ -1,0 +1,133 @@
+#!/usr/bin/env python3
+"""A design-rule check of hardware/16mb_cd32x.kicad_pcb, written because KiCad isn't available here.
+Checks copper clearance between different nets on F.Cu, In2.Cu and B.Cu (pads, tracks, vias), using
+the net-class clearances from the .kicad_pro (the larger of the two nets' classes), drill-to-drill
+spacing, copper to the mounting holes, and copper to the board edge (the cart fingers excepted).
+The In1.Cu GND plane and the In2.Cu +3V3 zone are left out: KiCad cuts them around everything when
+they're filled. Run KiCad's own DRC as well once the zones are filled.
+
+  python3 tools/check_drc.py"""
+import os, re, sys, math, json
+from collections import defaultdict
+sys.path.insert(0, os.path.dirname(__file__))
+from autoroute import read_board, blocks, seg_dist, OUTLINE, HOLES   # noqa: E402
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+s = open(os.path.join(ROOT, 'hardware', '16mb_cd32x.kicad_pcb')).read()
+pro = json.load(open(os.path.join(ROOT, 'hardware', '16mb_cd32x.kicad_pro')))
+cls = {c['name']: c for c in pro['net_settings']['classes']}
+pat = {p['pattern']: p['netclass'] for p in pro['net_settings']['netclass_patterns']}
+clear = lambda net: cls[pat.get(net, 'Default')]['clearance']
+LAYERS = ['F.Cu', 'In2.Cu', 'B.Cu']
+HOLE_CLR, EDGE_CLR, DRILL_GAP = 0.25, 0.3, 0.25
+
+# items: (kind, net, layer, geometry). Capsule = ('c', ax, ay, bx, by, r); box = ('b', x1, y1, x2, y2)
+items = []
+holes = []   # (x, y, r, what)
+for c in read_board(s):
+    for p in c['pads']:
+        what = f'{c["ref"]}.{p["num"]}'
+        if p['drill']:
+            holes.append((p['x'], p['y'], p['drill'] / 2, what))
+        if p['typ'] == 'np_thru_hole':
+            continue
+        if p['shape'] == 'circle' or (p['shape'] == 'oval' and abs(p['w'] - p['h']) < 1e-6):
+            g = ('c', p['x'], p['y'], p['x'], p['y'], p['w'] / 2)
+        elif p['shape'] == 'oval':
+            d = min(p['w'], p['h']) / 2
+            ex, ey = (p['w'] / 2 - d, 0) if p['w'] > p['h'] else (0, p['h'] / 2 - d)
+            g = ('c', p['x'] - ex, p['y'] - ey, p['x'] + ex, p['y'] + ey, d)
+        else:
+            g = ('b', p['x'] - p['w'] / 2, p['y'] - p['h'] / 2, p['x'] + p['w'] / 2, p['y'] + p['h'] / 2)
+        for l in p['layers']:
+            if l in LAYERS:
+                items.append((what, p['net'], l, g))
+netname = {m.group(1): m.group(2) for m in re.finditer(r'^\t\(net (\d+) "([^"]*)"\)', s, re.M)}
+for m in re.finditer(r'\(segment \(start ([\d.-]+) ([\d.-]+)\) \(end ([\d.-]+) ([\d.-]+)\) \(width ([\d.]+)\) \(layer "([^"]+)"\) \(net (\d+)\)', s):
+    ax, ay, bx, by, w = map(float, m.groups()[:5])
+    items.append(('track', netname[m.group(7)], m.group(6), ('c', ax, ay, bx, by, w / 2)))
+for m in re.finditer(r'\(via \(at ([\d.-]+) ([\d.-]+)\) \(size ([\d.]+)\) \(drill ([\d.]+)\) \(layers [^)]*\) \(net (\d+)\)', s):
+    x, y, d, dr = map(float, m.groups()[:4])
+    net = netname[m.group(5)]
+    holes.append((x, y, dr / 2, f'via {net}'))
+    for l in LAYERS:
+        items.append(('via', net, l, ('c', x, y, x, y, d / 2)))
+
+def box_seg(b, ax, ay, bx, by):
+    x1, y1, x2, y2 = b[1:]
+    inside = lambda x, y: x1 <= x <= x2 and y1 <= y <= y2
+    if inside(ax, ay) or inside(bx, by):
+        return 0.0
+    edges = [(x1, y1, x2, y1), (x2, y1, x2, y2), (x2, y2, x1, y2), (x1, y2, x1, y1)]
+    return min(seg_seg(ax, ay, bx, by, *e) for e in edges)
+
+def seg_seg(ax, ay, bx, by, cx, cy, dx, dy):
+    def ccw(px, py, qx, qy, rx, ry):
+        return (qx - px) * (ry - py) - (qy - py) * (rx - px)
+    d1, d2 = ccw(ax, ay, bx, by, cx, cy), ccw(ax, ay, bx, by, dx, dy)
+    d3, d4 = ccw(cx, cy, dx, dy, ax, ay), ccw(cx, cy, dx, dy, bx, by)
+    if ((d1 > 0) != (d2 > 0)) and ((d3 > 0) != (d4 > 0)) and d1 * d2 != 0:
+        return 0.0
+    return min(seg_dist(ax, ay, cx, cy, dx, dy), seg_dist(bx, by, cx, cy, dx, dy),
+               seg_dist(cx, cy, ax, ay, bx, by), seg_dist(dx, dy, ax, ay, bx, by))
+
+def dist(g, h):
+    if g[0] == 'c' and h[0] == 'c':
+        return seg_seg(*g[1:5], *h[1:5]) - g[5] - h[5]
+    if g[0] == 'b' and h[0] == 'b':
+        dx = max(g[1] - h[3], h[1] - g[3], 0)
+        dy = max(g[2] - h[4], h[2] - g[4], 0)
+        return math.hypot(dx, dy)
+    if g[0] == 'b':
+        g, h = h, g
+    return box_seg(h, *g[1:5]) - g[5]
+
+def bbox(g):
+    if g[0] == 'c':
+        return min(g[1], g[3]) - g[5], min(g[2], g[4]) - g[5], max(g[1], g[3]) + g[5], max(g[2], g[4]) + g[5]
+    return g[1:]
+
+errors = []
+CELL = 1.0
+for layer in LAYERS:
+    grid = defaultdict(list)
+    L = [it for it in items if it[2] == layer]
+    for i, it in enumerate(L):
+        x1, y1, x2, y2 = bbox(it[3])
+        for gx in range(int((x1 - 0.2) // CELL), int((x2 + 0.2) // CELL) + 1):
+            for gy in range(int((y1 - 0.2) // CELL), int((y2 + 0.2) // CELL) + 1):
+                grid[(gx, gy)].append(i)
+    seen = set()
+    for cell in grid.values():
+        for a in range(len(cell)):
+            for b in range(a + 1, len(cell)):
+                i, j = cell[a], cell[b]
+                if (i, j) in seen:
+                    continue
+                seen.add((i, j))
+                A, B = L[i], L[j]
+                if A[1] is not None and A[1] == B[1]:
+                    continue
+                need = max(clear(A[1]), clear(B[1]))
+                d = dist(A[3], B[3])
+                if d < need - 1e-4:
+                    errors.append(f'{layer}: {A[0]} ({A[1]}) to {B[0]} ({B[1]}) {d:.3f} mm < {need} '
+                                  f'near ({(bbox(A[3])[0] + bbox(A[3])[2]) / 2:.2f}, {(bbox(A[3])[1] + bbox(A[3])[3]) / 2:.2f})')
+    for it in L:
+        x1, y1, x2, y2 = bbox(it[3])
+        if not it[0].startswith('J1.') and (x1 < OUTLINE[0] + EDGE_CLR or x2 > OUTLINE[2] - EDGE_CLR or
+                                            y1 < OUTLINE[1] + EDGE_CLR or y2 > OUTLINE[3] - EDGE_CLR):
+            errors.append(f'{layer}: {it[0]} ({it[1]}) closer than {EDGE_CLR} mm to the board edge')
+        for hx, hy in HOLES:
+            if dist(it[3], ('c', hx, hy, hx, hy, 0)) < 3.375 + HOLE_CLR:
+                errors.append(f'{layer}: {it[0]} ({it[1]}) too close to the mounting hole at ({hx:.1f}, {hy:.1f})')
+for i, a in enumerate(holes):
+    for b in holes[i + 1:]:
+        if a[3] != b[3] and math.hypot(a[0] - b[0], a[1] - b[1]) - a[2] - b[2] < DRILL_GAP and a[:2] != b[:2]:
+            errors.append(f'drills {a[3]} and {b[3]} closer than {DRILL_GAP} mm at ({a[0]:.2f}, {a[1]:.2f})')
+
+print(f'{len(items)} copper items, {len(holes)} drills')
+if errors:
+    print(f'{len(errors)} DRC errors:\n  ' + '\n  '.join(errors[:80]))
+    sys.exit(1)
+print('no clearance, drill or edge errors')

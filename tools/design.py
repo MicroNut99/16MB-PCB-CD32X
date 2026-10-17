@@ -164,7 +164,32 @@ def sram(ref, ce2):
     return m
 
 PARTS['U1'] = ('CY62187EV30', None, sram('U1', 'S_CE2_0'))   # pages 0-3 (front)
-PARTS['U2'] = ('CY62187EV30', None, sram('U2', 'S_CE2_1'))   # pages 4-7 (back)
+
+def sram_swapped(ref, ce2):
+    """U2 sits on the back right under U1, mirrored: U2 ball (row r, column c) lies under U1 ball
+    (row 9-r, column c), A under H, B under G and so on. An SRAM doesn't care which address pin gets
+    which address bit, or which data pin of a byte gets which bit, as long as reads and writes go
+    through the same wiring. So where the two balls of a stacked pair are both address pins (not A20,
+    A21: they keep their standby pull-downs) or both data pins of the same byte, U2's pin takes U1's
+    net. Then the two chips' balls that share a net sit on top of each other and one via joins them.
+    Pairs swap both ways, so U2 still gets every address and data net exactly once."""
+    m = sram(ref, ce2)
+    u1 = sram('U1', 'S_CE2_0')
+    names = {num: name for num, name, _, _ in SYMBOLS['CY62187EV30'][0]}
+    def eligible(a, b):
+        na, nb = names[a], names[b]
+        if na[0] == 'A' and nb[0] == 'A':
+            return na not in ('A20', 'A21') and nb not in ('A20', 'A21')
+        if na.startswith('IO') and nb.startswith('IO'):
+            return (int(na[2:]) < 8) == (int(nb[2:]) < 8)
+        return False
+    for num in m:
+        above = 'ABCDEFGH'[7 - 'ABCDEFGH'.index(num[0])] + num[1:]
+        if eligible(num, above):
+            m[num] = u1[above]
+    return m
+
+PARTS['U2'] = ('CY62187EV30', None, sram_swapped('U2', 'S_CE2_1'))   # pages 4-7 (back)
 
 def buf(ins):  # 16244: ins = {'1A1': net in, ...} -> outputs named by the caller
     m = {}

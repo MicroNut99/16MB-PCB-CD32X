@@ -4,9 +4,11 @@ tracks and vias back into the board file.
 
   python3 tools/autoroute.py <freerouting.jar> [passes]       (needs Java 17+, and Xvfb when headless)
 
-Signals route on F.Cu and B.Cu. GND (In1.Cu) and +3V3 (In2.Cu) are planes: every SMD pad on them first
-gets its own short stub and via to the plane (fanout(), here), then those two nets are left out of the
-autorouting and the stubs are fixed obstacles. Rules: signals 0.15 mm track / 0.1 mm clearance, power 0.3 / 0.12, vias 0.45 / 0.2 mm.
+Signals route on F.Cu, In2.Cu and B.Cu. GND (In1.Cu) is a plane: every SMD GND pad first gets its own
+short stub and via to it (fanout(), here), then GND is left out of the autorouting and the stubs are
+fixed obstacles. +3V3 is routed like the other power nets, and In2.Cu also carries a +3V3 zone that
+fills the space the signals leave (fill it in KiCad). In2 is a signal layer because the two BGAs sit
+back to back: their inner balls can only get out through vias and a layer with no balls on it. Rules: signals 0.15 mm track / 0.1 mm clearance, power 0.3 / 0.15, vias 0.45 / 0.2 mm.
 No top copper under the coin cell, nothing inside the mounting-hole keep-outs.
 The board's own tracks and vias are replaced on every run."""
 import os, re, sys, math, subprocess, uuid, shutil, tempfile
@@ -14,8 +16,9 @@ sys.path.insert(0, os.path.dirname(__file__))
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 PCB = os.path.join(ROOT, 'hardware', '16mb_cd32x.kicad_pcb')
-POWER = {'+5V', '+3V3', 'VSRAM', 'VBAT', 'GND'}
-PLANES = {'GND': 'In1.Cu', '+3V3': 'In2.Cu'}
+POWER = {'+5V', '+3V3', 'VSRAM', 'VBAT'}   # the Power net class in the .kicad_pro (GND is a plane)
+PLANES = {'GND': 'In1.Cu'}
+SIGNAL = ['F.Cu', 'In2.Cu', 'B.Cu']
 LAYERS = ['F.Cu', 'In1.Cu', 'In2.Cu', 'B.Cu']
 OUTLINE = (63.68, 136.01, 147.48, 185.01)
 HOLES = [(70.580827, 149.513838), (140.580827, 149.513838)]
@@ -74,13 +77,142 @@ def read_board(s):
         comps.append(dict(ref=ref, X=X, Y=Y, pads=pads))
     return comps
 
-VIA_D, VIA_CLR, STUB_W = 0.45, 0.12, 0.2
+VIA_D, VIA_CLR, STUB_W = 0.45, 0.15, 0.2
 FINGER_TOP = 177.6   # the cart-edge fingers start below this line: no vias, no stray copper
 
+P = 0.75   # BGA pitch
+
+def seg_dist(x, y, ax, ay, bx, by):
+    dx, dy = bx - ax, by - ay
+    L = dx * dx + dy * dy
+    t = 0 if L == 0 else max(0, min(1, ((x - ax) * dx + (y - ay) * dy) / L))
+    return math.hypot(x - (ax + t * dx), y - (ay + t * dy))
+
+def bga_escape_paths():
+    """The escape pattern for one 6 x 8 ball array, in pitches-free local mm (x right, y down, from the
+    array centre). Returns {(row, col): polyline} for the outer two rings and the fixed spots used below.
+    The same polylines serve U1 on F.Cu and U2 on B.Cu (U2's ball at a spot is the one under U1's).
+    Left group (columns 1-2, rows B-G): column-1 balls go straight out, column-2 balls step diagonally
+    into the gap between two column-1 balls; the 12 lanes (0.375 mm apart) then fan out at 45 degrees
+    to 0.75 mm apart and end at x = -5.0 / -5.8 alternately, so a via fits at each end. Top group (row A
+    and B3, B4) does the same upwards and ends at y = -5.6 / -6.4. Right and bottom are mirror images."""
+    xs = lambda c: (c - 3.5) * P
+    ys = lambda r: ('ABCDEFGH'.index(r) - 3.5) * P
+    paths = {}
+    # left group
+    lanes = []
+    for r in 'BCDEFG':
+        lanes.append((ys(r), (r, 1), [(xs(1), ys(r))]))
+        d = -0.5 * P if r in 'BCD' else 0.5 * P
+        lanes.append((ys(r) + d, (r, 2), [(xs(2), ys(r)), (xs(2) - 0.5 * P, ys(r) + d)]))
+    lanes.sort()
+    xs0 = -2.3
+    for k, (lane, key, pts) in enumerate(lanes):
+        end_x = -5.0 if k % 2 == 0 else -5.8
+        pts = pts + [(xs0, lane), (xs0 - abs(lane), 2 * lane), (end_x, 2 * lane)]
+        paths[key] = pts
+    # top group
+    lanes = []
+    for c in range(1, 7):
+        lanes.append((xs(c), ('A', c), [(xs(c), ys('A'))]))
+    for c, d in ((3, -0.5 * P), (4, 0.5 * P)):
+        lanes.append((xs(c) + d, ('B', c), [(xs(c), ys('B')), (xs(c) + d, ys('B') - 0.5 * P)]))
+    lanes.sort()
+    ys0 = -3.0
+    for k, (lane, key, pts) in enumerate(lanes):
+        end_y = -5.6 if k % 2 == 0 else -6.4
+        paths[key] = pts + [(lane, ys0), (2 * lane, ys0 - abs(lane)), (2 * lane, end_y)]
+    # right = mirror of left (column c -> 7 - c), bottom = mirror of top (row -> 9 - row)
+    for (r, c), pts in list(paths.items()):
+        if c in (1, 2) and r in 'BCDEFG':
+            paths[(r, 7 - c)] = [(-x, y) for x, y in pts]
+        if r in 'AB' and not (r == 'B' and c in (1, 2, 5, 6)):
+            paths[('HGFEDCBA'['ABCDEFGH'.index(r)], c)] = [(x, -y) for x, y in pts]
+    return paths
+
+def bga_fanout(comps):
+    """U1 (front) and U2 (back) sit back to back, and tools/design.py gives the two balls of a stacked
+    pair the same net wherever it can. Every ball gets a fixed escape here (bga_escape_paths): where
+    both layers carry the same net the escape ends in a via that joins U1 and U2; GND escapes end in a
+    via to the plane. The 8 inner balls (rows C-F, columns 3-4) get a via at a diagonal gap instead,
+    for the router to take out on In2.Cu, and so do the two VSRAM pairs (D1/E1 and D6/E6, where one
+    chip has VCC and the other VSS). Returns stubs [(net, layer, a, b, width)], vias [(net, x, y)] and
+    the set of (ref, pad) it has handled."""
+    C = {c['ref']: c for c in comps}
+    if 'U1' not in C or 'U2' not in C:
+        return [], [], set()
+    X, Y = C['U1']['X'], C['U1']['Y']
+    top = {(round(p['x'] - X, 3), round(p['y'] - Y, 3)): p for p in C['U1']['pads']}
+    bot = {(round(p['x'] - X, 3), round(p['y'] - Y, 3)): p for p in C['U2']['pads']}
+    xs = lambda c: (c - 3.5) * P
+    ys = lambda r: ('ABCDEFGH'.index(r) - 3.5) * P
+    ball = lambda r, c, side: (top if side == 'F' else bot)[(round(xs(c), 3), round(ys(r), 3))]
+    W = 0.15
+    stubs, vias, done = [], [], set()
+    def poly(net, layer, pts):
+        for a, b in zip(pts, pts[1:]):
+            stubs.append((net, layer, (X + a[0], Y + a[1]), (X + b[0], Y + b[1]), W))
+    def via(net, x, y):
+        vias.append((net, X + x, Y + y))
+    # inner balls: one via per net at a diagonal gap next to all of that net's inner balls
+    site = {('C', 3): (-0.5, -0.5), ('F', 3): (-0.5, 0.5), ('C', 4): (0.5, -0.5), ('F', 4): (0.5, 0.5),
+            ('D', 4): (0.5, -0.5), ('E', 4): (0.5, 0.5), ('D', 3): (-0.5, 0.5), ('E', 3): (0.5, -0.5)}
+    balls, at = {}, {}
+    for (r, c) in site:
+        for sd in 'FB':
+            p = ball(r, c, sd)
+            balls.setdefault(p['net'], []).append((xs(c), ys(r)))
+    for (r, c), (sx, sy) in site.items():
+        for sd in 'FB':
+            p = ball(r, c, sd)
+            net = p['net']
+            if net not in at:
+                for ox, oy in [(sx, sy)] + [(a, b) for a in (-0.5, 0.5) for b in (-0.5, 0.5) if (a, b) != (sx, sy)]:
+                    v = (xs(c) + ox * P, ys(r) + oy * P)
+                    if all(math.hypot(v[0] - u[0], v[1] - u[1]) > 0.7 for u in at.values()) and \
+                            all(math.hypot(v[0] - q[0], v[1] - q[1]) < 0.6 for q in balls[net]):
+                        break
+                else:
+                    raise SystemExit(f'bga_fanout: no free gap next to {r}{c}')
+                at[net] = v
+                via(net, *v)
+            vx, vy = at[net]
+            if math.hypot(vx - xs(c), vy - ys(r)) > 0.6:
+                raise SystemExit(f'bga_fanout: the {net} via is not next to {r}{c}')
+            poly(net, sd + '.Cu', [(xs(c), ys(r)), (vx, vy)])
+            done.add(('U1' if sd == 'F' else 'U2', p['num']))
+    # the VSRAM pairs: a via in the gap between rows D and E, beside columns 1 and 6
+    for c, gx in ((1, -1.5), (6, 1.5)):
+        for r in 'DE':
+            for sd in 'FB':
+                p = ball(r, c, sd)
+                if p['net'] == 'VSRAM':
+                    poly('VSRAM', sd + '.Cu', [(xs(c), ys(r)), (gx, 0.0)])
+                    done.add(('U1' if sd == 'F' else 'U2', p['num']))
+        via('VSRAM', gx, 0.0)
+    # the outer two rings
+    for (r, c), pts in bga_escape_paths().items():
+        nf, nb = ball(r, c, 'F')['net'], ball(r, c, 'B')['net']
+        for sd, net in (('F', nf), ('B', nb)):
+            p = ball(r, c, sd)
+            if ('U1' if sd == 'F' else 'U2', p['num']) in done:
+                continue
+            poly(net, sd + '.Cu', pts)
+            done.add(('U1' if sd == 'F' else 'U2', p['num']))
+        ex, ey = pts[-1]
+        if nf == nb or 'GND' in (nf, nb):
+            net = nf if nf == nb else 'GND'
+            other = nb if nf == 'GND' else nf
+            if nf != nb and other != 'VSRAM':
+                raise SystemExit(f'bga_fanout: GND at {r}{c} faces {other}')
+            via(net, ex, ey)
+    return stubs, vias, done
+
 def fanout(comps):
-    """one stub + via per SMD pad of a plane net; returns [(net, layer, (x1, y1), (x2, y2))] and [(net, x, y)]"""
+    """BGA inner-ball vias (bga_fanout), then one stub + via per SMD pad of a plane net;
+    returns [(net, layer, (x1, y1), (x2, y2))] and [(net, x, y)]"""
     pads = [(c, p) for c in comps for p in c['pads'] if p['layers']]
-    stubs, vias = [], []
+    stubs, vias, done = bga_fanout(comps)
     def clear_pt(x, y, r, net, layers, bounds=True):
         if bounds and not (OUTLINE[0] + 0.5 + r < x < OUTLINE[2] - 0.5 - r and OUTLINE[1] + 0.5 + r < y < FINGER_TOP - 0.6 - r):
             return False
@@ -99,15 +231,14 @@ def fanout(comps):
         for n2, vx, vy in vias:
             if n2 != net and math.hypot(x - vx, y - vy) < VIA_D + VIA_CLR:
                 return False
-        for n2, l2, (ax, ay), (bx, by) in stubs:
+        for n2, l2, (ax, ay), (bx, by), sw in stubs:
             if n2 == net or l2 not in layers:
                 continue
-            for t in (0, 0.25, 0.5, 0.75, 1):
-                if math.hypot(x - (ax + t * (bx - ax)), y - (ay + t * (by - ay))) < r + STUB_W / 2 + VIA_CLR:
-                    return False
+            if seg_dist(x, y, ax, ay, bx, by) < r + sw / 2 + VIA_CLR:
+                return False
         return True
     for c, p in pads:
-        if p['net'] not in PLANES or p['typ'] != 'smd':
+        if p['net'] not in PLANES or p['typ'] != 'smd' or (c['ref'], p['num']) in done:
             continue
         layer = p['layers'][0]
         # a stub that starts inside its own pad only has to stay clear of other copper on its layer
@@ -138,7 +269,7 @@ def fanout(comps):
                     break
             if ok:
                 vias.append((p['net'], vx, vy))
-                stubs.append((p['net'], layer, (p['x'], p['y']), (vx, vy)))
+                stubs.append((p['net'], layer, (p['x'], p['y']), (vx, vy), STUB_W))
                 break
         else:
             print(f'  fanout: no room next to {c["ref"]}.{p["num"]} ({p["net"]})')
@@ -148,7 +279,7 @@ def write_dsn(comps, path, stubs, fvias):
     padstacks, images, nets = {}, [], {}
     o = ['(pcb 16mb_cd32x', '(parser (string_quote ") (space_in_quoted_tokens on) (host_cad "KiCad\'s Pcbnew") (host_version "9.0"))',
          '(resolution um 10) (unit um)', '(structure']
-    for i, l in enumerate(('F.Cu', 'B.Cu')):
+    for i, l in enumerate(SIGNAL):
         o.append(f'(layer {l} (type signal) (property (index {i})))')
     x1, y1, x2, y2 = OUTLINE
     c = 4.0
@@ -187,8 +318,8 @@ def write_dsn(comps, path, stubs, fvias):
                 name = f'PS{len(padstacks)}'
                 shapes = []
                 for l in p['layers']:
-                    if l not in ('F.Cu', 'B.Cu'):   # the DSN has only the two signal layers; a shape on
-                        continue                      # In1/In2 makes Freerouting stop at a warning dialog
+                    if l not in SIGNAL:   # a shape on a layer the DSN doesn't declare (In1, the GND
+                        continue          # plane) makes Freerouting stop at a warning dialog
                     if p['shape'] == 'circle' or (p['shape'] == 'oval' and abs(p['w'] - p['h']) < 1e-6):
                         shapes.append(f'(shape (circle {l} {um(p["w"])}))')
                     elif p['shape'] == 'oval':
@@ -212,7 +343,7 @@ def write_dsn(comps, path, stubs, fvias):
     for key, (name, shapes) in padstacks.items():
         lib.append(f'(padstack {name} {" ".join(shapes)} (attach off))')
     for d, dr in ((450, 200), (600, 300)):
-        lib.append(f'(padstack "Via[0-3]_{d}:{dr}_um" ' + ' '.join(f'(shape (circle {l} {d}))' for l in ('F.Cu', 'B.Cu')) + ' (attach off))')
+        lib.append(f'(padstack "Via[0-3]_{d}:{dr}_um" ' + ' '.join(f'(shape (circle {l} {d}))' for l in SIGNAL) + ' (attach off))')
     lib.append(')')
     o += lib
     o.append('(network')
@@ -223,13 +354,14 @@ def write_dsn(comps, path, stubs, fvias):
     o.append('(class kicad_default ' + ' '.join(f'"{n}"' for n in sorted(sig)) +
              ' (circuit (use_via "Via[0-3]_450:200_um")) (rule (width 150) (clearance 100)))')
     o.append('(class Power ' + ' '.join(f'"{n}"' for n in sorted(pw)) +
-             ' (circuit (use_via "Via[0-3]_600:300_um")) (rule (width 300) (clearance 120)))')
+             ' (circuit (use_via "Via[0-3]_600:300_um")) (rule (width 300) (clearance 150)))')
     o.append(')')
     w = ['(wiring']
-    for net, layer, (ax, ay), (bx, by) in stubs:
-        w.append(f'(wire (path {layer} {um(STUB_W)} {um(ax)} {-um(ay)} {um(bx)} {-um(by)}) (type fix))')
+    tag = lambda net: f' (net "{net}")' if net in nets else ''   # plane stubs: netless obstacles
+    for net, layer, (ax, ay), (bx, by), width in stubs:
+        w.append(f'(wire (path {layer} {um(width)} {um(ax)} {-um(ay)} {um(bx)} {-um(by)}){tag(net)} (type fix))')
     for net, x, y in fvias:
-        w.append(f'(via "Via[0-3]_450:200_um" {um(x)} {-um(y)} (type fix))')
+        w.append(f'(via "Via[0-3]_450:200_um" {um(x)} {-um(y)}{tag(net)} (type fix))')
     w.append(')')
     o.append(' '.join(w))
     o.append(')')
@@ -255,7 +387,7 @@ def read_ses(path):
 
 def import_ses(s, ses, stubs=(), fvias=()):
     segs, vias = read_ses(ses)
-    segs = [(n, l, STUB_W, a, b) for n, l, a, b in stubs] + segs
+    segs = [(n, l, sw, a, b) for n, l, a, b, sw in stubs] + segs
     vias = [(n, 'Via450', x, y) for n, x, y in fvias] + vias
     netnum = {m.group(2): m.group(1) for m in re.finditer(r'^\t\(net (\d+) "([^"]*)"\)', s, re.M)}
     out = []

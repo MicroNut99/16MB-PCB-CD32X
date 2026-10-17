@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Writes hardware/16mb_cd32x.kicad_pcb: the v01 board outline, mounting holes and cart edge, a
-4-layer stack-up (F.Cu / In1.Cu GND / In2.Cu +3V3 / B.Cu), every footprint placed with its nets,
+4-layer stack-up (F.Cu / In1.Cu GND plane / In2.Cu signals + a +3V3 zone / B.Cu), every footprint placed with its nets,
 plane zones (unfilled: press B in KiCad), no tracks yet.
 
   python3 tools/gen_schematic.py && python3 tools/gen_pcb.py
@@ -168,25 +168,28 @@ def blocks(s, tag):
 # ---------------- placement (board coordinates of v01: outline x 63.68..147.48, y 136.01..185.01)
 # side F = top, B = bottom. rot in degrees.
 PCB_PLACE = {
-    # top: v01 positions for the switch and the battery, BGA U1 left, buffers right
+    # top: v01 positions for the switch and the battery. The address fingers are on the left half of
+    # the edge and the data fingers on the right, so the address buffers U3/U4 sit on the left and
+    # the data buffer U5 with BGA U1 on the right; only the SA bus crosses the board (on the back).
     'SW1': (105.5, 138.6, 0, 'F'), 'BT1': (105.5, 163.25, 0, 'F'),
-    'U1': (80.0, 165.0, 0, 'F'), 'U5': (69.2, 166.0, 0, 'F'),
-    'U3': (128.6, 166.0, 0, 'F'), 'U4': (139.6, 166.0, 0, 'F'),
+    'U3': (69.2, 166.0, 0, 'F'), 'U4': (80.2, 166.0, 0, 'F'),
+    'U1': (128.6, 165.0, 0, 'F'), 'U5': (139.6, 166.0, 0, 'F'),
     # top strip between the mounting holes
     'U9': (80.5, 145.0, 0, 'F'), 'U7': (90.5, 147.0, 90, 'F'), 'U6': (119.0, 147.0, 90, 'F'), 'U8': (128.0, 146.5, 0, 'F'),
     'J2': (77.0, 139.2, 90, 'F'),
+    'U10': (139.6, 156.2, 0, 'F'),
     # bottom: U2 under U1, decoupling and pulls under the parts they belong to
-    'U2': (80.0, 165.0, 0, 'B'),
-    'U10': (69.2, 156.2, 0, 'F'),
+    'U2': (128.6, 165.0, 0, 'B'),
 }
 SMALL_B = {  # 0603 parts on the back: ref -> (x, y, rot)
-    'C1': (75.0, 160.0, 90), 'C2': (85.0, 170.0, 90), 'C3': (75.0, 170.0, 90), 'C4': (85.0, 160.0, 90),
-    'C13': (66.0, 160.5, 0), 'C14': (72.4, 160.5, 0), 'C15': (66.0, 171.5, 0), 'C16': (72.4, 171.5, 0),
-    'C5': (125.4, 160.5, 0), 'C6': (131.8, 160.5, 0), 'C7': (125.4, 171.5, 0), 'C8': (131.8, 171.5, 0),
-    'C9': (136.4, 160.5, 0), 'C10': (142.8, 160.5, 0), 'C11': (136.4, 171.5, 0), 'C12': (142.8, 171.5, 0),
-    'R6': (90.0, 158.0, 90), 'R7': (90.0, 172.0, 90), 'R8': (92.0, 158.0, 90), 'R9': (92.0, 172.0, 90),
-    'R10': (94.0, 158.0, 90), 'R11': (94.0, 172.0, 90), 'R12': (96.0, 158.0, 90),
-    'C25': (87.5, 165.0, 90), 'C26': (69.2, 156.2, 0),
+    # SRAM decoupling just outside the BGA escape fans (tools/autoroute.py bga_escape_paths)
+    'C1': (121.6, 161.5, 90), 'C2': (135.6, 167.0, 90), 'C3': (121.6, 168.5, 90), 'C4': (135.6, 163.0, 90),
+    'C5': (66.0, 160.5, 0), 'C6': (72.4, 160.5, 0), 'C7': (66.0, 171.5, 0), 'C8': (72.4, 171.5, 0),
+    'C9': (77.0, 160.5, 0), 'C10': (83.4, 160.5, 0), 'C11': (77.0, 171.5, 0), 'C12': (83.4, 171.5, 0),
+    'C13': (136.4, 160.5, 0), 'C14': (142.8, 160.5, 0), 'C15': (136.4, 171.5, 0), 'C16': (142.8, 171.5, 0),
+    'R6': (113.0, 158.0, 90), 'R7': (113.0, 172.0, 90), 'R8': (115.0, 158.0, 90), 'R9': (115.0, 172.0, 90),
+    'R10': (117.0, 158.0, 90), 'R11': (117.0, 172.0, 90), 'R12': (119.0, 158.0, 90),
+    'C25': (121.1, 165.0, 90), 'C26': (139.6, 156.2, 0),
 }
 SMALL_F = {  # 0603 parts on the top strip
     'C24': (96.0, 147.0, 90), 'C17': (123.0, 147.0, 90), 'C18': (86.0, 147.0, 90), 'C19': (132.5, 146.5, 90), 'C20': (128.0, 150.5, 0),
@@ -266,7 +269,7 @@ def main():
     edge = [b for b in blocks(v01, '(gr_') if '"Edge.Cuts"' in b]
 
     head = open(V01).read().split('(net 0 "")')[0]   # v01 header: general, paper, layers, setup
-    head = head.replace('(2 "B.Cu" signal)', '(4 "In1.Cu" signal "GND")\n\t\t(6 "In2.Cu" signal "+3V3")\n\t\t(2 "B.Cu" signal)')
+    head = head.replace('(2 "B.Cu" signal)', '(4 "In1.Cu" signal "GND")\n\t\t(6 "In2.Cu" signal)\n\t\t(2 "B.Cu" signal)')
     stack_old = blocks(head, '(stackup')[0]
     stack_new = '''(stackup
 			(layer "F.SilkS" (type "Top Silk Screen"))
@@ -291,7 +294,7 @@ def main():
                             '(comment 1 "Based on Mega RAM-Cart 4MB by MiGeRA (CERN OHL v1.2), remixed by MicroNut99") '
                             '(comment 2 "PLACED, NOT ROUTED - draft"))')
     nettxt = '\t(net 0 "")\n' + ''.join(f'\t(net {NETNUM[n]} {q(n)})\n' for n in nets)
-    # planes: GND on In1, +3V3 on In2, 0.5 mm inside the outline
+    # GND plane on In1; +3V3 zone on In2 (a signal layer: the zone fills around the tracks), 0.5 mm inside the outline
     x1, y1, x2, y2 = 64.18, 136.51, 146.98, 177.5
     def zone(net, layer):
         return (f'(zone (net {NETNUM[net]}) (net_name {q(net)}) (layer {q(layer)}) (uuid {q(uid())}) (hatch edge 0.5) '
