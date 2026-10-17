@@ -294,6 +294,11 @@ def write_dsn(comps, path, stubs, fvias):
     for a, b in zip(edges[0::2], edges[1::2]):
         if b - a > 0.05:
             o.append(f'(keepout "fingers" (rect signal {um(a)} {-um(y2)} {um(b)} {-um(ftop + 0.3)}))')
+    # 0.5 mm copper-to-edge clearance (min_copper_edge_clearance in the .kicad_pro, as on v01)
+    E = 0.5 + 0.05
+    for a, b2, c2, d2 in ((x1, y1, x1 + E, y2), (x2 - E, y1, x2, y2), (x1, y1, x2, y1 + E), (x1, y1, x1 + c + E, y1 + c + E), (x2 - c - E, y1, x2, y1 + c + E)):
+        o.append(f'(keepout "edge" (rect signal {um(a)} {-um(d2)} {um(c2)} {-um(b2)}))')
+        o.append(f'(via_keepout "edge" (rect signal {um(a)} {-um(d2)} {um(c2)} {-um(b2)}))')
     for hx, hy in HOLES:
         o.append(f'(keepout "" (circle signal 8500 {um(hx)} {-um(hy)}))')
         o.append(f'(via_keepout "" (circle signal 8500 {um(hx)} {-um(hy)}))')
