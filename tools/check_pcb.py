@@ -62,7 +62,9 @@ for b in blocks(s, '(footprint "'):
         sz = re.search(r'\(size ([\d.]+) ([\d.]+)\)', p)
         n = re.search(r'\(net \d+ "([^"]*)"\)', p)
         px, py = xf(X, Y, rot, float(a.group(1)), float(a.group(2)))
-        pads.append((num.group(1), num.group(2), px, py, float(sz.group(1)), float(sz.group(2)), n.group(1) if n else None))
+        lay = re.search(r'\(layers ([^)]*)\)', p).group(1)
+        pside = ('F' if '"F.Cu"' in lay or '*.Cu' in lay else '') + ('B' if '"B.Cu"' in lay or '*.Cu' in lay else '')
+        pads.append((num.group(1), num.group(2), px, py, float(sz.group(1)), float(sz.group(2)), n.group(1) if n else None, pside))
     fps.append(dict(ref=ref, side=side, X=X, Y=Y, rot=rot, crt=crt, pads=pads))
 
 errors = []
@@ -72,7 +74,7 @@ for fp in fps:
     if fp['ref'].startswith('DRL'):
         continue
     conn = parts[fp['ref']][2]
-    for num, typ, *_r, net in fp['pads']:
+    for num, typ, *_r, net, _side in fp['pads']:
         if conn.get(num) != net:
             errors.append(f'{fp["ref"]} pad {num}: board net {net}, design {conn.get(num)}')
 
@@ -113,9 +115,8 @@ if '--png' in sys.argv:
         for hx, hy in HOLES:
             ax.add_patch(plt.Circle((hx, hy), 3.375, fc='k'))
         for fp in fps:
-            for num, typ, px, py, w, h, net in fp['pads']:
-                th = typ in ('thru_hole', 'np_thru_hole')
-                if fp['side'] != side and not th:
+            for num, typ, px, py, w, h, net, pside in fp['pads']:
+                if side not in pside:
                     continue
                 rw, rh = (w, h) if fp['rot'] % 180 == 0 else (h, w)
                 col = '#d9b44a' if net else '#888'

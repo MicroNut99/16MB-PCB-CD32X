@@ -4,8 +4,9 @@ tracks and vias back into the board file.
 
   python3 tools/autoroute.py <freerouting.jar> [passes]       (needs Java 17+, and Xvfb when headless)
 
-Signals route on F.Cu and B.Cu; In1.Cu (GND) and In2.Cu (+3V3) are planes that Freerouting reaches
-with vias. Rules: signals 0.15 mm track / 0.1 mm clearance, power 0.3 / 0.12, vias 0.45 / 0.2 mm.
+Signals route on F.Cu and B.Cu. GND (In1.Cu) and +3V3 (In2.Cu) are planes: every SMD pad on them first
+gets its own short stub and via to the plane (fanout(), here), then those two nets are left out of the
+autorouting and the stubs are fixed obstacles. Rules: signals 0.15 mm track / 0.1 mm clearance, power 0.3 / 0.12, vias 0.45 / 0.2 mm.
 No top copper under the coin cell, nothing inside the mounting-hole keep-outs.
 The board's own tracks and vias are replaced on every run."""
 import os, re, sys, math, subprocess, uuid, shutil, tempfile
@@ -73,20 +74,89 @@ def read_board(s):
         comps.append(dict(ref=ref, X=X, Y=Y, pads=pads))
     return comps
 
-def write_dsn(comps, path):
+VIA_D, VIA_CLR, STUB_W = 0.45, 0.12, 0.2
+FINGER_TOP = 177.6   # the cart-edge fingers start below this line: no vias, no stray copper
+
+def fanout(comps):
+    """one stub + via per SMD pad of a plane net; returns [(net, layer, (x1, y1), (x2, y2))] and [(net, x, y)]"""
+    pads = [(c, p) for c in comps for p in c['pads'] if p['layers']]
+    stubs, vias = [], []
+    def clear_pt(x, y, r, net, layers, bounds=True):
+        if bounds and not (OUTLINE[0] + 0.5 + r < x < OUTLINE[2] - 0.5 - r and OUTLINE[1] + 0.5 + r < y < FINGER_TOP - 0.6 - r):
+            return False
+        for hx, hy in HOLES:
+            if math.hypot(x - hx, y - hy) < 4.25 + r:
+                return False
+        if 'F.Cu' in layers and math.hypot(x - BT[0], y - BT[1]) < 10.5 + r:
+            return False
+        for c, p in pads:
+            if p['net'] == net or not set(layers) & set(p['layers']):
+                continue
+            dx = max(abs(x - p['x']) - p['w'] / 2, 0)
+            dy = max(abs(y - p['y']) - p['h'] / 2, 0)
+            if math.hypot(dx, dy) < r + VIA_CLR:
+                return False
+        for n2, vx, vy in vias:
+            if n2 != net and math.hypot(x - vx, y - vy) < VIA_D + VIA_CLR:
+                return False
+        for n2, l2, (ax, ay), (bx, by) in stubs:
+            if n2 == net or l2 not in layers:
+                continue
+            for t in (0, 0.25, 0.5, 0.75, 1):
+                if math.hypot(x - (ax + t * (bx - ax)), y - (ay + t * (by - ay))) < r + STUB_W / 2 + VIA_CLR:
+                    return False
+        return True
+    for c, p in pads:
+        if p['net'] not in PLANES or p['typ'] != 'smd':
+            continue
+        layer = p['layers'][0]
+        # a stub that starts inside its own pad only has to stay clear of other copper on its layer
+        cx = sum(q['x'] for q in c['pads']) / len(c['pads'])
+        cy = sum(q['y'] for q in c['pads']) / len(c['pads'])
+        cands = []
+        if max(p['w'], p['h']) <= 0.35:   # BGA ball: the diagonal gaps
+            for sx in (1, -1):
+                for sy in (1, -1):
+                    cands.append((p['x'] + 0.375 * sx, p['y'] + 0.375 * sy))
+        ox, oy = p['x'] - cx, p['y'] - cy
+        if abs(ox) >= abs(oy):
+            dirs = [(math.copysign(1, ox or 1), 0), (0, 1), (0, -1), (-math.copysign(1, ox or 1), 0)]
+        else:
+            dirs = [(0, math.copysign(1, oy or 1)), (1, 0), (-1, 0), (0, -math.copysign(1, oy or 1))]
+        for dx, dy in dirs:
+            half = p['w'] / 2 if dx else p['h'] / 2
+            for k in range(0, 12):
+                d = half + VIA_D / 2 + VIA_CLR + 0.05 + 0.15 * k
+                cands.append((p['x'] + dx * d, p['y'] + dy * d))
+        for vx, vy in cands:
+            if not clear_pt(vx, vy, VIA_D / 2, p['net'], ['F.Cu', 'B.Cu']):
+                continue
+            ok = True
+            for t in (0.3, 0.5, 0.7, 0.9):
+                if not clear_pt(p['x'] + t * (vx - p['x']), p['y'] + t * (vy - p['y']), STUB_W / 2, p['net'], [layer], bounds=False):
+                    ok = False
+                    break
+            if ok:
+                vias.append((p['net'], vx, vy))
+                stubs.append((p['net'], layer, (p['x'], p['y']), (vx, vy)))
+                break
+        else:
+            print(f'  fanout: no room next to {c["ref"]}.{p["num"]} ({p["net"]})')
+    return stubs, vias
+
+def write_dsn(comps, path, stubs, fvias):
     padstacks, images, nets = {}, [], {}
     o = ['(pcb 16mb_cd32x', '(parser (string_quote ") (space_in_quoted_tokens on) (host_cad "KiCad\'s Pcbnew") (host_version "9.0"))',
          '(resolution um 10) (unit um)', '(structure']
-    for i, l in enumerate(LAYERS):
-        typ = 'power' if l in PLANES.values() else 'signal'
-        o.append(f'(layer {l} (type {typ}) (property (index {i})))')
+    for i, l in enumerate(('F.Cu', 'B.Cu')):
+        o.append(f'(layer {l} (type signal) (property (index {i})))')
     x1, y1, x2, y2 = OUTLINE
     c = 4.0
     pts = [(x1, y1 + c), (x1 + c, y1), (x2 - c, y1), (x2, y1 + c), (x2, y2), (x1, y2), (x1, y1 + c)]
     o.append('(boundary (path pcb 0 ' + ' '.join(f'{um(x)} {-um(y)}' for x, y in pts) + '))')
-    for net, layer in PLANES.items():
-        o.append(f'(plane "{net}" (polygon {layer} 0 {um(x1 + 0.5)} {-um(y1 + 0.5)} {um(x2 - 0.5)} {-um(y1 + 0.5)} '
-                 f'{um(x2 - 0.5)} {-um(177.5)} {um(x1 + 0.5)} {-um(177.5)}))')
+    # the fingers: vias nowhere below FINGER_TOP, tracks only on the first 1 mm of each finger
+    o.append(f'(via_keepout "fingers" (rect signal {um(x1)} {-um(y2)} {um(x2)} {-um(FINGER_TOP)}))')
+    o.append(f'(keepout "fingers" (rect signal {um(x1)} {-um(y2)} {um(x2)} {-um(179.5)}))')
     for hx, hy in HOLES:
         o.append(f'(keepout "" (circle signal 8500 {um(hx)} {-um(hy)}))')
         o.append(f'(via_keepout "" (circle signal 8500 {um(hx)} {-um(hy)}))')
@@ -127,14 +197,14 @@ def write_dsn(comps, path):
             name = padstacks[key][0]
             pin = f'{p["num"] or "MH"}_{i}' if (not p['num'] or p['typ'] == 'np_thru_hole') else p['num']
             img.append(f'(pin {name} "{pin}" {um(p["x"] - cpt["X"])} {-um(p["y"] - cpt["Y"])})')
-            if p['net']:
+            if p['net'] and p['net'] not in PLANES:
                 nets.setdefault(p['net'], []).append(f'{cpt["ref"]}-{pin}')
         img.append(')')
         lib.append(' '.join(img))
     for key, (name, shapes) in padstacks.items():
         lib.append(f'(padstack {name} {" ".join(shapes)} (attach off))')
     for d, dr in ((450, 200), (600, 300)):
-        lib.append(f'(padstack "Via[0-3]_{d}:{dr}_um" ' + ' '.join(f'(shape (circle {l} {d}))' for l in LAYERS) + ' (attach off))')
+        lib.append(f'(padstack "Via[0-3]_{d}:{dr}_um" ' + ' '.join(f'(shape (circle {l} {d}))' for l in ('F.Cu', 'B.Cu')) + ' (attach off))')
     lib.append(')')
     o += lib
     o.append('(network')
@@ -147,7 +217,13 @@ def write_dsn(comps, path):
     o.append('(class Power ' + ' '.join(f'"{n}"' for n in sorted(pw)) +
              ' (circuit (use_via "Via[0-3]_600:300_um")) (rule (width 300) (clearance 120)))')
     o.append(')')
-    o.append('(wiring)')
+    w = ['(wiring']
+    for net, layer, (ax, ay), (bx, by) in stubs:
+        w.append(f'(wire (path {layer} {um(STUB_W)} {um(ax)} {-um(ay)} {um(bx)} {-um(by)}) (type fix))')
+    for net, x, y in fvias:
+        w.append(f'(via "Via[0-3]_450:200_um" {um(x)} {-um(y)} (type fix))')
+    w.append(')')
+    o.append(' '.join(w))
     o.append(')')
     open(path, 'w').write('\n'.join(o) + '\n')
     return nets
@@ -169,30 +245,10 @@ def read_ses(path):
             vias.append((name, m.group(1), int(m.group(2)) / scale, -int(m.group(3)) / scale))
     return segs, vias
 
-def main():
-    jar = sys.argv[1]
-    passes = sys.argv[2] if len(sys.argv) > 2 else '40'
-    s = open(PCB).read()
-    for _, b in sorted(blocks(s, '(segment ') + blocks(s, '(via '), reverse=True):
-        pass
-    s = re.sub(r'\n?\(segment [^\n]*\)', '', s)
-    s = re.sub(r'\n?\(via \(at [^\n]*\)', '', s)
-    comps = read_board(s)
-    work = tempfile.mkdtemp()
-    dsn, ses = os.path.join(work, 'board.dsn'), os.path.join(work, 'board.ses')
-    nets = write_dsn(comps, dsn)
-    shutil.copy(dsn, os.path.join(ROOT, 'hardware', '16mb_cd32x.dsn'))
-    cmd = ['xvfb-run', '-a', 'java', '-jar', jar, '-de', dsn, '-do', ses, '-mp', passes]
-    print('running', ' '.join(cmd))
-    r = subprocess.run(cmd, capture_output=True, text=True, timeout=3600)
-    log = r.stdout + r.stderr
-    open(os.path.join(work, 'freerouting.log'), 'w').write(log)
-    tail = [l for l in log.splitlines() if 'unrouted' in l.lower() or 'completed' in l.lower() or 'pass' in l.lower()]
-    print('\n'.join(tail[-8:]))
-    if not os.path.exists(ses):
-        print(log[-3000:])
-        raise SystemExit('no SES written')
+def import_ses(s, ses, stubs=(), fvias=()):
     segs, vias = read_ses(ses)
+    segs = [(n, l, STUB_W, a, b) for n, l, a, b in stubs] + segs
+    vias = [(n, 'Via450', x, y) for n, x, y in fvias] + vias
     netnum = {m.group(2): m.group(1) for m in re.finditer(r'^\t\(net (\d+) "([^"]*)"\)', s, re.M)}
     out = []
     for name, layer, w, (ax, ay), (bx, by) in segs:
@@ -205,6 +261,37 @@ def main():
     assert s.endswith(')')
     s = s[:-1] + '\n'.join(out) + '\n)\n'
     open(PCB, 'w').write(s)
-    print(f'{len(segs)} track segments, {len(vias)} vias written; work files in {work}')
+    print(f'{len(segs)} track segments, {len(vias)} vias written')
 
-main()
+def strip_routes(s):
+    s = re.sub(r'\n?\(segment [^\n]*\)', '', s)
+    return re.sub(r'\n?\(via \(at [^\n]*\)', '', s)
+
+def main():
+    if sys.argv[1] == '--import':   # python3 tools/autoroute.py --import board.ses  (a finished Freerouting run)
+        s = strip_routes(open(PCB).read())
+        stubs, fvias = fanout(read_board(s))
+        import_ses(s, sys.argv[2], stubs, fvias)
+        return
+    jar = sys.argv[1]
+    passes = sys.argv[2] if len(sys.argv) > 2 else '8'
+    s = strip_routes(open(PCB).read())
+    comps = read_board(s)
+    stubs, fvias = fanout(comps)
+    print(f'fanout: {len(fvias)} plane vias')
+    work = tempfile.mkdtemp()
+    dsn, ses = os.path.join(work, 'board.dsn'), os.path.join(work, 'board.ses')
+    write_dsn(comps, dsn, stubs, fvias)
+    if len(sys.argv) > 3 and sys.argv[3] == '--dsn-only':
+        print(dsn)
+        return
+    shutil.copy(dsn, os.path.join(ROOT, 'hardware', '16mb_cd32x.dsn'))
+    cmd = ['xvfb-run', '-a', 'java', '-jar', jar, '-de', dsn, '-do', ses, '-mp', passes]
+    print('running', ' '.join(cmd), '(several minutes)')
+    subprocess.run(cmd, cwd=work, capture_output=True, text=True)
+    if not os.path.exists(ses):
+        raise SystemExit(f'no SES written; see {work}/logs/freerouting.log')
+    import_ses(s, ses, stubs, fvias)
+
+if __name__ == "__main__":
+    main()
