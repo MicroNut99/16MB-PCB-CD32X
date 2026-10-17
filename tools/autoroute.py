@@ -154,9 +154,15 @@ def write_dsn(comps, path, stubs, fvias):
     c = 4.0
     pts = [(x1, y1 + c), (x1 + c, y1), (x2 - c, y1), (x2, y1 + c), (x2, y2), (x1, y2), (x1, y1 + c)]
     o.append('(boundary (path pcb 0 ' + ' '.join(f'{um(x)} {-um(y)}' for x, y in pts) + '))')
-    # the fingers: vias nowhere below FINGER_TOP, tracks only on the first 1 mm of each finger
+    # the fingers: no vias below FINGER_TOP, and no track between two fingers or beside the outer
+    # ones (a keep-out over each gap), so tracks can only enter a finger from its top end
     o.append(f'(via_keepout "fingers" (rect signal {um(x1)} {-um(y2)} {um(x2)} {-um(FINGER_TOP)}))')
-    o.append(f'(keepout "fingers" (rect signal {um(x1)} {-um(y2)} {um(x2)} {-um(179.5)}))')
+    fp = sorted({(round(p['x'], 3), p['w']) for cp in comps if cp['ref'] == 'J1' for p in cp['pads']})
+    ftop = min(p['y'] - p['h'] / 2 for cp in comps if cp['ref'] == 'J1' for p in cp['pads'])
+    edges = [x1] + [e for x, w in fp for e in (x - w / 2, x + w / 2)] + [x2]
+    for a, b in zip(edges[0::2], edges[1::2]):
+        if b - a > 0.05:
+            o.append(f'(keepout "fingers" (rect signal {um(a)} {-um(y2)} {um(b)} {-um(ftop + 0.3)}))')
     for hx, hy in HOLES:
         o.append(f'(keepout "" (circle signal 8500 {um(hx)} {-um(hy)}))')
         o.append(f'(via_keepout "" (circle signal 8500 {um(hx)} {-um(hy)}))')
@@ -181,6 +187,8 @@ def write_dsn(comps, path, stubs, fvias):
                 name = f'PS{len(padstacks)}'
                 shapes = []
                 for l in p['layers']:
+                    if l not in ('F.Cu', 'B.Cu'):   # the DSN has only the two signal layers; a shape on
+                        continue                      # In1/In2 makes Freerouting stop at a warning dialog
                     if p['shape'] == 'circle' or (p['shape'] == 'oval' and abs(p['w'] - p['h']) < 1e-6):
                         shapes.append(f'(shape (circle {l} {um(p["w"])}))')
                     elif p['shape'] == 'oval':
