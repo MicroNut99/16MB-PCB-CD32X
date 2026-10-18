@@ -1,0 +1,704 @@
+# 16MB-PCB-CD32X: hardware reference
+
+A technical reference for the rev 0.3 board: every chip, every pin, every connection, and why it's
+wired that way. Every pin table below is generated from `tools/design.py`, the same data the schematic
+and board are generated from, so the tables match `16mb_cd32x.kicad_sch` and `16mb_cd32x.kicad_pcb`.
+Design history and review notes are in [`docs/DESIGN.md`](../docs/DESIGN.md).
+
+> **Status:** rev 0.3, fully routed, not built and not tested. Numbers marked *estimate* are
+> reasoned, not measured.
+
+**Conventions**
+
+- `n` before a net name means active low (`nCE` = /CE).
+- `CA1`-`CA21` and `CD0`-`CD15` are the 68000 address and data lines at the cart edge (5 V side).
+  `SA0`-`SA21` and `SD0`-`SD15` are the SRAM side (3.3 V). `S_` marks other SRAM-side control nets.
+- Address numbering: the 68000 has no A0 on its bus, so cart `CA1` (68000 A1) is SRAM `SA0`, the
+  word address bit 0. One SRAM word is one 68000 word.
+
+## Contents
+
+1. [Block diagram](#1-block-diagram)
+2. [Memory organisation and the mapper](#2-memory-organisation-and-the-mapper)
+3. [Cart edge connector (J1)](#3-cart-edge-connector-j1)
+4. [The chips, pin by pin](#4-the-chips-pin-by-pin)
+5. [Control signals and bus cycles](#5-control-signals-and-bus-cycles)
+6. [Power, ground and decoupling](#6-power-ground-and-decoupling)
+7. [Battery-backup circuit](#7-battery-backup-circuit)
+8. [Timing](#8-timing)
+9. [PCB implementation](#9-pcb-implementation)
+10. [Using one 8 MB chip instead of two](#10-using-one-8-mb-chip-instead-of-two)
+11. [Passive parts](#11-passive-parts)
+12. [Open points to verify on the first board](#12-open-points-to-verify-on-the-first-board)
+
+## 1. Block diagram
+
+```
+                     5 V console side                         3.3 V side                      VSRAM (3.3 V or battery)
+ cart edge
+ CA1-CA16  ───────────────────────────► U3 74LVC16244 ──► SA0-SA15 ─────────────────────────► U1, U2  A0-A15
+ CA17-CA20 ───────────────────────────► U4 74LVC16244 ──► SA16-SA19 ────────────────────────► U1, U2  A16-A19
+ CA21, CA1, CA2, /TIME, /UWR,  ┌──────────────┐ PG20 PG21 ──► U4 ──► SA20 SA21 ─────────────────► U1, U2  A20 A21
+ CD8-CD10, /RESET ────────────►│ U7 SLG46826  │ PCS0 ───────► U4 ──► S_CE2_0 ───────────────────► U1 CE2
+                               │ (5 V mapper) │ PCS1 ───────► U4 ──► S_CE2_1 ───────────────────► U2 CE2
+                               └──────────────┘
+ /CE ─────────────────────────────────────► U4 ──► S_CEIN ──► U8 TPS3613 CEIN ─► CEOUT ─► S_nCE1 ► U1, U2  /CE1
+ /OE ─────────────────────────────────────► U4 ──► S_nOE ───────────────────────────────────────► U1, U2  /OE
+ /LWR /UWR /OE ───────────────────────────► U6 74LVC08 ──► S_nWE S_nBLE S_nBHE ────────────────► U1, U2  /WE /BLE /BHE
+                                                     └──► nACC ─┐
+ /CE ──────────────────────────────────────────────────────────►U10 74LVC1G32 ─► nXCVR ─► U5 /OE
+ CD0-CD15 ◄────────────────────────────────► U5 74LVC16245 ◄──► SD0-SD15 ◄──────────────────► U1, U2  IO0-IO15
+                                             DIR = /OE
+
+ +5V (A02, A31) ─► U9 TLV75533 ─► +3V3 ─► U3 U4 U5 U6 U10, U8 VDD
+ +5V ─► U7 VDD/VDD2      +5V ─► R2/R3 ─► U8 SENSE (power fail below 4.31 V)
+ CR2032 (BT1) ─► U8 VBAT;   U8 VOUT ─► VSRAM ─► U1, U2 VCC  (+ standby pulls R6-R12)
+```
+
+U1 is on the front, U2 on the back directly under it. U3/U4 sit on the left next to the address
+fingers, U5 and the SRAMs on the right next to the data fingers.
+
+## 2. Memory organisation and the mapper
+
+### The SRAM array
+
+Each CY62187EV30 is 4 M × 16 (64 Mbit, 8 MB), with 22 address inputs A0-A21. Two chips make 16 MB.
+
+The console only sees a 4 MB cart window (68000 A1-A21 plus /CE), so the board shows the 16 MB as
+**eight 2 MB pages** through **two 2 MB windows**:
+
+- **Window 0** is the first 2 MB of the cart area (CA21 = 0), **window 1** the second 2 MB (CA21 = 1).
+- Each window has a 3-bit page register in the GreenPAK.
+- For each access, CA21 picks the register, and its value drives the page lines:
+
+{{pages}}
+
+So inside a window, CA1-CA20 → SA0-SA19 (the offset inside the 2 MB page), and the page register
+supplies SA20, SA21 and the chip select:
+
+```
+16 MB linear byte address = page × 0x200000 + (68000 address & 0x1FFFFF)
+page                      = CA21 ? window1_register : window0_register
+```
+
+### Where the cart appears
+
+The cart answers whenever the console asserts **/CE** (cart edge B17). Where that is in the 68000 map
+is decided by the console, not by this board:
+
+- **Plain Mega Drive, or Sega CD with /CART low** (SW1 closed): 0x000000-0x3FFFFF.
+- **Sega CD with /CART high** (SW1 open, the CD boots): 0x400000-0x7FFFFF.
+- **With the 32X active,** the 68000 and the SH2s reach the cart through the 32X's own windows. The
+  SH2s can read the cart but can't write it, and they can't reach the page registers (that's the
+  68000's /TIME space). After a page switch, the SH2s must purge their cache for the cart area.
+
+### Page registers
+
+| Register | Address (68000) | Written by | Data bits | After reset |
+|---|---|---|---|---|
+| Window 0 page | 0xA130F0 (even byte) | `move.b #p,$A130F0` or a word write with p in bits 8-10 | D8-D10 = page 0-7 | 0 |
+| Window 1 page | 0xA130F2 (even byte) | `move.b #p,$A130F2` or word, bits 8-10 | D8-D10 | 1 |
+
+- **Write-only.** Reading 0xA130F0 returns nothing from this board.
+- **Even byte only.** The registers are clocked by **/UWR** and take data from D8-D10. So they only
+  respond to the even (upper) byte. A byte write to the odd address 0xA130F1 is ignored: that's
+  Sega's usual save-RAM enable, which many games write.
+- **Aliases.** Only CA1 and CA2 are decoded inside the /TIME range. Window 0 also answers at every
+  0xA130xx address with (address & 6) = 0, and window 1 where it's 2 (0xA13000, 0xA13002, 0xA13008,
+  ...). Nothing else is known to write the upper byte there.
+- **Reset state = v01 compatibility.** After power-on or /RESET the windows hold pages 0 and 1, both
+  in U1. Software that knows nothing about paging sees the first 4 MB, exactly like the 4 MB v01 cart.
+
+### Why each line goes to the GreenPAK (U7)
+
+The GreenPAK holds the two page registers and the page multiplexer. Each input is there for one job:
+
+| Line | Why the mapper needs it |
+|---|---|
+| **/TIME** (IO0) | Marks a 68000 access to 0xA13000-0xA130FF, the I/O space Sega reserved for cart hardware. Without it the registers would be written by ordinary cart writes. |
+| **/UWR** (IO1) | The write strobe for the even byte. Its **falling edge** clocks the selected register. By the falling edge the 68000 has had its data valid on the bus for about half a clock (~65 ns at 7.67 MHz). A latch closing on the rising edge would have needed hold time the 68000 doesn't guarantee. |
+| **CA1** (IO2) | Register select: 0 = 0xA130F0 (window 0), 1 = 0xA130F2 (window 1). |
+| **CA2** (IO3) | Must be 0, so only offsets 0 and 2 of each 8 bytes write a register. That keeps the aliasing down. |
+| **CA21** (IO4) | On every cart access, picks which register drives the page outputs: the first or the second 2 MB of the cart window. Combinational, so it is in the read-access path (see [Timing](#8-timing)). |
+| **/RESET** (IO5) | Puts both windows back to pages 0 and 1, so a reset always comes up in v01 mode. |
+| **D8, D9, D10** (IO8-IO10) | The page number, on the upper data byte (that's the byte /UWR strobes). |
+| **PG20, PG21** (IO11, IO12) | Page bits 0 and 1 → SRAM A20 and A21 (both chips), through U4. |
+| **PCS0, PCS1** (IO13, IO14) | Page bit 2 as a chip select: PCS0 = NOT bit 2 → U1 CE2, PCS1 = bit 2 → U2 CE2, through U4. Exactly one is high, so exactly one chip is selected. |
+| **SDA, SCL** (pins 12, 13) | I2C for programming the GreenPAK's NVM through J2. Not used in operation. |
+
+**Why the GreenPAK runs at 5 V:**
+
+- Its inputs are 5 V console signals, and a GreenPAK input can't go above its own VDD.
+- Its 5 V outputs pass through U4: its inputs are 5 V tolerant, and its outputs are the 3.3 V levels
+  the SRAMs need.
+- U4 has power-off high-impedance outputs (Ioff), so with the console off the pull-downs can hold
+  CE2, A20 and A21 low for battery standby.
+- The GreenPAK itself is unpowered with the console and draws nothing from the battery.
+
+**The logic** (to be built in GreenPAK Designer; the project file isn't in the repo yet):
+
+```
+clk  = falling edge of /UWR
+en0  = !/TIME & !CA2 & !CA1        (0xA130F0)
+en1  = !/TIME & !CA2 &  CA1        (0xA130F2)
+on clk: if en0: W0[2:0] = D10..D8     if en1: W1[2:0] = D10..D8
+reset (POR or /RESET low): W0 = 0, W1 = 1
+sel  = CA21 ? W1 : W0
+PG20 = sel[0]   PG21 = sel[1]   PCS1 = sel[2]   PCS0 = !sel[2]
+```
+
+That's 6 D flip-flops and a handful of LUTs. The full specification for both builds follows.
+
+### Mapper specification for the GreenPAK: 16 MB and 8 MB builds
+
+The GreenPAK is a **page mapper, not a full memory controller.** Asynchronous SRAM needs no refresh,
+no wait states and no timing generation. The strobes /WE, /BLE and /BHE come from U6, the chip
+enable /CE1 from U8, and the transceiver control from U6 and U10. The GreenPAK has exactly three
+jobs:
+
+1. **Hold two 3-bit page registers** (W0 for window 0, W1 for window 1), written by the 68000.
+2. **Put them in a known state at power-on and on /RESET:** W0 = 0, W1 = 1.
+3. **On every cart access, output the page of the window being accessed:** CA21 = 0 → W0,
+   CA21 = 1 → W1. Page bits 1:0 go out as SRAM A21:A20, and page bit 2 as the chip select.
+
+#### Pin setup (both builds)
+
+| Pin | GreenPAK I/O | Signal | Mode | Notes |
+|---|---|---|---|---|
+| 19 | IO0 | /TIME | Digital input | No internal pull resistor; the console drives it |
+| 18 | IO1 | /UWR | Digital input, Schmitt trigger | It's a clock edge: use the Schmitt input if the pin offers it |
+| 17 | IO2 | CA1 | Digital input | No pull |
+| 16 | IO3 | CA2 | Digital input | No pull |
+| 15 | IO4 | CA21 | Digital input | No pull. In the access path: keep its route to the outputs short (LUTs only, no delay cells) |
+| 14 | IO5 | /RESET | Digital input | No pull |
+| 8, 6, 5 | IO8, IO9, IO10 | D8, D9, D10 | Digital input | No pull. Data bus: the console drives them during the write |
+| 4 | IO11 | PG20 → SRAM A20 | Push-pull output | Drives a 74LVC16244 input only (U4) |
+| 3 | IO12 | PG21 → SRAM A21 | Push-pull output | |
+| 2 | IO13 | PCS0 → U1 CE2 | Push-pull output | |
+| 1 | IO14 | PCS1 → U2 CE2 | Push-pull output | |
+| 9, 11 | IO6, IO7 | — | Unused | Leave as outputs driven low, or inputs with a pull-down, so they don't float |
+| 12, 13 | SDA, SCL | I2C | Programming | Fixed I2C address in NVM; never "address from pins" |
+
+VDD and VDD2 are both +5 V, so every pin uses 5 V CMOS levels. The console's 5 V signals suit that
+directly. A push-pull 5 V output into U4 is fine: LVC inputs are 5 V tolerant.
+
+#### Register write (both builds)
+
+```
+wr0 = !/TIME & !CA2 & !CA1        68000 writes the even byte at 0xA130F0 (and its aliases)
+wr1 = !/TIME & !CA2 &  CA1        68000 writes the even byte at 0xA130F2
+on the falling edge of /UWR:   if wr0: W0 <= {D10, D9, D8}      if wr1: W1 <= {D10, D9, D8}
+```
+
+Two ways to build it with the SLG46826's macrocells:
+
+- **Gated clock (fewest cells, the recommended one):**
+  - clk0 = NOR(/UWR, /TIME, CA2, CA1) and clk1 = NOR(/UWR, /TIME, CA2, !CA1), each one 4-input LUT.
+  - Each clock feeds three rising-edge DFFs whose D inputs are D8, D9 and D10 straight from the pins.
+  - Why it's safe: in a 68000 write cycle, the address and /TIME are stable before /UWR falls, and
+    /UWR rises before or together with /TIME at the end of the cycle. The only edge that clocks is
+    the /UWR falling edge.
+- **Clock enable:** DFFs clocked by NOT /UWR, each with a 2:1 mux in front (D = wr ? Dn : Q, one
+  3-input LUT per bit). Glitch-proof against address changes, but it costs 6 more LUTs.
+
+Timing the registers rely on: on a 68000 write, D8-D10 are valid from S3. /UWR falls in S4, about
+65 ns later at 7.67 MHz, and the data stays valid until after /UWR rises. GreenPAK DFF setup and hold
+times are a few ns to tens of ns, well inside that.
+
+#### Reset (both builds)
+
+- **Reset to the v01 state:** W0 = 000, W1 = 001. Use DFFs with an active-low reset for W0[2:0]
+  and W1[2:1], and one with an active-low set for W1[0].
+- **Driven by /RESET (IO5) and the chip's own power-on reset.** /RESET is active low, so it can go
+  straight to the nRST/nSET inputs. The SLG46826 has DFF/latch macrocells with nRST or nSET
+  options; check in GreenPAK Designer which cells have which.
+- **Asynchronous:** don't clock it.
+
+#### Output multiplexer: what changes between the builds
+
+The page selected for the current access:
+
+```
+sel[2:0] = CA21 ? W1[2:0] : W0[2:0]
+```
+
+| Output | 16 MB build (U1 and U2 fitted) | 8 MB build (U1 only) |
+|---|---|---|
+| PG20 (A20) | sel[0] | sel[0] |
+| PG21 (A21) | sel[1] | sel[1] |
+| PCS0 (U1 CE2) | NOT sel[2]: U1 for pages 0-3 | **1, always**: U1 for every page |
+| PCS1 (U2 CE2) | sel[2]: U2 for pages 4-7 | **0, always**: the empty U2 site is never selected |
+| Page registers | 3 bits each (D8-D10) | Bit 2 can still be stored but is ignored. Pages 4-7 mirror 0-3 |
+| Reset state | W0 = 0, W1 = 1 (both in U1) | Same |
+
+Cells needed:
+- **16 MB build:** three 3-input LUTs for the sel bits (one 2:1 mux each) driving PG20, PG21 and
+  PCS1, and PCS0 from sel[2] through an inverter (or a fourth LUT with the inverted function).
+- **8 MB build:** two mux LUTs for PG20 and PG21. PCS0 and PCS1 are constant, set in the pin setup
+  as output high and output low, or as LUTs with a constant.
+
+Keep in both builds:
+- **PCS0 and PCS1 are never both high.** Two chips enabled on the same data bus would fight on a read.
+- **Short CA21 path.** CA21 → sel → PG20/PG21/PCS is in the read-access path. It adds to the SRAM's
+  55 ns (see [Timing](#8-timing)), so use only LUTs between them: no delay cells, no counters, no
+  synchronising DFFs. Aim for ≤ 30 ns from pin to pin and check the Designer's timing for the cells
+  used. That's a target, not a measured figure.
+- **Outputs at power-up.** Until the GreenPAK has loaded its NVM, its outputs aren't driven. The
+  pull-downs hold CE2, A20 and A21 low, and in any case U8 keeps both SRAMs deselected for
+  60-140 ms after power-up. So there is no window in which a half-started mapper could select or
+  write the wrong chip.
+
+#### What the 8 MB build gives software
+
+| Page written | 16 MB build | 8 MB build |
+|---|---|---|
+| 0-3 | U1, quarter 0-3 | U1, quarter 0-3 |
+| 4-7 | U2, quarter 0-3 | U1, quarter 0-3 again (alias) |
+
+**Detecting the build.** Software can tell the two builds apart:
+1. Write a marker to page 0.
+2. Write a different marker to page 4.
+3. Read page 0 back. If the page 4 write overwrote it, it's the 8 MB build.
+
+**Same image on both boards?** The 16 MB image also works on an 8 MB board, as long as software never
+selects pages 4-7. Those pages would select the empty site, so reads return undefined data and
+writes are lost. The 8 MB image is the safer choice for a U1-only board.
+
+#### Checking a programmed GreenPAK
+
+1. **Program it out of the console**, through J2. Read the NVM back and compare.
+2. **Check the reset state** in the console, with no software touching the registers: PG20 = 0,
+   PG21 = 0, PCS0 = 1, PCS1 = 0 for CA21 = 0. For CA21 = 1, PG20 = 1 and the rest the same (page 1).
+   Probe at U4's inputs.
+3. **Write each page and check the outputs:**
+   - Write page *p* to 0xA130F0 and 0xA130F2 for every *p* from 0 to 7.
+   - Check PG20/PG21/PCS0/PCS1 against the table above for each build.
+   - Write a byte to the odd address 0xA130F1 and confirm nothing changes.
+4. **Memory test:**
+   - Fill each page with its own pattern, for example page number and address.
+   - Read every page back. In the 16 MB build there must be no aliasing; in the 8 MB build pages
+     4-7 must alias 0-3.
+
+## 3. Cart edge connector (J1)
+
+The footprint and pad numbering are MiGeRA's v01 `MegaDriveCart` library. The B row (B01-B32) is on
+the front, the A row (A01-A32) on the back. Only the pads below are connected. Everything else is
+left open, as on v01: A22/A23, video, sound, /AS, /DTACK and the rest. /CE already marks the cart
+area, so the board doesn't need the upper address lines.
+
+{{edge}}
+
+## 4. The chips, pin by pin
+
+### U1, U2: Infineon CY62187EV30LL-55BAXI, 64 Mbit (4 M × 16) MoBL SRAM, FBGA-48
+
+| Spec | Value (datasheet 001-48998 Rev *N) |
+|---|---|
+| Supply | 2.2-3.6 V |
+| Access time | 55 ns (tAA, tACE, tDBE); tDOE 25 ns |
+| Input levels at VCC 2.7-3.6 V | VIH ≥ 2.2 V, VIL ≤ 0.8 V DC (0.7 V dynamic) |
+| Output levels at VCC 2.7-3.6 V | VOH ≥ 2.4 V at -1 mA |
+| Operating current | 15 mA typ / 38 mA max at 1 MHz; 45 / 55 mA at fmax |
+| Standby (ISB2) | 8 µA typ / 48 µA max, deselected at CMOS levels |
+| Data retention | VDR ≥ 1.5 V; ICCDR ≤ 48 µA at 1.5 V; tCDR 0 ns; recovery tR 55 ns |
+| Standby condition (notes 7, 10) | CE1, CE2, A20, A21, BHE and BLE must sit at CMOS levels. Other inputs may float. |
+
+**Control pins:**
+- **/CE1** (B5): chip enable 1, active low. Both chips share it. It's the cart /CE, gated by U8, so
+  the battery supervisor can deselect both chips during power changes.
+- **CE2** (A6): chip enable 2, active high, one per chip. It picks U1 (pages 0-3) or U2 (pages 4-7).
+  The internal chip select is /CE1 low AND CE2 high.
+- **/OE** (A2): output enable. The chip drives IO0-IO15 when selected, /OE low, /WE high, and at
+  least one of /BLE or /BHE low.
+- **/WE** (G5): write enable. A write is the overlap of /WE low, chip selected, and /BLE and/or /BHE
+  low (datasheet note 17).
+- **/BLE** (A1), **/BHE** (B2): byte enables. /BLE gates IO0-IO7, /BHE gates IO8-IO15. This is how
+  byte writes work.
+
+**U2's pin swap.** U2 is mounted on the back directly under U1. Seen through the board, U2's ball in
+row *r* sits under U1's ball in row 9 - *r* (A under H, B under G, and so on, same column). An SRAM
+doesn't care which address pin gets which address bit, or which data pin of a byte gets which bit, as
+long as every read and write goes through the same wiring. So wherever both balls of a stacked pair
+are address pins, U2's ball takes U1's net. The same goes for data pins of the same byte. That gives
+32 stacked pairs (16 address, 16 data), each joined by one via. The rules:
+
+- A20 and A21 are not swapped: they carry the standby pull-downs.
+- Data stays inside its byte: U2's IO0-IO7 carry SD0-SD7 in another order, so /BLE and /BHE still
+  select the right console byte.
+- Control and power pins are untouched.
+
+Software sees no difference. The only thing this breaks is reading a chip's contents in an external
+programmer, which nothing here does. Swapped pins are marked ⇄ below.
+
+{{sram}}
+
+Power: VCC on D6 and E1 (VSRAM), VSS on D1 and E6 (GND), on both chips. Decoupling: C1-C4 100 nF
+and C25 10 µF on VSRAM, next to the BGA escape on the back.
+
+### U3, U4: TI SN74LVC16244ADGGR, 16-bit buffer/line driver, TSSOP-48
+
+**Job:** one-way level shift from the 5 V console to the 3.3 V SRAMs.
+
+- **Supply:** VCC = +3.3 V.
+- **5 V-tolerant inputs:** they take the console's 5 V signals.
+- **3.3 V outputs:** within the SRAM's VIH, ≤ VCC + 0.3 V. 5 V would break that limit.
+- **Ioff:** with VCC = 0 the outputs go high-impedance. In battery mode the pull-ups and pull-downs,
+  not unpowered buffers, then set the SRAM inputs.
+- **Always on:** all four output enables are tied low.
+- **Supply pins:** VCC on pins 7, 18, 31, 42. GND on 4, 10, 15, 21, 28, 34, 39, 45.
+- **Decoupling:** 100 nF per VCC pin (C5-C8 for U3, C9-C12 for U4), on the back.
+
+**U3** carries CA1-CA16 → SA0-SA15.
+
+{{u3}}
+
+**U4** carries:
+- CA17-CA20 → SA16-SA19;
+- the GreenPAK's four outputs → SA20, SA21 and the two CE2 lines;
+- the cart /CE → U8 CEIN;
+- the cart /OE → SRAM /OE.
+
+Its six unused inputs are grounded so they don't float and draw current.
+
+{{u4}}
+
+### U5: TI SN74LVC16245ADGGR, 16-bit bus transceiver, TSSOP-48
+
+The bidirectional data path between the console (A port, CD0-CD15) and the SRAMs (B port,
+SD0-SD15). Both halves are driven by the same two signals:
+
+- **DIR = cart /OE.** Low (read) means B → A, so the SRAM drives the console. High (write) means
+  A → B.
+- **/OE = nXCVR** (from U10). The transceiver drives only while the cart is selected *and* a read or
+  write strobe is low.
+
+The enable is rev 0.3, from the first review. Before it, U5 stayed on for all of /CE. At the end of a
+read, /OE rose and flipped DIR towards the SRAM while the SRAM's outputs were still on (tHZOE up to
+20 ns), and both sides drove SD.
+
+Supply and decoupling: VCC 3.3 V, the A side drives the console at 3.3 V (see open points),
+C13-C16.
+
+{{u5}}
+
+### U6: TI SN74LVC08APWR, quad 2-input AND, TSSOP-14
+
+It turns the console's strobes into the SRAM's /WE, /BLE and /BHE, and makes nACC for the transceiver
+enable. All are active-low signals, so an AND gate acts as an active-low OR. The inputs come straight
+from the 5 V cart edge (5 V tolerant). The outputs are 3.3 V, with Ioff, and the gate is decoupled by C17.
+
+{{u6}}
+
+### U10: TI SN74LVC1G32DBVR, single 2-input OR, SOT-23-5
+
+nXCVR = /CE OR nACC is low only when both are low: the cart is selected *and* a strobe is active. It
+drives U5's two output enables. C26 decouples it.
+
+{{u10}}
+
+### U7: Renesas SLG46826G, GreenPAK configurable mixed-signal IC, TSSOP-20
+
+The mapper, described in [section 2](#why-each-line-goes-to-the-greenpak-u7). It runs at +5 V on
+VDD and VDD2, decoupled by C18 and C24. It is programmed over I2C on J2.
+
+{{u7}}
+
+### U8: TI TPS3613-01DGSR, battery-backup supervisor with chip-enable gating, MSOP-10
+
+The heart of the battery circuit; [section 7](#7-battery-backup-circuit) explains how it behaves. The
+-01 is the adjustable version: its reset threshold is set by the SENSE divider, 1.13 / 1.15 / 1.17 V
+min / typ / max with 12 mV hysteresis.
+
+{{u8}}
+
+### U9: TI TLV75533PDBVR, 3.3 V 500 mA LDO, SOT-23-5
+
+It makes +3V3 from the console's +5 V for U3, U4, U5, U6, U10 and U8 VDD, and through U8 for the
+SRAMs. The datasheet asks for at least 1 µF effective on IN and OUT. 2.2 µF X5R/X7R parts (C21, C22)
+leave margin for DC-bias derating.
+
+{{u9}}
+
+### Other parts
+
+- **BT1, Keystone 1058, CR2032 holder:** pad 1 = + to VBAT (U8 pin 10), pad 2 = - to GND. Both
+  contacts are on the holder (plastic body, two solder tabs), so no pad is needed under the cell. There
+  is no top-side copper within 10.5 mm of the cell centre.
+- **SW1, C&K JS202011JCQN DPDT slide switch:** both poles are in parallel between /CART (B32) and
+  GND, as on v01. Closed, the console sees a cart: it boots it at 0x000000, and a Sega CD maps it
+  there too. Open, R1 pulls /CART high and a Sega CD boots from CD, with the cart at 0x400000. C27
+  (10 nF) damps crosstalk onto this high-impedance line.
+- **J2, 1×4 header:** 1 = +5 V, 2 = SDA, 3 = SCL, 4 = GND, for programming U7. Program it **out of
+  the console**: J2 pin 1 feeds +5 V into the whole board, and in a slot that is the console's rail.
+
+## 5. Control signals and bus cycles
+
+### Console-side control lines
+
+| Line | Pad | Meaning | Used for |
+|---|---|---|---|
+| /CE | B17 | Console asserts it for the cart area (4 MB) | U8 CEIN (via U4) → SRAM /CE1; U10 → transceiver enable |
+| /OE | B16 | Read strobe | SRAM /OE (via U4); U5 direction; /BLE and /BHE for reads (U6) |
+| /LWR | B28 | Write strobe for the odd byte (D0-D7) | /WE and /BLE (U6) |
+| /UWR | B29 | Write strobe for the even byte (D8-D15) | /WE and /BHE (U6); GreenPAK register clock |
+| /TIME | B31 | Access to 0xA13000-0xA130FF | GreenPAK register decode |
+| /RESET | B27 | System reset | GreenPAK register reset |
+| /CART | B32 | Cart present (driven by this board) | SW1 / R1 |
+
+### What each bus cycle does on the board
+
+| Cycle | /CE | /OE | /LWR | /UWR | SRAM /CE1 | /WE | /BLE | /BHE | SRAM /OE | U5 | Result |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Idle / other address | 1 | x | x | x | 1 | x | x | x | x | off | SRAM deselected, bus untouched |
+| Word read | 0 | 0 | 1 | 1 | 0 | 1 | 0 | 0 | 0 | on, B→A | 16 bits to the console |
+| Byte read | 0 | 0 | 1 | 1 | 0 | 1 | 0 | 0 | 0 | on, B→A | The 68000 reads both bytes and keeps one |
+| Word write | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | on, A→B | Both bytes written |
+| Even-byte write (D8-D15) | 0 | 1 | 1 | 0 | 0 | 0 | 1 | 0 | 1 | on, A→B | High byte only |
+| Odd-byte write (D0-D7) | 0 | 1 | 0 | 1 | 0 | 0 | 0 | 1 | 1 | on, A→B | Low byte only |
+| Register write 0xA130F0/F2 | 1 | 1 | x | 0 | 1 | 0 | x | 0 | 1 | off | GreenPAK latches D8-D10; SRAM not selected |
+| /CE low between strobes | 0 | 1 | 1 | 1 | 0 | 1 | 1 | 1 | 1 | off | Nothing driven |
+
+U6 isn't gated by /CE. /WE and the byte enables pulse on *every* 68000 write, including ones to work
+RAM and the VDP. The SRAMs ignore them because /CE1 stays high unless the cart is addressed. Which
+chip answers a cart access is decided by CE2 (the page), and which word inside it by SA0-SA21.
+
+## 6. Power, ground and decoupling
+
+### Rails
+
+| Rail | Source | Feeds | Notes |
+|---|---|---|---|
+| +5V | Fingers A02, A31 | U9 IN/EN, U7 VDD/VDD2, R1 (/CART), R2 (SENSE), R4/R5 (I2C), J2.1 | Each finger: 1 mm strap and two vias; C23 10 µF bulk |
+| +3V3 | U9 OUT | U3, U4, U5 (4 VCC pins each), U6, U10, U8 VDD | 0.3 mm tracks plus a fill on In2.Cu |
+| VSRAM | U8 VOUT | U1, U2 VCC (D6, E1); pull-ups R10-R12 | 3.3 V on console power, the cell's voltage off it |
+| VBAT | BT1 + | U8 VBAT | CR2032, nominally 3.0 V |
+| GND | Fingers A01, A18, A32 | Every GND pin; In1.Cu plane | Each finger: 1 mm strap and two vias |
+
+### Every power and ground pin
+
+| Part | Supply pins → rail | Ground pins | Decoupling |
+|---|---|---|---|
+| U1, U2 CY62187 | D6, E1 → VSRAM | D1, E6 | C1-C4 100 nF, C25 10 µF |
+| U3, U4, U5 LVC16244/16245 | 7, 18, 31, 42 → +3V3 | 4, 10, 15, 21, 28, 34, 39, 45 | 100 nF per VCC pin: C5-C8, C9-C12, C13-C16 |
+| U6 LVC08 | 14 → +3V3 | 7 | C17 |
+| U10 LVC1G32 | 5 → +3V3 | 3 | C26 |
+| U7 SLG46826 | 20 VDD, 7 VDD2 → +5V | 10 | C18, C24 |
+| U8 TPS3613-01 | 2 VDD → +3V3; 10 VBAT; 1 VOUT → VSRAM | 3 | C19 (VDD), C20 1 µF (VOUT) |
+| U9 TLV75533 | 1 IN, 3 EN → +5V; 5 OUT → +3V3 | 2 | C21, C22 2.2 µF |
+
+### Load estimate (*estimate*)
+
+- **SRAMs:** only one is selected at a time, about 15 mA at 68000 access rates (datasheet: 1 MHz
+  figure).
+- **Buffers:** static current is negligible. Dynamic current comes from driving the console data bus
+  and the SRAM inputs.
+- **+3V3 total:** well under 100 mA, against the LDO's 500 mA. LDO dissipation is
+  (5 - 3.3) V × 0.1 A ≈ 0.17 W at most.
+
+## 7. Battery-backup circuit
+
+### Parts
+
+- **BT1:** CR2032, about 220 mAh.
+- **U8:** TPS3613-01 battery-backup supervisor.
+- **R2/R3:** the power-fail divider from +5 V.
+- **C20:** 1 µF on VOUT.
+- **Standby pulls:** R6-R9 (100 kΩ pull-downs) and R10-R12 (47 kΩ pull-ups).
+
+### How U8 works (TI datasheet, TPS3613-01)
+
+- **VOUT** is the SRAM supply.
+  - Normally it is switched to **VDD** (+3V3), 0.6 Ω typ / 1 Ω max.
+  - It switches to **VBAT** only when the reset condition is active *and* VBAT > VDD: 8 Ω typ /
+    15 Ω max, irrelevant at µA currents.
+  - Below VDD ≈ 1.6 V it is on VBAT regardless.
+- **The reset condition:** SENSE below VIT = 1.15 V. Here SENSE = +5 V × 120 k / (330 k + 120 k), so
+  reset is active below **+5 V ≈ 4.31 V** (4.24-4.39 V across the VIT tolerance), with about 45 mV of
+  hysteresis on +5 V. The divider draws 11 µA from +5 V, and only while the console is on.
+- **Chip-enable gating:**
+  - While reset is inactive, CEOUT follows CEIN through a transmission gate: 1.6 ns typ / 5 ns max
+    at VDD = 3.3 V.
+  - While reset is active, CEIN is high-impedance, the gate is off, and CEOUT is actively pulled to
+    VOUT. Both SRAMs are held deselected (/CE1 = VSRAM).
+  - If CEIN is low when reset asserts, the gate may stay on for up to 15 µs, so a write in progress
+    can finish.
+- **Reset delay:** after SENSE rises above VIT, reset stays active for 60 / 100 / 140 ms
+  (min / typ / max).
+- **Battery current of U8 itself:** 0.5 µA max in battery mode.
+
+### What happens, step by step
+
+1. **Console off.**
+   - VOUT = VBAT ≈ 3.0 V feeds both SRAMs. Their data-retention minimum is 1.5 V.
+   - /CE1 is held at VOUT by U8.
+   - CE2, A20 and A21 are held low by R6-R9. /BLE, /BHE and /WE are held at VSRAM by R10-R12.
+   - The buffers and the GreenPAK are unpowered, with their outputs high-impedance (Ioff).
+   - This meets the datasheet's standby condition: CE1, CE2, A20, A21, BHE and BLE at CMOS levels.
+2. **Power on.**
+   - +5 V rises and U9 brings +3V3 up.
+   - U8 keeps reset active until +5 V is above 4.31 V, then for another 60-140 ms. During that time
+     the SRAMs stay deselected and their contents are safe from bus noise while the console starts.
+   - VOUT moves back to VDD when VDD crosses the threshold condition. The SRAM supply goes from about
+     3.0 V to 3.3 V without a gap.
+3. **Normal operation.**
+   - VSRAM = +3V3 through U8's 0.6 Ω switch.
+   - /CE1 follows the cart /CE with a few ns of delay.
+4. **Power off.**
+   - When +5 V falls below 4.31 V, U8 asserts reset: CEOUT is forced high (after at most 15 µs if a
+     write is under way), and the SRAMs are write-protected from then on.
+   - +3V3 keeps going until +5 V drops near the LDO's dropout. Once VDD falls below VBAT, VOUT
+     switches to the cell.
+   - CE is gated off *before* the supply changes over, which is the order the datasheet's
+     data-retention waveform needs (tCDR = 0 ns).
+
+### Why each standby resistor is there
+
+| Ref | Pulls | To | Why |
+|---|---|---|---|
+| R6, R7 100k | S_CE2_0, S_CE2_1 | GND | CE2 low = deselected, at a CMOS level, while U4 is unpowered |
+| R8, R9 100k | SA20, SA21 | GND | The datasheet requires A20/A21 at CMOS levels for ISB2/ICCDR (notes 7, 10) |
+| R10, R11 47k | S_nBLE, S_nBHE | VSRAM | The datasheet requires BLE/BHE at CMOS levels |
+| R12 47k | S_nWE | VSRAM | Not required by the datasheet, but no stray write can start while U6 is unpowered |
+
+The pull-ups are 47k rather than 100k because the LVC parts' power-off leakage (Ioff) is specified
+up to ±10 µA per pin. Typical leakage is far lower. With 47k, even the worst case keeps the lines
+near VSRAM.
+
+### Battery life (*estimate*)
+
+| Case | SRAMs | U8 | Total | CR2032 220 mAh lasts |
+|---|---|---|---|---|
+| Typical | 2 × 8 µA | 0.5 µA | ≈ 17 µA | ≈ 1.5 years |
+| Datasheet worst case | 2 × 48 µA | 0.5 µA | ≈ 97 µA | ≈ 3 months |
+
+Leakage through the pull-ups into unpowered LVC outputs comes on top. It's normally nA, but up to
+tens of µA in the worst case. **Measure the battery current on the first board.** The cell is only
+used while the console is off.
+
+## 8. Timing
+
+Propagation delays for the LVC parts are a few ns each at 3.3 V (≤ ~5 ns, TI datasheets). The
+68000 at 7.67 MHz gives a zero-wait-state cart read roughly 200-300 ns from address and strobes to
+data latched (*estimate*).
+
+| Path | Chain | Sum (*estimate*) |
+|---|---|---|
+| Address | CA1-CA20 → U3/U4 → SRAM tAA 55 ns → U5 | ≈ 65 ns |
+| Chip enable | /CE → U4 → U8 (≤ 5 ns) → SRAM tACE 55 ns → U5 | ≈ 70 ns |
+| Read strobe | /OE → U6 → /BLE, /BHE → tDBE 55 ns → U5 | ≈ 65 ns (BLE/BHE, not tDOE 25 ns, sets this) |
+| Transceiver on | /OE → U6 gate 4 → U10 → U5 enable | ≈ 15 ns |
+| Page select | CA21 → GreenPAK LUTs → U4 → SRAM A20/A21/CE2 → tAA/tACE 55 ns → U5 | ≈ 100 ns; check the GreenPAK macrocell delays |
+
+**Writes:**
+- U5 turns on when the strobe falls. The data reaches the SRAM about 15 ns later.
+- The SRAM needs tSD = 25 ns data setup before the strobe rises, and the strobe is held for well
+  over 100 ns.
+- At the end of the write, /WE rises after one gate (U6) but U5 turns off after three (U6, U10, U5).
+  So data holds past write end, which tHD = 0 ns asks for.
+
+**Register writes:** D8-D10 have been valid for about half a clock when /UWR falls.
+
+## 9. PCB implementation
+
+Short version; the full details are in [`docs/DESIGN.md`](../docs/DESIGN.md) under *Board layout*.
+
+- **Size and copper:**
+  - 4 layers: F.Cu signals / In1.Cu GND plane / In2.Cu signals plus a +3V3 fill / B.Cu signals.
+  - JLCPCB 7628 stack-up: 0.21 / 1.065 / 0.21 mm dielectric, 1.6 mm total, ENIG for the fingers.
+  - The outline and mounting holes are copied from v01.
+- **Rules:**
+
+  | Item | Rule |
+  |---|---|
+  | Signal tracks | 0.15 mm, 0.1 mm clearance |
+  | Power tracks (+5V, +3V3, VSRAM, VBAT) | 0.3 mm, 0.15 mm clearance |
+  | Vias | 0.5 / 0.2 mm (power 0.6 / 0.3) |
+  | Copper to drill | ≥ 0.25 mm |
+  | Copper to edge | ≥ 0.5 mm |
+
+  The fingers have no vias below y = 177.6 mm and no tracks between them. There is no top-side
+  copper under the coin cell.
+- **BGA escape:**
+  - Generated by `tools/autoroute.py`, not the autorouter.
+  - The outer two ball rings fan out at 45 degrees on F.Cu (U1) and B.Cu (U2) in identical patterns.
+    A shared net ends in a via that joins both chips.
+  - The 8 inner balls and the two VSRAM pairs go to vias at diagonal gaps and leave on In2.Cu.
+  - The vias in the ball field are 0.5 mm, 0.13 mm from the balls; the two VSRAM vias are 0.45 mm.
+- **Routing:**
+  - Freerouting 1.9.0 did the rest. The run is kept in `hardware/routing/` so the board can be
+    rebuilt exactly.
+  - Checked with `tools/check_routing.py` (connectivity, loose ends, finger strip) and
+    `tools/check_drc.py` (clearances, copper to drill, drills, edge).
+  - KiCad's own DRC (after filling the zones) is still to be run.
+
+## 10. Using one 8 MB chip instead of two
+
+Yes, one CY62187EV30 works on its own and gives 8 MB. **No copper changes are needed:** leave
+parts off.
+
+**Fit U1 only (front)**, not U2:
+
+- Pages 0-3 are in U1, and the reset state (windows on pages 0 and 1) lands entirely in U1. The cart
+  behaves like v01 at power-on and gives 8 MB through the mapper.
+- With only U2, the power-on pages would point at an empty site.
+
+**Leave off U2.** Everything else stays, for these reasons:
+
+- **C3, C4:** can stay or go. All four 100 nF caps (C1-C4) are on VSRAM next to the BGA, so two are
+  enough for one chip; fitting all four does no harm.
+- **R7** (U2's CE2 pull-down): can stay. It only pulls an unconnected net.
+- **Everything else stays:** both buffers, U5, the GreenPAK, U8 and the battery parts. The address,
+  data and control nets are shared. U2's balls only add stubs and vias to them, which are harmless
+  when U2 isn't there.
+
+**What pages 4-7 do then:** PCS1 still raises CE2 on the empty U2 site and PCS0 deselects U1. So:
+- A read returns whatever U5 sees on the floating SD lines (undefined data).
+- A write goes nowhere.
+
+Two ways to deal with it:
+
+1. **Software:** only write page numbers 0-3 to 0xA130F0/F2. No hardware change.
+2. **GreenPAK program:** the 8 MB image. PCS0 is constantly high and PCS1 constantly low, so page
+   bit 2 is ignored and pages 4-7 mirror pages 0-3. Same board, different NVM image. See
+   [Mapper specification](#mapper-specification-for-the-greenpak-16-mb-and-8-mb-builds) for the
+   details and a test procedure.
+
+**Battery life roughly doubles:** about 8.5 µA typical, about 3 years on a CR2032 (*estimate*).
+
+**Assembly is still double-sided.** The decoupling caps (C1-C16, C25, C26) and the standby resistors
+(R6-R12) are on the back even without U2. A board that can be assembled on one side only would mean
+moving those parts to the front and re-routing. That's possible, but it's a new layout revision.
+
+**Other chips:** the footprint and the pin swap are made for the CY62187EV30's FBGA-48 ball map. A
+smaller part from the same family (the 16 Mbit CY62167E, TSOP-48 on v01) won't fit this footprint.
+The 4 MB v01 board is the one for that chip.
+
+## 11. Passive parts
+
+{{pass}}
+
+## 12. Open points to verify on the first board
+
+- **Data levels.** U5 drives the console's data lines at 3.3 V (VOH ≥ 2.4 V). That's fine for the
+  68000's TTL inputs, but unverified for every 32X and Sega CD bus input. A 74LVC4245A pair with a
+  5 V A side would remove the doubt.
+- **32X SH2 reads.** /BLE and /BHE come from /OE through U6, so a read takes tDBE = 55 ns from the
+  strobe rather than tDOE = 25 ns. That's fine for the 68000; check it for SH2 cart reads through the
+  32X.
+- **Power-on lockout.** The SRAMs are inaccessible for 60-140 ms after +5 V is good (U8 reset delay).
+  Harmless when the Sega CD BIOS boots first. Booting a plain Mega Drive straight from this cart may
+  not work.
+- **Battery current,** and the standby voltages on CE2, A20, A21, /BLE, /BHE and /WE with the console
+  off.
+- **CE2 crosstalk.** Look at CE2 with a scope during writes. A glitch high on the deselected chip's
+  CE2 while /WE is low would write both chips. The second review estimated the risk as low.
+- **The GreenPAK project** has to be made in GreenPAK Designer from the logic in
+  [section 2](#why-each-line-goes-to-the-greenpak-u7).
+- **The fab's hole-to-copper minimum** must be 0.25 mm or less.
+
+---
+
+Sources: Infineon CY62187EV30 datasheet 001-48998 Rev *N; TI datasheets for SN74LVC16244A,
+SN74LVC16245A, SN74LVC08A, SN74LVC1G32, [TPS3613-01](https://ti.com/lit/gpn/TPS3613-01) and
+TLV755P; Renesas SLG46826 datasheet; MiGeRA's Mega RAM-Cart 4MB v01 (CERN OHL v1.2) for the cart
+edge and outline.
