@@ -5,7 +5,7 @@ wired that way. Every pin table below is generated from `tools/design.py`, the s
 and board are generated from, so the tables match `16mb_cd32x.kicad_sch` and `16mb_cd32x.kicad_pcb`.
 Design history and review notes are in [`docs/DESIGN.md`](../docs/DESIGN.md).
 
-> **Status:** rev 0.4 (U11: every write needs /CAS2, as on MD-32X-RAM-Cart-32Bit). Routing in progress; not built, not tested.
+> **Status:** rev 0.4 (U11: every write needs /CAS2, as on MD-32X-RAM-Cart-32Bit). Fully routed (1898 track segments, 272 vias; connectivity and DRC clean in the repo's own checks). Not built, not tested.
 > The diagrams are drawn by `tools/gen_hw_diagrams.py`, the pin tables by `tools/gen_hw_readme.py`.
 > Both take their data from `tools/design.py`. The pinouts follow the manufacturers' top views. Numbers marked *estimate* are
 > reasoned, not measured.

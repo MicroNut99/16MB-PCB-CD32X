@@ -252,9 +252,11 @@ def fanout(comps):
         layer = p['layers'][0]
         if c['ref'] == 'J1':
             # a GND or +5V finger carries the cart's whole supply or return current: a 1 mm strap from
-            # the finger up to two vias side by side just above the finger strip
+            # the finger up to two vias side by side just above the finger strip. The vias sit 0.9 mm
+            # either side of the finger's centre line, so the finger on the other side of the board
+            # (a signal) can still leave straight up between them
             top = FINGER_TOP - 0.6 - VIA_D / 2 - 0.05
-            pts = [(p['x'] - 0.4, top), (p['x'] + 0.4, top)]
+            pts = [(p['x'] - 0.9, top), (p['x'] + 0.9, top)]
             if all(clear_pt(vx, vy, VIA_D / 2, p['net'], ['F.Cu', 'B.Cu']) for vx, vy in pts):
                 stubs.append((p['net'], layer, (p['x'], p['y']), (p['x'], top), 1.0))
                 stubs.append((p['net'], layer, pts[0], pts[1], 1.0))

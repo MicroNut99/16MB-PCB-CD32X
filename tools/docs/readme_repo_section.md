@@ -35,7 +35,7 @@ The board is regenerated unrouted by `gen_pcb.py`. The routing comes from one Fr
 to get exactly this board back, regenerate and import that SES:
 
 ```
-python3 tools/gen_pcb.py && python3 tools/autoroute.py --import hardware/routing/16mb_cd32x_rev03.ses
+python3 tools/gen_pcb.py && python3 tools/autoroute.py --import hardware/routing/16mb_cd32x_rev04.ses
 python3 tools/check_routing.py && python3 tools/check_drc.py
 ```
 
