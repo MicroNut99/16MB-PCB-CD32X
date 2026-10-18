@@ -172,22 +172,32 @@ jobs:
 
 | Pin | GreenPAK I/O | Signal | Mode | Notes |
 |---|---|---|---|---|
-| 19 | IO0 | /TIME | Digital input | No internal pull resistor; the console drives it |
-| 18 | IO1 | /UWR | Digital input, Schmitt trigger | It's a clock edge: use the Schmitt input if the pin offers it |
-| 17 | IO2 | CA1 | Digital input | No pull |
-| 16 | IO3 | CA2 | Digital input | No pull |
-| 15 | IO4 | CA21 | Digital input | No pull. In the access path: keep its route to the outputs short (LUTs only, no delay cells) |
-| 14 | IO5 | /RESET | Digital input | No pull |
-| 8, 6, 5 | IO8, IO9, IO10 | D8, D9, D10 | Digital input | No pull. Data bus: the console drives them during the write |
-| 4 | IO11 | PG20 → SRAM A20 | Push-pull output | Drives a 74LVC16244 input only (U4) |
-| 3 | IO12 | PG21 → SRAM A21 | Push-pull output | |
-| 2 | IO13 | PCS0 → U1 CE2 | Push-pull output | |
-| 1 | IO14 | PCS1 → U2 CE2 | Push-pull output | |
-| 9, 11 | IO6, IO7 | — | Unused | Leave as outputs driven low, or inputs with a pull-down, so they don't float |
-| 12, 13 | SDA, SCL | I2C | Programming | Fixed I2C address in NVM; never "address from pins" |
+| 19 | IO0 | /TIME | Digital input, **Low voltage digital in** | No internal pull resistor; the console drives it |
+| 18 | IO1 | /UWR | Digital input, **Low voltage digital in** | The register clock edge |
+| 17 | IO2 | CA1 | Digital input, **Low voltage digital in** | No pull |
+| 16 | IO3 | CA2 | Digital input, **Low voltage digital in** | No pull |
+| 15 | IO4 | CA21 | Digital input, **Low voltage digital in** | No pull. In the access path: keep its route to the outputs short (LUTs only, no delay cells) |
+| 14 | IO5 | /RESET | Digital input, **Low voltage digital in** | No pull |
+| 8, 6, 5 | IO8, IO9, IO10 | D8, D9, D10 | Digital input, **Low voltage digital in** | No pull. Data bus: the console drives them during the write |
+| 4 | IO11 | PG20 → SRAM A20 | Digital output, 1x push pull | Drives a 74LVC16244 input only (U4) |
+| 3 | IO12 | PG21 → SRAM A21 | Digital output, 1x push pull | |
+| 2 | IO13 | PCS0 → U1 CE2 | Digital output, 1x push pull | |
+| 1 | IO14 | PCS1 → U2 CE2 | Digital output, 1x push pull | |
+| 9, 11 | IO6, IO7 | — | Digital output, 1x push pull, driven low | Output-only pins (GPO): drive them low from a logic 0 |
+| 12, 13 | SDA, SCL | I2C | Programming | Every I2C address bit from the register (the default), never from pins; don't set the NVM lock bits |
 
-VDD and VDD2 are both +5 V, so every pin uses 5 V CMOS levels. The console's 5 V signals suit that
-directly. A push-pull 5 V output into U4 is fine: LVC inputs are 5 V tolerant.
+Every input is Floating with the 100 µA pull-up disabled.
+
+**Why "Low voltage digital in" on every input.** At VDD = 5 V, the SLG46826's standard digital input needs
+VIH ≥ 0.7 × VDD = 3.5 V and its Schmitt input VIH ≥ 0.8 × VDD = 4.0 V (datasheet, input levels table).
+The console's bus is only guaranteed at TTL levels: an original HMOS 68000 specifies VOH ≥ 2.4 V. A
+high between 2.4 and 3.5 V would be undefined, and a /TIME misread as low would let ordinary cart writes
+reach the page registers. The low-voltage input reads a 1 above 1.25 V and a 0 below 0.5 V at any VDD
+(no hysteresis), which matches TTL levels like the rest of the board (the LVC parts: VIH 2.0 V). Without
+hysteresis a double edge on /UWR just reloads the same data, which is stable from S3 to the end of the
+write. (Found in the second review of the pin setup, Oct 17.)
+
+A push-pull 5 V output into U4 is fine: LVC inputs are 5 V tolerant.
 
 #### Register write (both builds)
 
@@ -200,7 +210,8 @@ on the falling edge of /UWR:   if wr0: W0 <= {D10, D9, D8}      if wr1: W1 <= {D
 Two ways to build it with the SLG46826's macrocells:
 
 - **Gated clock (fewest cells, the recommended one):**
-  - clk0 = NOR(/UWR, /TIME, CA2, CA1) and clk1 = NOR(/UWR, /TIME, CA2, !CA1), each one 4-input LUT.
+  - en = !/TIME & !CA2 (one 2-input LUT); clk0 = en & !CA1 & !/UWR and clk1 = en & CA1 & !/UWR
+    (one 3-input LUT each). The chip has only one 4-input LUT, so the decode is split this way.
   - Each clock feeds three rising-edge DFFs whose D inputs are D8, D9 and D10 straight from the pins.
   - Why it's safe: in a 68000 write cycle, the address and /TIME are stable before /UWR falls, and
     /UWR rises before or together with /TIME at the end of the cycle. The only edge that clocks is
@@ -250,10 +261,14 @@ Keep in both builds:
   55 ns (see [Timing](#8-timing)), so use only LUTs between them: no delay cells, no counters, no
   synchronising DFFs. Aim for ≤ 30 ns from pin to pin and check the Designer's timing for the cells
   used. That's a target, not a measured figure.
-- **Outputs at power-up.** Until the GreenPAK has loaded its NVM, its outputs aren't driven. The
-  pull-downs hold CE2, A20 and A21 low, and in any case U8 keeps both SRAMs deselected for
-  60-140 ms after power-up. So there is no window in which a half-started mapper could select or
-  write the wrong chip.
+- **Outputs at power-up.** Until the GreenPAK has loaded its NVM (about 2 ms), its outputs are
+  high-impedance. U4 is already powered from +3V3, so its inputs float and its outputs (SA20, SA21,
+  both CE2 lines) are undefined; R6-R9 sit on U4's outputs and can't override them. What protects
+  the SRAMs is U8: it keeps /CE1 high for 60-140 ms after power-up, and at power-down it trips at
+  4.3 V, well before the GreenPAK's own reset. So a half-started mapper can't select or write
+  anything. (A later board revision could move R6-R9, or add 100k, to U4's inputs.)
+- **Flip-flop initial states:** set W1[0]'s initial polarity to High (all the others Low), so the
+  power-on state and the /RESET state agree: W0 = page 0, W1 = page 1.
 
 #### What the 8 MB build gives software
 
