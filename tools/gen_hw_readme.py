@@ -36,7 +36,7 @@ def sram_func(num, name, net):
         'nCE1': 'chip enable 1, active low: the cart /CE after the TPS3613 gate (both chips)',
         'CE2': 'chip enable 2, active high: picks this chip (GreenPAK PCS via U4); 100k pull-down',
         'nOE': 'output enable, active low: the cart /OE via U4',
-        'nWE': 'write enable, active low: /LWR AND /UWR (U6)',
+        'nWE': 'write enable, active low: (/LWR AND /UWR) OR /CAS2 (U6 + U11): only while /CAS2 is low',
         'nBLE': 'low-byte enable IO0-IO7, active low (U6); 47k pull-up to VSRAM',
         'nBHE': 'high-byte enable IO8-IO15, active low (U6); 47k pull-up to VSRAM',
         'VCC': 'VSRAM (battery-backed supply from U8 VOUT)',
@@ -103,10 +103,10 @@ def u5_func(num, name, net):
 def u6_func(num, name, net):
     return {
         '1A': '/LWR from the cart edge (5 V; LVC inputs are 5 V tolerant)', '1B': '/UWR from the cart edge',
-        '1Y': 'SRAM /WE = /LWR AND /UWR: low while either write strobe is low',
+        '1Y': 'S_nWR = /LWR AND /UWR: low while either write strobe is low (to U11, which adds /CAS2)',
         '2A': '/LWR', '2B': 'cart /OE', '2Y': 'SRAM /BLE = /LWR AND /OE: low on a low-byte write or any read',
         '3A': '/UWR', '3B': 'cart /OE', '3Y': 'SRAM /BHE = /UWR AND /OE: low on a high-byte write or any read',
-        '4A': 'cart /OE', '4B': 'S_nWE (gate 1 output)', '4Y': 'nACC = /OE AND /WE: low during any read or write strobe',
+        '4A': 'cart /OE', '4B': 'S_nWE (U11 output, the qualified /WE)', '4Y': 'nACC = /OE AND /WE: low during any read or a cart write',
         'GND': 'ground', 'VCC': '+3.3 V'}[name]
 
 def u7_func(num, name, net):
@@ -144,6 +144,11 @@ def u9_func(num, name, net):
     return {'IN': '+5 V from the cart edge (C21 2.2 µF)', 'GND': 'ground', 'EN': 'enable, tied to +5 V',
             'NC': 'not connected', 'OUT': '+3.3 V for the buffers, U6, U10 and U8 (C22 2.2 µF)'}[name]
 
+def u11_func(num, name, net):
+    return {'A': 'S_nWR from U6 gate 1 (/LWR AND /UWR)', 'B': '/CAS2 from cart edge B21 (5 V; 5 V tolerant input)',
+            'GND': 'ground', 'VCC': '+3.3 V (C28)',
+            'Y': 'S_nWE = S_nWR OR /CAS2: the SRAMs\' /WE, low only while a write strobe AND /CAS2 are low → U1/U2 G5, R12, U6 pin 13'}[name]
+
 def u10_func(num, name, net):
     return {'A': 'cart /CE', 'B': 'nACC from U6 gate 4', 'GND': 'ground', 'VCC': '+3.3 V (C26)',
             'Y': 'nXCVR = /CE OR nACC: low only while the cart is selected AND a read or write strobe is low → U5 1OE/2OE'}[name]
@@ -156,6 +161,7 @@ def edge_table():
         'nCE': ('in', 'cart chip enable (/CE0): low while the 68000 addresses the cart area', 'U10 A, U4 3A1 → U8 CEIN → SRAM /CE1'),
         'nOE': ('in', 'output enable: low on reads', 'U4 3A2 → SRAM /OE; U5 DIR; U6 gates 2-4'),
         'nLWR': ('in', 'lower (odd) byte write strobe, D0-D7', 'U6 gates 1, 2'),
+        'nCAS2': ('in', '/CAS2: low on a 68000 access to the cart area; qualifies every SRAM write', 'U11 B → SRAM /WE'),
         'nUWR': ('in', 'upper (even) byte write strobe, D8-D15', 'U6 gates 1, 3; GreenPAK IO1 (register clock)'),
         'nTIME': ('in', 'low for accesses to 0xA13000-0xA130FF', 'GreenPAK IO0'),
         'nRESET': ('in', 'system reset', 'GreenPAK IO5'),
@@ -213,6 +219,7 @@ T['u7'] = table('U7', u7_func)
 T['u8'] = table('U8', u8_func)
 T['u9'] = table('U9', u9_func)
 T['u10'] = table('U10', u10_func)
+T['u11'] = table('U11', u11_func)
 T['pass'] = passives()
 T['pages'] = page_table()
 

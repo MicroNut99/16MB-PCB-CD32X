@@ -34,8 +34,8 @@
 <text x="890.0" y="309.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">CE gating +</text>
 <text x="890.0" y="323.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">battery switch-over</text>
 <rect x="520.0" y="520.0" width="200.0" height="70.0" rx="6" fill="#f6f8fa" stroke="#424a53" stroke-width="2"/>
-<text x="620.0" y="549.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="bold" xml:space="preserve">U6 74LVC08</text>
-<text x="620.0" y="567.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">/WE /BLE /BHE, nACC</text>
+<text x="620.0" y="549.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="bold" xml:space="preserve">U6 08 + U11 1G32</text>
+<text x="620.0" y="567.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">/WE (needs /CAS2) /BLE /BHE, nACC</text>
 <rect x="790.0" y="520.0" width="150.0" height="70.0" rx="6" fill="#f6f8fa" stroke="#424a53" stroke-width="2"/>
 <text x="865.0" y="549.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="bold" xml:space="preserve">U10 74LVC1G32</text>
 <text x="865.0" y="567.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">nXCVR = /CE OR nACC</text>
@@ -64,8 +64,8 @@
 <polyline points="94.4,470.0 270.0,470.0" fill="none" stroke="#1a7f37" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)"/>
 <polyline points="460.0,420.0 490.0,420.0 490.0,260.0 520.0,260.0" fill="none" stroke="#8250df" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)"/>
 <text x="492.0" y="380.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#8250df" font-weight="normal" xml:space="preserve">PG20/21, PCS0/1</text>
-<text x="30.0" y="559.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#bf5700" font-weight="bold" xml:space="preserve">/LWR /UWR /OE</text>
-<polyline points="130.9,555.0 520.0,555.0" fill="none" stroke="#bf5700" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="30.0" y="559.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#bf5700" font-weight="bold" xml:space="preserve">/LWR /UWR /OE /CAS2</text>
+<polyline points="174.7,555.0 520.0,555.0" fill="none" stroke="#bf5700" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)"/>
 <text x="30.0" y="689.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#1a7f37" font-weight="bold" xml:space="preserve">CD0-CD15</text>
 <polyline points="94.4,685.0 520.0,685.0" fill="none" stroke="#1a7f37" stroke-width="2.2" stroke-linejoin="round"/>
 <text x="380.0" y="680.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" text-anchor="start" fill="#1a7f37" font-weight="normal" xml:space="preserve">↔</text>

@@ -230,7 +230,7 @@ def block():
     box(s, 520, 200, 200, 150, 'U4 74LVC16244', 'CA17-20 → SA16-19\nPG20/21 → SA20/21\nPCS0/1 → CE2 (U1/U2)\n/CE → CEIN\n/OE → SRAM /OE')
     box(s, 270, 390, 190, 100, 'U7 SLG46826', 'GreenPAK mapper (5 V)\n2 page registers\n+ page mux', fill='#f6f0ff', stroke=P)
     box(s, 790, 262, 200, 70, 'U8 TPS3613-01', 'CE gating +\nbattery switch-over', fill='#fff0f0', stroke=Pw)
-    box(s, 520, 520, 200, 70, 'U6 74LVC08', '/WE /BLE /BHE, nACC')
+    box(s, 520, 520, 200, 70, 'U6 08 + U11 1G32', '/WE (needs /CAS2) /BLE /BHE, nACC')
     box(s, 790, 520, 150, 70, 'U10 74LVC1G32', 'nXCVR = /CE OR nACC')
     box(s, 520, 650, 200, 70, 'U5 74LVC16245', 'CD ↔ SD, DIR = /OE')
     box(s, 520, 750, 200, 55, 'U9 TLV75533', '+5V → +3V3, 500 mA', fill='#fff0f0', stroke=Pw)
@@ -250,7 +250,7 @@ def block():
     wire(s, [(lab('CD8-CD10', 470, 'data'), 470), (270, 470)], Dt)
     wire(s, [(460, 420), (490, 420), (490, 260), (520, 260)], P, 'PG20/21, PCS0/1', 492, 380, anchor='start')
     # edge → U6, U5, U9
-    wire(s, [(lab('/LWR /UWR /OE', 555, 'ctrl'), 555), (520, 555)], C)
+    wire(s, [(lab('/LWR /UWR /OE /CAS2', 555, 'ctrl'), 555), (520, 555)], C)
     wire(s, [(lab('CD0-CD15', 685, 'data'), 685), (520, 685)], Dt, arrow=False)
     s.text(380, 680, '↔', 14, fill=Dt)
     wire(s, [(lab('+5V (A02, A31)', 778, 'power'), 778), (520, 778)], Pw)
@@ -299,18 +299,20 @@ def gate(s, x, y, kind_, label, ins, out):
     return ox + 90, y + 25
 
 def strobes():
-    W, H = 1180, 700
+    W, H = 1420, 700
     s = SVG(W, H)
-    s.text(20, 30, 'SRAM strobe logic: U6 74LVC08 (4 x AND) and U10 74LVC1G32 (OR)', 18, weight='bold', font=SANS)
+    s.text(20, 30, 'SRAM strobe logic: U6 74LVC08 (4 x AND), U11 and U10 74LVC1G32 (OR)', 18, weight='bold', font=SANS)
     s.text(20, 50, 'All signals are active low, so each AND gate works as an active-low OR. Inputs straight from the '
            '5 V cart edge (5 V tolerant); outputs 3.3 V.', 12, fill=COL['gnd'], font=SANS)
     C = COL['ctrl']
-    gate(s, 260, 90, 'AND', 'U6-1', [('/LWR (1)', C), ('/UWR (2)', C)], ('S_nWE (3) → SRAM /WE, both chips', C))
+    gate(s, 260, 90, 'AND', 'U6-1', [('/LWR (1)', C), ('/UWR (2)', C)], ('S_nWR (3) → U11 pin 1', C))
+    gate(s, 1000, 90, 'OR', 'U11', [('S_nWR (1)', C), ('/CAS2 (2), edge B21', C)], ('S_nWE (4) → SRAM /WE, U6 pin 13', C))
     gate(s, 260, 175, 'AND', 'U6-2', [('/LWR (4)', C), ('/OE (5)', C)], ('S_nBLE (6) → SRAM /BLE  (IO0-IO7)', C))
     gate(s, 260, 260, 'AND', 'U6-3', [('/UWR (9)', C), ('/OE (10)', C)], ('S_nBHE (8) → SRAM /BHE  (IO8-IO15)', C))
     gate(s, 260, 345, 'AND', 'U6-4', [('/OE (12)', C), ('S_nWE (13)', C)], ('nACC (11) → U10 pin 2', C))
     gate(s, 780, 430, 'OR', 'U10', [('/CE (1), cart edge B17', C), ('nACC (2), from U6-4', C)], ('nXCVR (4) → U5 1OE, 2OE', C))
-    rows = ['/WE  = /LWR · /UWR        low when either write strobe is low',
+    rows = ['S_nWR = /LWR · /UWR       low when either write strobe is low',
+            '/WE  = S_nWR + /CAS2      low only while a strobe AND /CAS2 (cart access) are low (rev 0.4)',
             '/BLE = /LWR · /OE         low on a low-byte write or on any read',
             '/BHE = /UWR · /OE         low on a high-byte write or on any read',
             'nACC = /OE · /WE          low during any read or write strobe',
@@ -318,8 +320,8 @@ def strobes():
     for i, t in enumerate(rows):
         s.text(40, 545 + 22 * i, t, 12)
     s.text(40, 523, 'Equations (· = AND, + = OR, on active-low signals):', 12, weight='bold', font=SANS)
-    s.text(20, 680, 'Pin numbers in brackets. U6 is not gated by /CE: its outputs pulse on every 68000 write, and the SRAMs '
-           'ignore them unless /CE1 is low.', 12, font=SANS)
+    s.text(20, 680, 'Pin numbers in brackets. U6 pulses on every 68000 write; U11 lets a write through only while /CAS2 is low, '
+           'and the SRAMs act on it only while /CE1 is low.', 12, font=SANS)
     s.save('strobes.svg')
 
 # ---------------------------------------------------------------- mapper logic
@@ -644,6 +646,8 @@ dil('u7_slg46826.svg', ['U7'], 'U7 · Renesas SLG46826 GreenPAK (the page mapper
     notes=['VDD (20) and VDD2 (7) on +5V; GND 10. IO6, IO7 unused. SDA/SCL to J2 for programming (pull-ups R4, R5).'])
 dil('u8_tps3613.svg', ['U8'], 'U8 · TI TPS3613-01 battery-backup supervisor with chip-enable gating', 'MSOP-10 (DGS)',
     'pinout per TI datasheet', notes=['RESET (7) and /RESET (9) are not used: the chip-enable gate and the supply switch are what this board needs.'])
+dil('u11_lvc1g32.svg', ['U11'], 'U11 · TI SN74LVC1G32 single 2-input OR (rev 0.4)', 'SOT-23-5 (DBV)', 'pinout per TI datasheet', sot5=True,
+    notes=['S_nWE = S_nWR OR /CAS2 → SRAM /WE: a write needs /CAS2 (edge B21) low, as on MD-32X-RAM-Cart-32Bit. C28 on VCC.'])
 dil('u9_tlv75533.svg', ['U9'], 'U9 · TI TLV75533P 3.3 V 500 mA LDO', 'SOT-23-5 (DBV)', 'pinout per TI datasheet', sot5=True,
     notes=['C21 2.2 µF on IN, C22 2.2 µF on OUT (datasheet minimum 1 µF effective).'])
 dil('u10_lvc1g32.svg', ['U10'], 'U10 · TI SN74LVC1G32 single 2-input OR', 'SOT-23-5 (DBV)', 'pinout per TI datasheet', sot5=True,

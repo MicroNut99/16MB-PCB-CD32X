@@ -2,15 +2,15 @@
 
 16 MB battery-backed SRAM cart for the Sega CD + 32X (and the plain Mega Drive):
 two Infineon CY62187EV30 (64 Mbit each), 3.3 V buffers to the 5 V cart bus, a GreenPAK bank mapper
-and TPS3613 battery backup. Based on **Mega RAM-Cart 4MB by MiGeRA**, remixed by MicroNut99,
+and TPS3613 battery backup. Based on **[MD-32X-RAM-Cart-32Bit](https://github.com/MicroNut99/MD-32X-RAM-Cart-32Bit)**, MicroNut99's version of **Mega RAM-Cart 4MB by MiGeRA**,
 CERN OHL v1.2 (see `LICENSE-CERN-OHL-1.2.txt`).
 
-A technical reference for the rev 0.3 board: every chip, every pin, every connection, and why it's
+A technical reference for the rev 0.4 board: every chip, every pin, every connection, and why it's
 wired that way. Every pin table below is generated from `tools/design.py`, the same data the schematic
 and board are generated from, so the tables match `16mb_cd32x.kicad_sch` and `16mb_cd32x.kicad_pcb`.
 Design history and review notes are in [`docs/DESIGN.md`](docs/DESIGN.md).
 
-> **Status:** rev 0.3, fully routed and clean on `tools/check_drc.py`; not yet checked with KiCad's own DRC; not built, not tested.
+> **Status:** rev 0.4 (U11: every write needs /CAS2, as on MD-32X-RAM-Cart-32Bit). Routing in progress; not built, not tested.
 > The diagrams are drawn by `tools/gen_hw_diagrams.py`, the pin tables by `tools/gen_hw_readme.py`.
 > Both take their data from `tools/design.py`. The pinouts follow the manufacturers' top views. Numbers marked *estimate* are
 > reasoned, not measured.
@@ -354,6 +354,7 @@ area, so the board doesn't need the upper address lines.
 | B09 | CA21 | in | 68000 A21 | GreenPAK IO4 (window select) |
 | B16 | nOE | in | output enable: low on reads | U4 3A2 → SRAM /OE; U5 DIR; U6 gates 2-4 |
 | B17 | nCE | in | cart chip enable (/CE0): low while the 68000 addresses the cart area | U10 A, U4 3A1 → U8 CEIN → SRAM /CE1 |
+| B21 | nCAS2 | in | /CAS2: low on a 68000 access to the cart area; qualifies every SRAM write | U11 B → SRAM /WE |
 | B22 | CD15 | in/out | 68000 D15 | U5 2A8 ↔ SD15 |
 | B23 | CD14 | in/out | 68000 D14 | U5 2A7 ↔ SD14 |
 | B24 | CD13 | in/out | 68000 D13 | U5 2A6 ↔ SD13 |
@@ -460,7 +461,7 @@ programmer, which nothing here does. Swapped pins are marked ⇄ below.
 | G2 | A19 | SA19 | SA19 | word address (cart CA lines via U3/U4) |
 | G3 | A12 | SA12 | SA3 ⇄ | word address (cart CA lines via U3/U4) |
 | G4 | A13 | SA13 | SA4 ⇄ | word address (cart CA lines via U3/U4) |
-| G5 | nWE | S_nWE | S_nWE | write enable, active low: /LWR AND /UWR (U6) |
+| G5 | nWE | S_nWE | S_nWE | write enable, active low: (/LWR AND /UWR) OR /CAS2 (U6 + U11): only while /CAS2 is low |
 | G6 | IO7 | SD7 | SD0 ⇄ | low byte data (via U5) |
 | H1 | A18 | SA18 | SA18 | word address (cart CA lines via U3/U4) |
 | H2 | A8 | SA8 | SA8 | word address (cart CA lines via U3/U4) |
@@ -691,7 +692,7 @@ from the 5 V cart edge (5 V tolerant). The outputs are 3.3 V, with Ioff, and the
 |---|---|---|---|
 | 1 | 1A | nLWR | /LWR from the cart edge (5 V; LVC inputs are 5 V tolerant) |
 | 2 | 1B | nUWR | /UWR from the cart edge |
-| 3 | 1Y | S_nWE | SRAM /WE = /LWR AND /UWR: low while either write strobe is low |
+| 3 | 1Y | S_nWR | S_nWR = /LWR AND /UWR: low while either write strobe is low (to U11, which adds /CAS2) |
 | 4 | 2A | nLWR | /LWR |
 | 5 | 2B | nOE | cart /OE |
 | 6 | 2Y | S_nBLE | SRAM /BLE = /LWR AND /OE: low on a low-byte write or any read |
@@ -699,9 +700,9 @@ from the 5 V cart edge (5 V tolerant). The outputs are 3.3 V, with Ioff, and the
 | 8 | 3Y | S_nBHE | SRAM /BHE = /UWR AND /OE: low on a high-byte write or any read |
 | 9 | 3A | nUWR | /UWR |
 | 10 | 3B | nOE | cart /OE |
-| 11 | 4Y | nACC | nACC = /OE AND /WE: low during any read or write strobe |
+| 11 | 4Y | nACC | nACC = /OE AND /WE: low during any read or a cart write |
 | 12 | 4A | nOE | cart /OE |
-| 13 | 4B | S_nWE | S_nWE (gate 1 output) |
+| 13 | 4B | S_nWE | S_nWE (U11 output, the qualified /WE) |
 | 14 | VCC | +3V3 | +3.3 V |
 
 ### U10: TI SN74LVC1G32DBVR, single 2-input OR, SOT-23-5
@@ -720,6 +721,30 @@ drives U5's two output enables. C26 decouples it.
 | 3 | GND | GND | ground |
 | 4 | Y | nXCVR | nXCVR = /CE OR nACC: low only while the cart is selected AND a read or write strobe is low → U5 1OE/2OE |
 | 5 | VCC | +3V3 | +3.3 V (C26) |
+
+### U11: TI SN74LVC1G32DBVR, single 2-input OR, SOT-23-5 (rev 0.4)
+
+S_nWE = S_nWR OR /CAS2. The SRAMs see /WE low only while a write strobe (/LWR or /UWR) **and**
+/CAS2 (cart edge B21) are low. This is the qualification MD-32X-RAM-Cart-32Bit, the design this
+board is based on, makes with its 74HC138 (enabled by B21).
+
+Why it's needed: through the 32X, the cart's /CE can be low while the SH2 reads the cart, and the
+68000 may meanwhile write somewhere else, such as the VDP or work RAM. That write's /LWR or /UWR
+reaches the cart edge too. Without /CAS2, it would land in the selected SRAM as a garbage write.
+/CAS2 is only low when the 68000's access is really aimed at the cart. The qualified /WE also feeds
+U6 gate 4, so such a stray strobe can't switch U5 on either. C28 decouples U11.
+
+![U11 pinout](hardware/img/u11_lvc1g32.svg)
+
+*SN74LVC1G32, SOT-23-5 (DBV) top view as in the TI datasheet.*
+
+| Pin | Name | Net | Function on this board |
+|---|---|---|---|
+| 1 | A | S_nWR | S_nWR from U6 gate 1 (/LWR AND /UWR) |
+| 2 | B | nCAS2 | /CAS2 from cart edge B21 (5 V; 5 V tolerant input) |
+| 3 | GND | GND | ground |
+| 4 | Y | S_nWE | S_nWE = S_nWR OR /CAS2: the SRAMs' /WE, low only while a write strobe AND /CAS2 are low → U1/U2 G5, R12, U6 pin 13 |
+| 5 | VCC | +3V3 | +3.3 V (C28) |
 
 ### U7: Renesas SLG46826G, GreenPAK configurable mixed-signal IC, TSSOP-20
 
@@ -778,7 +803,7 @@ min / typ / max with 12 mV hysteresis.
 
 ### U9: TI TLV75533PDBVR, 3.3 V 500 mA LDO, SOT-23-5
 
-It makes +3V3 from the console's +5 V for U3, U4, U5, U6, U10 and U8 VDD, and through U8 for the
+It makes +3V3 from the console's +5 V for U3, U4, U5, U6, U10, U11 and U8 VDD, and through U8 for the
 SRAMs. The datasheet asks for at least 1 µF effective on IN and OUT. 2.2 µF X5R/X7R parts (C21, C22)
 leave margin for DC-bias derating.
 
@@ -816,6 +841,7 @@ leave margin for DC-bias derating.
 | /OE | B16 | Read strobe | SRAM /OE (via U4); U5 direction; /BLE and /BHE for reads (U6) |
 | /LWR | B28 | Write strobe for the odd byte (D0-D7) | /WE and /BLE (U6) |
 | /UWR | B29 | Write strobe for the even byte (D8-D15) | /WE and /BHE (U6); GreenPAK register clock |
+| /CAS2 | B21 | Low on a 68000 access to the cart area | U11: every SRAM write needs it (rev 0.4) |
 | /TIME | B31 | Access to 0xA13000-0xA130FF | GreenPAK register decode |
 | /RESET | B27 | System reset | GreenPAK register reset |
 | /CART | B32 | Cart present (driven by this board) | SW1 / R1 |
@@ -837,9 +863,11 @@ leave margin for DC-bias derating.
 | Register write 0xA130F0/F2 | 1 | 1 | x | 0 | 1 | 0 | x | 0 | 1 | off | GreenPAK latches D8-D10; SRAM not selected |
 | /CE low between strobes | 0 | 1 | 1 | 1 | 0 | 1 | 1 | 1 | 1 | off | Nothing driven |
 
-U6 isn't gated by /CE. /WE and the byte enables pulse on *every* 68000 write, including ones to work
-RAM and the VDP. The SRAMs ignore them because /CE1 stays high unless the cart is addressed. Which
-chip answers a cart access is decided by CE2 (the page), and which word inside it by SA0-SA21.
+U6 isn't gated by /CE or /CAS2: its outputs pulse on *every* 68000 write, including ones to work RAM
+and the VDP. U11 turns S_nWR into the SRAMs' /WE only while /CAS2 is low, and the SRAMs only act on
+it while /CE1 is low. So a write needs the cart addressed (/CE), the access aimed at the cart
+(/CAS2), and a strobe. Which chip answers is decided by CE2 (the page), and which word inside it by
+SA0-SA21. /CAS2 isn't shown in the table above: it's low in every cart row and high in the others.
 
 ## 6. Power, ground and decoupling
 
@@ -848,7 +876,7 @@ chip answers a cart access is decided by CE2 (the page), and which word inside i
 | Rail | Source | Feeds | Notes |
 |---|---|---|---|
 | +5V | Fingers A02, A31 | U9 IN/EN, U7 VDD/VDD2, R1 (/CART), R2 (SENSE), R4/R5 (I2C), J2.1 | Each finger: 1 mm strap and two vias; C23 10 µF bulk |
-| +3V3 | U9 OUT | U3, U4, U5 (4 VCC pins each), U6, U10, U8 VDD | 0.3 mm tracks plus a fill on In2.Cu |
+| +3V3 | U9 OUT | U3, U4, U5 (4 VCC pins each), U6, U10, U11, U8 VDD | 0.3 mm tracks plus a fill on In2.Cu |
 | VSRAM | U8 VOUT | U1, U2 VCC (D6, E1); pull-ups R10-R12 | 3.3 V on console power, the cell's voltage off it |
 | VBAT | BT1 + | U8 VBAT | CR2032, nominally 3.0 V |
 | GND | Fingers A01, A18, A32 | Every GND pin; In1.Cu plane | Each finger: 1 mm strap and two vias |
@@ -861,6 +889,7 @@ chip answers a cart access is decided by CE2 (the page), and which word inside i
 | U3, U4, U5 LVC16244/16245 | 7, 18, 31, 42 → +3V3 | 4, 10, 15, 21, 28, 34, 39, 45 | 100 nF per VCC pin: C5-C8, C9-C12, C13-C16 |
 | U6 LVC08 | 14 → +3V3 | 7 | C17 |
 | U10 LVC1G32 | 5 → +3V3 | 3 | C26 |
+| U11 LVC1G32 | 5 → +3V3 | 3 | C28 |
 | U7 SLG46826 | 20 VDD, 7 VDD2 → +5V | 10 | C18, C24 |
 | U8 TPS3613-01 | 2 VDD → +3V3; 10 VBAT; 1 VOUT → VSRAM | 3 | C19 (VDD), C20 1 µF (VOUT) |
 | U9 TLV75533 | 1 IN, 3 EN → +5V; 5 OUT → +3V3 | 2 | C21, C22 2.2 µF |
@@ -980,7 +1009,7 @@ data latched (*estimate*).
 - U5 turns on when the strobe falls. The data reaches the SRAM about 15 ns later.
 - The SRAM needs tSD = 25 ns data setup before the strobe rises, and the strobe is held for well
   over 100 ns.
-- At the end of the write, /WE rises after one gate (U6) but U5 turns off after three (U6, U10, U5).
+- At the end of the write, /WE rises after two gates (U6, U11) but U5 turns off after four (U6, U11, U6 gate 4, U10), and then U5's own delay.
   So data holds past write end, which tHD = 0 ns asks for.
 
 **Register writes:** D8-D10 have been valid for about half a clock when /UWR falls.
@@ -1034,7 +1063,7 @@ parts off.
 > | C5-C16 | Decoupling for the three buffers on the front (U3, U4, U5) |
 > | R6, R8-R12 | The battery standby pulls U1 needs (its CE2, A20, A21, /BLE, /BHE, /WE) |
 > | C1, C2, C25 | Decoupling for U1's supply (VSRAM) |
-> | C26 | Decoupling for U10 |
+> | C26, C28 | Decoupling for U10 and U11 |
 >
 > You can also leave off two caps and a resistor if you want:
 >
@@ -1132,6 +1161,7 @@ The 4 MB v01 board is the one for that chip.
 | C24 | 100n | +5V – GND | U7 VDD2 (pin 7) |
 | C25 | 10u | VSRAM – GND | SRAM bulk |
 | C26 | 100n | +3V3 – GND | U10 |
+| C28 | 100n | +3V3 – GND | U11 |
 | C27 | 10n | nCART – GND | /CART: damps crosstalk from the bus onto this high-impedance line (review) |
 
 ## 12. Open points to verify on the first board

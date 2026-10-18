@@ -27,6 +27,7 @@ C24,100n,Capacitor_SMD:C_0603_1608Metric,capacitor
 C25,10u,Capacitor_SMD:C_0603_1608Metric,capacitor
 C26,100n,Capacitor_SMD:C_0603_1608Metric,capacitor
 C27,10n,Capacitor_SMD:C_0603_1608Metric,capacitor
+C28,100n,Capacitor_SMD:C_0603_1608Metric,capacitor
 J1,MD cart edge,MegaDriveCart:md_cart_edge_conn,"cart edge (v01, MiGeRA)"
 J2,GreenPAK I2C,Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical,programming header: 5V SDA SCL GND
 R1,4.7k,Resistor_SMD:R_0603_1608Metric,resistor
@@ -52,3 +53,4 @@ U7,SLG46826G,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,"GreenPAK, mapper"
 U8,TPS3613-01DGSR,Package_SO:MSOP-10_3x3mm_P0.5mm,battery-backup supervisor with chip-enable gating
 U9,TLV75533PDBVR,Package_TO_SOT_SMD:SOT-23-5,LDO 3.3 V 500 mA
 U10,SN74LVC1G32DBVR,Package_TO_SOT_SMD:SOT-23-5,"single OR, 3.3 V, 5 V tolerant inputs"
+U11,SN74LVC1G32DBVR,Package_TO_SOT_SMD:SOT-23-5,"single OR, 3.3 V, 5 V tolerant inputs"

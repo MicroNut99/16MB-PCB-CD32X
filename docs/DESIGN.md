@@ -75,7 +75,7 @@ and I can't produce that file.
 - **Reads:** /CE low and /OE low. U5 turns on (U6 gate 4 + U10: /CE low and a strobe low), pointing B → A (SRAM → cart). U6 pulls /BLE and /BHE low, so both bytes are read.
 - **Writes:** /OE high, so U5 points A → B. /WE goes low when either /LWR or /UWR does, and only the strobed byte is enabled. Byte writes work.
 - **Not selected, or between strobes:** U5 is off and nothing drives the console bus. Rev 0.3: U5 used to stay on for the whole of /CE. At the end of a read it then turned towards the SRAM while the SRAM's outputs were still on (up to 20 ns, tHZOE), and both sides drove the data lines.
-- The v01 board used /CAS2 to gate writes. Here every write needs /CE1, which comes from the cart's /CE, so a /LWR or /UWR elsewhere in the memory map can't write the SRAM.
+- Every write needs /CE1 (from the cart's /CE) **and** /CAS2 (U11, rev 0.4), as on MD-32X-RAM-Cart-32Bit, the base design: /CE alone isn't enough through the 32X (see *Rev 0.4* below).
 
 ## Board layout
 
@@ -131,6 +131,23 @@ VDD2, C25 10 µF on VSRAM, 2.2 µF on the LDO). Still open, to check on the firs
 - **Data levels:** U5 drives the console's data lines at 3.3 V. That's fine for the 68000 (TTL levels). It's unverified for the 32X / Sega CD bus inputs; a 74LVC4245A pair with a 5 V A side would remove the doubt.
 - **Read timing:** /BLE and /BHE come from /OE through U6, so a read takes 55 ns (tDBE) from /OE rather than 25 ns (tDOE). Fine for the 68000. Unverified for 32X SH2 cart reads.
 - **BGA footprint orientation:** Figure 10 shows the PIN 1 DOT top-left in the top view, with the columns 1-6 left to right and A1 = top-left. The footprint uses exactly that (tools/gen_bga_footprint.py). Check it once more against the part when ordering.
+
+## Rev 0.4, Oct 17: every write needs /CAS2 (edge B21)
+
+The design this board is based on is **MD-32X-RAM-Cart-32Bit**
+(https://github.com/MicroNut99/MD-32X-RAM-Cart-32Bit, MicroNut99's version of MiGeRA's design, which
+passes 32-bit word and long write tests). On it, the SRAMs' /CE is the cart /CE (B17), but their /WE
+comes from a 74HC138 that decodes /LWR and /UWR **only while B21 (/CAS2) is low**, plus a 74HCT08
+that combines the 138's outputs into each byte's /WE (word and long writes reach both bytes).
+
+Rev 0.3 had the byte-lane part (U6, with x16 chips and /BLE, /BHE) but not the /CAS2 part: a write
+needed only /CE low and a strobe. Through the 32X, /CE can be low during an SH2 cart read while the
+68000 writes elsewhere (VDP, work RAM), and that write's /LWR or /UWR also reaches the cart edge, so
+it would have written garbage into the SRAM. Rev 0.4 adds U11 (74LVC1G32): SRAM /WE =
+(/LWR AND /UWR) OR /CAS2, so a write needs /CAS2 low, as on MD-32X-RAM-Cart-32Bit. The qualified /WE also
+feeds U6 gate 4 (nACC), so a stray strobe can't turn U5 on. The GreenPAK (U7) is unchanged: its
+registers only listen at 0xA130xx (/TIME). Earlier notes here said the /CE gating made /CAS2
+unnecessary; that was wrong.
 
 ## Second review, Oct 17 (after routing)
 

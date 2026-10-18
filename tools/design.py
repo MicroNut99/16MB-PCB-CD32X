@@ -28,7 +28,7 @@ EDGE = {
     'A19': 'CD7', 'A21': 'CD8', 'A24': 'CD9', 'A27': 'CD10', 'A30': 'CD11', 'B25': 'CD12', 'B24': 'CD13',
     'B23': 'CD14', 'B22': 'CD15',
     'B17': 'nCE', 'B16': 'nOE', 'B28': 'nLWR', 'B29': 'nUWR', 'B31': 'nTIME', 'B27': 'nRESET',
-    'B32': 'nCART',
+    'B32': 'nCART', 'B21': 'nCAS2',
     'A02': '+5V', 'A31': '+5V', 'A01': 'GND', 'A18': 'GND', 'A32': 'GND',
 }
 # every other edge pad (A22/A23 of the 68000, video, sound, /AS, /DTACK, ...) is left open, as on v01
@@ -239,7 +239,7 @@ for num, name, _, _ in SYMBOLS['SN74LVC16245A'][0]:
 PARTS['U5'] = ('SN74LVC16245A', None, U5)
 
 PARTS['U6'] = ('SN74LVC08A', None, {
-    '1': 'nLWR', '2': 'nUWR', '3': 'S_nWE',      # write if either byte strobe is low
+    '1': 'nLWR', '2': 'nUWR', '3': 'S_nWR',      # a byte strobe is low (not yet qualified by /CAS2: U11)
     '4': 'nLWR', '5': 'nOE', '6': 'S_nBLE',       # low byte on a low-byte write or any read
     '9': 'nUWR', '10': 'nOE', '8': 'S_nBHE',      # high byte on a high-byte write or any read
     '12': 'nOE', '13': 'S_nWE', '11': 'nACC',     # rev 0.3: low while a read or a write strobe is active
@@ -257,6 +257,10 @@ PARTS['U8'] = ('TPS3613-01', None, {
 
 PARTS['U9'] = ('TLV75533P', None, {'1': '+5V', '2': 'GND', '3': '+5V', '5': '+3V3'})
 PARTS['U10'] = ('SN74LVC1G32', None, {'1': 'nCE', '2': 'nACC', '3': 'GND', '4': 'nXCVR', '5': '+3V3'})   # U5 enable
+# rev 0.4: writes need /CAS2 (edge B21) low, as on MD-32X-RAM-Cart-32Bit (its 74HC138 is enabled by B21).
+# Through the 32X, /CE can be low (an SH2 cart read) while the 68000 writes elsewhere; without /CAS2
+# that write's /LWR or /UWR would land in the SRAM.
+PARTS['U11'] = ('SN74LVC1G32', None, {'1': 'S_nWR', '2': 'nCAS2', '3': 'GND', '4': 'S_nWE', '5': '+3V3'})
 
 PARTS['BT1'] = ('BATTERY', None, {'1': 'VBAT', '2': 'GND'})
 PARTS['SW1'] = ('SW_DPDT', None, {'2': 'nCART', '5': 'nCART', '3': 'GND', '6': 'GND'})   # as v01 SW2
@@ -293,7 +297,7 @@ CAPS = [  # ref, value, net, why
     ('C21', '2.2u', '+5V', 'U9 IN (datasheet: >= 1 uF; 2.2u for DC-bias derating)'),
     ('C22', '2.2u', '+3V3', 'U9 OUT (datasheet: >= 1 uF effective, X5R/X7R)'),
     ('C23', '10u', '+5V', 'bulk at the edge connector'),
-    ('C24', '100n', '+5V', 'U7 VDD2 (pin 7)'), ('C25', '10u', 'VSRAM', 'SRAM bulk'), ('C26', '100n', '+3V3', 'U10'),
+    ('C24', '100n', '+5V', 'U7 VDD2 (pin 7)'), ('C25', '10u', 'VSRAM', 'SRAM bulk'), ('C26', '100n', '+3V3', 'U10'), ('C28', '100n', '+3V3', 'U11'),
     ('C27', '10n', 'nCART', '/CART: damps crosstalk from the bus onto this high-impedance line (review)'),
 ]
 for ref, val, net, why in CAPS:
@@ -340,8 +344,8 @@ BLOCKS = [  # title, x1, y1, x2, y2, note
     ('2  ADDRESS + CONTROL BUFFERS 5 V -> 3.3 V', 97, 12, 215, 125, 'LVC: 5 V tolerant inputs, Ioff when unpowered.'),
     ('3  SRAM 2 x CY62187EV30', 217, 12, 315, 125, 'U1 = pages 0-3 (front), U2 = pages 4-7 (back).'),
     ('4  DATA TRANSCEIVER', 317, 12, 408, 125, 'On only while /CE and a read or write strobe are low (U10). /OE low = read.'),
-    ('5  WRITE / BYTE LOGIC + STANDBY PULLS', 12, 153, 130, 285, 'Pulls hold SRAM inputs at CMOS levels on battery.'),
-    ('6  MAPPER (GreenPAK)', 132, 128, 245, 285, 'Registers 0xA130F1 / 0xA130F3, see docs/DESIGN.md.'),
+    ('5  WRITE / BYTE LOGIC + STANDBY PULLS', 12, 153, 130, 285, 'U11: /WE only while /CAS2 (B21) is low. Pulls hold SRAM inputs at CMOS levels on battery.'),
+    ('6  MAPPER (GreenPAK)', 132, 128, 245, 285, 'Registers 0xA130F0 / 0xA130F2 (even byte), see README.'),
     ('7  POWER + BATTERY BACKUP', 247, 128, 408, 250, 'U8: VSRAM from the battery, /CE1 blocked below 4.3 V.'),
 ]
 PLACE = {  # ref: (x, y)   centre of the symbol
@@ -349,7 +353,7 @@ PLACE = {  # ref: (x, y)   centre of the symbol
     'U3': (125.73, 63.5), 'U4': (186.69, 63.5),
     'U1': (241.3, 63.5), 'U2': (292.1, 63.5),
     'U5': (360.68, 63.5), 'U10': (393.7, 101.6),
-    'U6': (40.64, 210.82),
+    'U6': (40.64, 210.82), 'U11': (93.98, 208.28),
     'U7': (171.45, 190.5), 'J2': (227.33, 195.58),
     'U9': (274.32, 151.13), 'U8': (350.52, 171.45), 'BT1': (320.04, 203.2),
 }
@@ -366,7 +370,7 @@ PLACE_SMALL = {
     'C18': (152.4, 233.68), 'R4': (209.55, 167.64), 'R5': (217.17, 167.64),
     'C23': (254.0, 167.64), 'C21': (261.62, 167.64), 'C22': (294.64, 167.64),
     'R2': (317.5, 151.13), 'R3': (317.5, 166.37), 'C19': (373.38, 151.13), 'C20': (382.27, 189.23),
-    'C24': (160.02, 233.68), 'C25': (298.45, 111.76), 'C26': (402.59, 111.76),
+    'C24': (160.02, 233.68), 'C25': (298.45, 111.76), 'C26': (402.59, 111.76), 'C28': (116.84, 208.28),
 }
 # pins joined by a drawn wire instead of two labels (the net keeps one label, on the first pin)
 WIRES = [('R2.2', 'R3.1'), ('R1.2', 'SW1.2')]
