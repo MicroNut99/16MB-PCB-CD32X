@@ -76,8 +76,8 @@ page                      = CA21 ? window1_register : window0_register
 The cart answers whenever the console asserts **/CE** (cart edge B17). Where that is in the 68000 map
 is decided by the console, not by this board:
 
-- **Plain Mega Drive, or Sega CD with /CART low** (SW1 closed): 0x000000-0x3FFFFF.
-- **Sega CD with /CART high** (SW1 open, the CD boots): 0x400000-0x7FFFFF.
+- **Sega CD:** R1 holds /CART high, so the CD boots and the cart sits at 0x400000-0x7FFFFF.
+  (Rev 0.5 has no MD/CD switch: v01's SW1, which grounded /CART for 0x000000, is gone.)
 - **With the 32X active,** the 68000 and the SH2s reach the cart through the 32X's own windows. The
   SH2s can read the cart but can't write it, and they can't reach the page registers (that's the
   68000's /TIME space). After a page switch, the SH2s must purge their cache for the cart area.
@@ -487,10 +487,9 @@ leave margin for DC-bias derating.
 - **BT1, Keystone 1058, CR2032 holder:** pad 1 = + to VBAT (U8 pin 10), pad 2 = - to GND. Both
   contacts are on the holder (plastic body, two solder tabs), so no pad is needed under the cell. There
   is no top-side copper within 10.5 mm of the cell centre.
-- **SW1, C&K JS202011JCQN DPDT slide switch:** both poles are in parallel between /CART (B32) and
-  GND, as on v01. Closed, the console sees a cart: it boots it at 0x000000, and a Sega CD maps it
-  there too. Open, R1 pulls /CART high and a Sega CD boots from CD, with the cart at 0x400000. C27
-  (10 nF) damps crosstalk onto this high-impedance line.
+- **/CART (B32):** R1 (4.7k to +5V) holds it high, so a Sega CD boots from CD with the cart at
+  0x400000. There's no switch (rev 0.5; v01 had one to ground /CART). R1 and C27 (10 nF, damps
+  crosstalk onto this high-impedance line) sit right above finger B32.
 - **J2, 1×4 header:** 1 = +5 V, 2 = SDA, 3 = SCL, 4 = GND, for programming U7. Program it **out of
   the console**: J2 pin 1 feeds +5 V into the whole board, and in a slot that is the console's rail.
 
@@ -507,7 +506,7 @@ leave margin for DC-bias derating.
 | /CAS2 | B21 | Low on a 68000 access to the cart area | U11: every SRAM write needs it (rev 0.4) |
 | /TIME | B31 | Access to 0xA13000-0xA130FF | GreenPAK register decode |
 | /RESET | B27 | System reset | GreenPAK register reset |
-| /CART | B32 | Cart present (driven by this board) | SW1 / R1 |
+| /CART | B32 | Held high: Sega CD boots from CD, cart at 0x400000 | R1 |
 
 ### What each bus cycle does on the board
 
@@ -728,7 +727,7 @@ Short version; the full details are in [`docs/DESIGN.md`](../docs/DESIGN.md) und
    and `hardware/16mb_cd32x-pos.csv`. LCSC part numbers aren't filled in; pick them at order time.
    J2 isn't in the placement file: it's a through-hole header, fitted by hand if wanted.
 5. In the fab's placement preview, check the rotation of U2 (bottom BGA: ball A1 must sit on the
-   A1 mark of the footprint), U8 (MSOP-10), U9/U10/U11 (SOT-23-5), U3-U7 (TSSOP), SW1 and BT1. KiCad
+   A1 mark of the footprint), U8 (MSOP-10), U9/U10/U11 (SOT-23-5), U3-U7 (TSSOP) and BT1. KiCad
    and JLCPCB use different zero rotations for some packages.
 6. U1/U2 (CY62187EV30LL-55BAXI) and BT1 (Keystone 1058) may not be stocked by the assembler:
    supply them or fit them yourself. U7 must be programmed, either before assembly or through J2.

@@ -171,7 +171,7 @@ PCB_PLACE = {
     # top: v01 positions for the switch and the battery. The address fingers are on the left half of
     # the edge and the data fingers on the right, so the address buffers U3/U4 sit on the left and
     # the data buffer U5 with BGA U1 on the right; only the SA bus crosses the board (on the back).
-    'SW1': (105.5, 138.6, 0, 'F'), 'BT1': (105.5, 163.25, 0, 'F'),
+    'BT1': (105.5, 163.25, 0, 'F'),
     'U3': (69.2, 166.0, 0, 'F'), 'U4': (80.2, 166.0, 0, 'F'),
     'U1': (128.6, 165.0, 0, 'F'), 'U5': (139.6, 166.0, 0, 'F'),
     # top strip between the mounting holes
@@ -196,7 +196,7 @@ SMALL_B = {  # 0603 parts on the back: ref -> (x, y, rot)
 SMALL_F = {  # 0603 parts on the top strip
     'C24': (96.0, 147.0, 90), 'C17': (123.0, 147.0, 90), 'C18': (86.0, 147.0, 90), 'C19': (132.5, 146.5, 90), 'C20': (128.0, 150.5, 0),
     'C21': (77.0, 145.0, 90), 'C22': (84.0, 145.0, 90), 'C23': (80.5, 149.5, 0),
-    'R1': (113.0, 140.0, 0), 'C27': (113.0, 142.2, 0), 'C28': (113.0, 144.5, 180), 'R13': (109.8, 147.0, 90), 'R2': (124.0, 142.5, 0), 'R3': (128.0, 142.5, 0), 'R4': (88.5, 140.6, 90), 'R5': (90.5, 140.6, 90),
+    'R1': (146.0, 174.2, 90), 'C27': (144.0, 174.2, 90), 'C28': (113.0, 144.5, 180), 'R13': (109.8, 147.0, 90), 'R2': (124.0, 142.5, 0), 'R3': (128.0, 142.5, 0), 'R4': (88.5, 140.6, 90), 'R5': (90.5, 140.6, 90),
 }
 
 FP_FILES = {

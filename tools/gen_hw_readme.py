@@ -165,7 +165,7 @@ def edge_table():
         'nUWR': ('in', 'upper (even) byte write strobe, D8-D15', 'U6 gates 1, 3; GreenPAK IO1 (register clock)'),
         'nTIME': ('in', 'low for accesses to 0xA13000-0xA130FF', 'GreenPAK IO0'),
         'nRESET': ('in', 'system reset', 'GreenPAK IO5'),
-        'nCART': ('out', 'cart present when low', 'SW1 (to GND), R1 4.7k pull-up, C27 10 nF'),
+        'nCART': ('out', 'held high: a Sega CD boots from CD, cart at 0x400000', 'R1 4.7k pull-up (always high: Sega CD mode), C27 10 nF'),
         '+5V': ('power', 'console 5 V', 'U9, U7, R1, R2, R4, R5, J2; C23 10 µF bulk'),
         'GND': ('power', 'ground', 'In1.Cu plane (each finger: 1 mm strap, two vias)'),
     }

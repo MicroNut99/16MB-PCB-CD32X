@@ -239,11 +239,10 @@ PARTS['U10'] = ('SN74LVC1G32', None, {'1': 'nCE', '2': 'nACC', '3': 'GND', '4': 
 PARTS['U11'] = ('SN74LVC1G32', None, {'1': 'S_nWR', '2': 'nCAS2', '3': 'GND', '4': 'S_nWE', '5': '+3V3'})
 
 PARTS['BT1'] = ('BATTERY', None, {'1': 'VBAT', '2': 'GND'})
-PARTS['SW1'] = ('SW_DPDT', None, {'2': 'nCART', '5': 'nCART', '3': 'GND', '6': 'GND'})   # as v01 SW2
 PARTS['J2'] = ('HEADER4', None, {'1': '+5V', '2': 'GP_SDA', '3': 'GP_SCL', '4': 'GND'})
 
 RES = [  # ref, value, net1, net2, why
-    ('R1', '4.7k', '+5V', 'nCART', '/CART pull-up (as v01 R1); SW1 grounds it'),
+    ('R1', '4.7k', '+5V', 'nCART', '/CART pull-up (as v01 R1): /CART always high, the Sega CD boots from CD with the cart at 0x400000 (rev 0.5: no MD/CD switch)'),
     ('R2', '330k', '+5V', 'SENSE', 'power-fail divider: trips at 1.15 V x 450/120 = 4.3 V'),
     ('R3', '120k', 'SENSE', 'GND', 'power-fail divider'),
     ('R4', '4.7k', '+5V', 'GP_SDA', 'I2C pull-up for programming the GreenPAK'),
@@ -326,7 +325,7 @@ BLOCKS = [  # title, x1, y1, x2, y2, note
     ('7  POWER + BATTERY BACKUP', 247, 128, 408, 250, 'U8: VSRAM from the battery, /CE1 blocked below 4.3 V.'),
 ]
 PLACE = {  # ref: (x, y)   centre of the symbol
-    'J1': (52.07, 50.8), 'SW1': (80.01, 137.16),
+    'J1': (52.07, 50.8),
     'U3': (125.73, 63.5), 'U4': (186.69, 63.5),
     'U1': (241.3, 63.5), 'U2': (292.1, 63.5),
     'U5': (360.68, 63.5), 'U10': (393.7, 101.6),
@@ -350,4 +349,4 @@ PLACE_SMALL = {
     'C24': (160.02, 233.68), 'C25': (298.45, 111.76), 'C26': (402.59, 111.76), 'C28': (116.84, 208.28),
 }
 # pins joined by a drawn wire instead of two labels (the net keeps one label, on the first pin)
-WIRES = [('R2.2', 'R3.1'), ('R1.2', 'SW1.2')]
+WIRES = [('R2.2', 'R3.1')]

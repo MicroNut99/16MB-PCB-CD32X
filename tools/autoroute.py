@@ -222,7 +222,7 @@ def bga_fanout_single(cp, layer, full):
     """One BGA on its own (rev 0.5: U2 sits under the coin cell, apart from U1). The 8 inner balls get
     a via at a diagonal gap, the VSRAM balls a 0.45 mm via between rows D and E beside columns 1 and 6,
     the two GND balls (D1/E6 or their mirror images) a via just outside column 1 or 6 between rows D
-    and E. The outer two rings get the escape of bga_escape_paths(): with full=True the whole fan with
+    and E, 2.4 mm from the centre (0.25 mm from the VSRAM ball next to it, power clearance 0.15). The outer two rings get the escape of bga_escape_paths(): with full=True the whole fan with
     a via at every end (U1: U5's pads wall it in on the right, so its nets change layer at the fan
     ends); with full=False only the first straight piece out of the array, and the router takes it
     from there (U2: nothing but the battery above it)."""
@@ -263,13 +263,13 @@ def bga_fanout_single(cp, layer, full):
             if p['net'] == 'VSRAM':
                 poly('VSRAM', [(xs(c), ys(r)), (1.5 * sgn, 0.0)])
             elif p['net'] == 'GND':
-                poly('GND', [(xs(c), ys(r)), (2.25 * sgn, 0.0)])
+                poly('GND', [(xs(c), ys(r)), (2.4 * sgn, 0.0)])
             else:
                 continue
             done.add((cp['ref'], p['num']))
         vias.append(('VSRAM', X + 1.5 * sgn, Y))
         SMALL_VIAS.add((round(X + 1.5 * sgn, 4), round(Y, 4)))
-        vias.append(('GND', X + 2.25 * sgn, Y))
+        vias.append(('GND', X + 2.4 * sgn, Y))
     for (r, c), pts in bga_escape_paths().items():
         p = ball(r, c)
         if (cp['ref'], p['num']) in done:
