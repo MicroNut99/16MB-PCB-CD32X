@@ -1,57 +1,57 @@
-Reference,Value,Footprint,Description
-BT1,CR2032,Battery:BatteryHolder_Keystone_1058_1x2032,coin cell (as v01)
-C1,100n,Capacitor_SMD:C_0603_1608Metric,capacitor
-C2,100n,Capacitor_SMD:C_0603_1608Metric,capacitor
-C3,100n,Capacitor_SMD:C_0603_1608Metric,capacitor
-C4,100n,Capacitor_SMD:C_0603_1608Metric,capacitor
-C5,100n,Capacitor_SMD:C_0603_1608Metric,capacitor
-C6,100n,Capacitor_SMD:C_0603_1608Metric,capacitor
-C7,100n,Capacitor_SMD:C_0603_1608Metric,capacitor
-C8,100n,Capacitor_SMD:C_0603_1608Metric,capacitor
-C9,100n,Capacitor_SMD:C_0603_1608Metric,capacitor
-C10,100n,Capacitor_SMD:C_0603_1608Metric,capacitor
-C11,100n,Capacitor_SMD:C_0603_1608Metric,capacitor
-C12,100n,Capacitor_SMD:C_0603_1608Metric,capacitor
-C13,100n,Capacitor_SMD:C_0603_1608Metric,capacitor
-C14,100n,Capacitor_SMD:C_0603_1608Metric,capacitor
-C15,100n,Capacitor_SMD:C_0603_1608Metric,capacitor
-C16,100n,Capacitor_SMD:C_0603_1608Metric,capacitor
-C17,100n,Capacitor_SMD:C_0603_1608Metric,capacitor
-C18,100n,Capacitor_SMD:C_0603_1608Metric,capacitor
-C19,100n,Capacitor_SMD:C_0603_1608Metric,capacitor
-C20,1u,Capacitor_SMD:C_0603_1608Metric,capacitor
-C21,2.2u,Capacitor_SMD:C_0603_1608Metric,capacitor
-C22,2.2u,Capacitor_SMD:C_0603_1608Metric,capacitor
-C23,10u,Capacitor_SMD:C_0603_1608Metric,capacitor
-C24,100n,Capacitor_SMD:C_0603_1608Metric,capacitor
-C25,10u,Capacitor_SMD:C_0603_1608Metric,capacitor
-C26,100n,Capacitor_SMD:C_0603_1608Metric,capacitor
-C27,10n,Capacitor_SMD:C_0603_1608Metric,capacitor
-C28,100n,Capacitor_SMD:C_0603_1608Metric,capacitor
-J1,MD cart edge,MegaDriveCart:md_cart_edge_conn,"cart edge (v01, MiGeRA)"
-J2,GreenPAK I2C,Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical,programming header: 5V SDA SCL GND
-R1,4.7k,Resistor_SMD:R_0603_1608Metric,resistor
-R2,330k,Resistor_SMD:R_0603_1608Metric,resistor
-R3,120k,Resistor_SMD:R_0603_1608Metric,resistor
-R4,4.7k,Resistor_SMD:R_0603_1608Metric,resistor
-R5,4.7k,Resistor_SMD:R_0603_1608Metric,resistor
-R6,100k,Resistor_SMD:R_0603_1608Metric,resistor
-R7,100k,Resistor_SMD:R_0603_1608Metric,resistor
-R8,100k,Resistor_SMD:R_0603_1608Metric,resistor
-R9,100k,Resistor_SMD:R_0603_1608Metric,resistor
-R10,47k,Resistor_SMD:R_0603_1608Metric,resistor
-R11,47k,Resistor_SMD:R_0603_1608Metric,resistor
-R12,47k,Resistor_SMD:R_0603_1608Metric,resistor
-R13,100k,Resistor_SMD:R_0603_1608Metric,resistor
-SW1,JS202011JCQN,Button_Switch_SMD:SW_DPDT_CK_JS202011JCQN,MD/CD switch (as v01)
-U1,CY62187EV30LL-55BAXI,16MB_CD32X:FBGA-48_8x9.5mm_6x8_P0.75mm,"64 Mbit (4M x 16) SRAM, 2.2-3.6 V, 48-ball FBGA"
-U2,CY62187EV30LL-55BAXI,16MB_CD32X:FBGA-48_8x9.5mm_6x8_P0.75mm,"64 Mbit (4M x 16) SRAM, 2.2-3.6 V, 48-ball FBGA"
-U3,SN74LVC16244ADGGR,Package_SO:TSSOP-48_6.1x12.5mm_P0.5mm,"16-bit buffer, 3.3 V, 5 V tolerant inputs, Ioff"
-U4,SN74LVC16244ADGGR,Package_SO:TSSOP-48_6.1x12.5mm_P0.5mm,"16-bit buffer, 3.3 V, 5 V tolerant inputs, Ioff"
-U5,SN74LVC16245ADGGR,Package_SO:TSSOP-48_6.1x12.5mm_P0.5mm,"16-bit transceiver, 3.3 V, 5 V tolerant I/O, Ioff"
-U6,SN74LVC08APWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,"quad AND, 3.3 V"
-U7,SLG46826G,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,"GreenPAK, mapper"
-U8,TPS3613-01DGSR,Package_SO:MSOP-10_3x3mm_P0.5mm,battery-backup supervisor with chip-enable gating
-U9,TLV75533PDBVR,Package_TO_SOT_SMD:SOT-23-5,LDO 3.3 V 500 mA
-U10,SN74LVC1G32DBVR,Package_TO_SOT_SMD:SOT-23-5,"single OR, 3.3 V, 5 V tolerant inputs"
-U11,SN74LVC1G32DBVR,Package_TO_SOT_SMD:SOT-23-5,"single OR, 3.3 V, 5 V tolerant inputs"
+Reference,Value,Footprint,Description,Rating / part
+BT1,CR2032,Battery:BatteryHolder_Keystone_1058_1x2032,coin cell (as v01),Keystone 1058
+C1,100n,Capacitor_SMD:C_0603_1608Metric,capacitor,16 V X7R 0603 (VSRAM)
+C2,100n,Capacitor_SMD:C_0603_1608Metric,capacitor,16 V X7R 0603 (VSRAM)
+C3,100n,Capacitor_SMD:C_0603_1608Metric,capacitor,16 V X7R 0603 (VSRAM)
+C4,100n,Capacitor_SMD:C_0603_1608Metric,capacitor,16 V X7R 0603 (VSRAM)
+C5,100n,Capacitor_SMD:C_0603_1608Metric,capacitor,16 V X7R 0603 (+3V3)
+C6,100n,Capacitor_SMD:C_0603_1608Metric,capacitor,16 V X7R 0603 (+3V3)
+C7,100n,Capacitor_SMD:C_0603_1608Metric,capacitor,16 V X7R 0603 (+3V3)
+C8,100n,Capacitor_SMD:C_0603_1608Metric,capacitor,16 V X7R 0603 (+3V3)
+C9,100n,Capacitor_SMD:C_0603_1608Metric,capacitor,16 V X7R 0603 (+3V3)
+C10,100n,Capacitor_SMD:C_0603_1608Metric,capacitor,16 V X7R 0603 (+3V3)
+C11,100n,Capacitor_SMD:C_0603_1608Metric,capacitor,16 V X7R 0603 (+3V3)
+C12,100n,Capacitor_SMD:C_0603_1608Metric,capacitor,16 V X7R 0603 (+3V3)
+C13,100n,Capacitor_SMD:C_0603_1608Metric,capacitor,16 V X7R 0603 (+3V3)
+C14,100n,Capacitor_SMD:C_0603_1608Metric,capacitor,16 V X7R 0603 (+3V3)
+C15,100n,Capacitor_SMD:C_0603_1608Metric,capacitor,16 V X7R 0603 (+3V3)
+C16,100n,Capacitor_SMD:C_0603_1608Metric,capacitor,16 V X7R 0603 (+3V3)
+C17,100n,Capacitor_SMD:C_0603_1608Metric,capacitor,16 V X7R 0603 (+3V3)
+C18,100n,Capacitor_SMD:C_0603_1608Metric,capacitor,16 V X7R 0603 (+5V)
+C19,100n,Capacitor_SMD:C_0603_1608Metric,capacitor,16 V X7R 0603 (+3V3)
+C20,1u,Capacitor_SMD:C_0603_1608Metric,capacitor,16 V X7R 0603 (VSRAM)
+C21,2.2u,Capacitor_SMD:C_0603_1608Metric,capacitor,16 V X5R 0603 (+5V)
+C22,2.2u,Capacitor_SMD:C_0603_1608Metric,capacitor,16 V X5R 0603 (+3V3)
+C23,10u,Capacitor_SMD:C_0603_1608Metric,capacitor,10 V X5R 0603 (+5V)
+C24,100n,Capacitor_SMD:C_0603_1608Metric,capacitor,16 V X7R 0603 (+5V)
+C25,10u,Capacitor_SMD:C_0603_1608Metric,capacitor,10 V X5R 0603 (VSRAM)
+C26,100n,Capacitor_SMD:C_0603_1608Metric,capacitor,16 V X7R 0603 (+3V3)
+C27,10n,Capacitor_SMD:C_0603_1608Metric,capacitor,16 V X7R 0603 (nCART)
+C28,100n,Capacitor_SMD:C_0603_1608Metric,capacitor,16 V X7R 0603 (+3V3)
+J1,MD cart edge,MegaDriveCart:md_cart_edge_conn,"cart edge (v01, MiGeRA)","board edge, no part"
+J2,GreenPAK I2C,Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical,programming header: 5V SDA SCL GND,"1x4 2.54 mm pin header, fit by hand"
+R1,4.7k,Resistor_SMD:R_0603_1608Metric,resistor,1 % 0603 0.1 W
+R2,330k,Resistor_SMD:R_0603_1608Metric,resistor,1 % 0603 0.1 W
+R3,120k,Resistor_SMD:R_0603_1608Metric,resistor,1 % 0603 0.1 W
+R4,4.7k,Resistor_SMD:R_0603_1608Metric,resistor,1 % 0603 0.1 W
+R5,4.7k,Resistor_SMD:R_0603_1608Metric,resistor,1 % 0603 0.1 W
+R6,100k,Resistor_SMD:R_0603_1608Metric,resistor,1 % 0603 0.1 W
+R7,100k,Resistor_SMD:R_0603_1608Metric,resistor,1 % 0603 0.1 W
+R8,100k,Resistor_SMD:R_0603_1608Metric,resistor,1 % 0603 0.1 W
+R9,100k,Resistor_SMD:R_0603_1608Metric,resistor,1 % 0603 0.1 W
+R10,47k,Resistor_SMD:R_0603_1608Metric,resistor,1 % 0603 0.1 W
+R11,47k,Resistor_SMD:R_0603_1608Metric,resistor,1 % 0603 0.1 W
+R12,47k,Resistor_SMD:R_0603_1608Metric,resistor,1 % 0603 0.1 W
+R13,100k,Resistor_SMD:R_0603_1608Metric,resistor,1 % 0603 0.1 W
+SW1,JS202011JCQN,Button_Switch_SMD:SW_DPDT_CK_JS202011JCQN,MD/CD switch (as v01),C&K JS202011JCQN (as v01)
+U1,CY62187EV30LL-55BAXI,16MB_CD32X:FBGA-48_8x9.5mm_6x8_P0.75mm,"64 Mbit (4M x 16) SRAM, 2.2-3.6 V, 48-ball FBGA",CY62187EV30LL-55BAXI
+U2,CY62187EV30LL-55BAXI,16MB_CD32X:FBGA-48_8x9.5mm_6x8_P0.75mm,"64 Mbit (4M x 16) SRAM, 2.2-3.6 V, 48-ball FBGA",CY62187EV30LL-55BAXI
+U3,SN74LVC16244ADGGR,Package_SO:TSSOP-48_6.1x12.5mm_P0.5mm,"16-bit buffer, 3.3 V, 5 V tolerant inputs, Ioff",SN74LVC16244ADGGR
+U4,SN74LVC16244ADGGR,Package_SO:TSSOP-48_6.1x12.5mm_P0.5mm,"16-bit buffer, 3.3 V, 5 V tolerant inputs, Ioff",SN74LVC16244ADGGR
+U5,SN74LVC16245ADGGR,Package_SO:TSSOP-48_6.1x12.5mm_P0.5mm,"16-bit transceiver, 3.3 V, 5 V tolerant I/O, Ioff",SN74LVC16245ADGGR
+U6,SN74LVC08APWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,"quad AND, 3.3 V",SN74LVC08APWR
+U7,SLG46826G,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,"GreenPAK, mapper",SLG46826G
+U8,TPS3613-01DGSR,Package_SO:MSOP-10_3x3mm_P0.5mm,battery-backup supervisor with chip-enable gating,TPS3613-01DGSR
+U9,TLV75533PDBVR,Package_TO_SOT_SMD:SOT-23-5,LDO 3.3 V 500 mA,TLV75533PDBVR
+U10,SN74LVC1G32DBVR,Package_TO_SOT_SMD:SOT-23-5,"single OR, 3.3 V, 5 V tolerant inputs",SN74LVC1G32DBVR
+U11,SN74LVC1G32DBVR,Package_TO_SOT_SMD:SOT-23-5,"single OR, 3.3 V, 5 V tolerant inputs",SN74LVC1G32DBVR

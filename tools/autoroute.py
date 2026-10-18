@@ -252,14 +252,22 @@ def fanout(comps):
         layer = p['layers'][0]
         if c['ref'] == 'J1':
             # a GND or +5V finger carries the cart's whole supply or return current: a 1 mm strap from
-            # the finger up to two vias side by side just above the finger strip. The vias sit 0.9 mm
-            # either side of the finger's centre line, so the finger on the other side of the board
-            # (a signal) can still leave straight up between them
+            # the finger up to two vias side by side just above the finger strip. The vias stay off the
+            # finger's centre line, so the finger on the other side of the board (a signal) can still
+            # leave straight up: 0.9 mm either side, or both to one side when a neighbouring supply
+            # finger's strap (A01/A02, A31/A32) is in the way
             top = FINGER_TOP - 0.6 - VIA_D / 2 - 0.05
-            pts = [(p['x'] - 0.9, top), (p['x'] + 0.9, top)]
-            if all(clear_pt(vx, vy, VIA_D / 2, p['net'], ['F.Cu', 'B.Cu']) for vx, vy in pts):
+            for offs in ((-0.9, 0.9), (0.9, 1.65), (-1.65, -0.9)):
+                pts = [(p['x'] + o, top) for o in offs]
+                if all(clear_pt(vx, vy, VIA_D / 2, p['net'], ['F.Cu', 'B.Cu']) for vx, vy in pts):
+                    break
+            else:
+                pts = None
+                print(f'  fanout: no room for the strap vias of {c["ref"]}.{p["num"]} ({p["net"]})')
+            if pts:
+                xs = [p['x']] + [vx for vx, _ in pts]
                 stubs.append((p['net'], layer, (p['x'], p['y']), (p['x'], top), 1.0))
-                stubs.append((p['net'], layer, pts[0], pts[1], 1.0))
+                stubs.append((p['net'], layer, (min(xs), top), (max(xs), top), 1.0))
                 for vx, vy in pts:
                     vias.append((p['net'], vx, vy))
                 continue
@@ -386,7 +394,7 @@ def preroutes(comps, stubs, vias):
         return
     a02 = [p for p in C['J1']['pads'] if p['num'] == 'A02'][0]
     j21 = [p for p in C['J2']['pads'] if p['num'] == '1'][0]
-    sv = [v for v in vias if v[0] == '+5V' and abs(v[1] - a02['x']) < 0.6 and v[2] > FINGER_TOP - 1.5]
+    sv = [v for v in vias if v[0] == '+5V' and abs(v[1] - a02['x']) < 1.8 and v[2] > FINGER_TOP - 1.5]
     if not sv:
         raise SystemExit('preroutes: no strap via at J1.A02')
     start = (sv[-1][1], sv[-1][2])

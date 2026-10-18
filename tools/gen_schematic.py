@@ -353,11 +353,24 @@ def main():
             f.write(f'| {net} | {" ".join(sorted(nets[net], key=natkey))} |\n')
     with open(os.path.join(ROOT, 'BOM.csv'), 'w', newline='') as f:
         w = csv.writer(f)
-        w.writerow(['Reference', 'Value', 'Footprint', 'Description'])
+        w.writerow(['Reference', 'Value', 'Footprint', 'Description', 'Rating / part'])
+        caps = {c[0]: c[2] for c in D.CAPS}
         for ref in sorted(parts, key=natkey):
             sname, value, _ = parts[ref]
             s = syms[sname]
-            w.writerow([ref, value or s.value, s.fp, s.descr])
+            w.writerow([ref, value or s.value, s.fp, s.descr, bom_rating(ref, value or s.value, caps.get(ref))])
     print(f'{len(parts)} parts, {len(nets)} nets')
+
+def bom_rating(ref, value, net):
+    """what to order beyond the value: voltage and dielectric for the capacitors (10 V or more on
+    anything at +5V; the 10u parts lose most of their capacitance at a low rating), tolerance for the
+    resistors, the exact part for the rest"""
+    if ref.startswith('C'):
+        v = {'10u': '10 V X5R', '2.2u': '16 V X5R', '1u': '16 V X7R'}.get(value, '16 V X7R')
+        return f'{v} 0603 ({net})'
+    if ref.startswith('R'):
+        return '1 % 0603 0.1 W'
+    return {'BT1': 'Keystone 1058', 'SW1': 'C&K JS202011JCQN (as v01)', 'J2': '1x4 2.54 mm pin header, fit by hand',
+            'J1': 'board edge, no part'}.get(ref, value)
 
 main()

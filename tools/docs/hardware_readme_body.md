@@ -5,7 +5,7 @@ wired that way. Every pin table below is generated from `tools/design.py`, the s
 and board are generated from, so the tables match `16mb_cd32x.kicad_sch` and `16mb_cd32x.kicad_pcb`.
 Design history and review notes are in [`docs/DESIGN.md`](../docs/DESIGN.md).
 
-> **Status:** rev 0.4 (U11: every write needs /CAS2, as on MD-32X-RAM-Cart-32Bit). Fully routed (1898 track segments, 272 vias; connectivity and DRC clean in the repo's own checks). Not built, not tested.
+> **Status:** rev 0.4 (U11: every write needs /CAS2, as on MD-32X-RAM-Cart-32Bit). Re-routing after the third review (board file unrouted until then). Not built, not tested.
 > The diagrams are drawn by `tools/gen_hw_diagrams.py`, the pin tables by `tools/gen_hw_readme.py`.
 > Both take their data from `tools/design.py`. The pinouts follow the manufacturers' top views. Numbers marked *estimate* are
 > reasoned, not measured.
@@ -725,6 +725,28 @@ Short version; the full details are in [`docs/DESIGN.md`](../docs/DESIGN.md) und
   - Checked with `tools/check_routing.py` (connectivity, loose ends, finger strip) and
     `tools/check_drc.py` (clearances, copper to drill, drills, edge).
   - KiCad's own DRC (after filling the zones) is still to be run.
+
+### Gerbers and ordering
+
+1. Open `hardware/16mb_cd32x.kicad_pcb` in KiCad and **fill the zones (press B)**. The saved file
+   has the In1.Cu GND plane and the In2.Cu +3V3 zone outlined but not filled. Every ground
+   connection goes through that plane, so Gerbers plotted without filling have no ground.
+2. Run KiCad's DRC and save.
+3. Plot the Gerbers and drill files with "Use auxiliary axis as origin" (already set in the board
+   file). The aux origin is the board's lower-left corner, the same origin as
+   `hardware/16mb_cd32x-pos.csv`.
+4. Assembly files: `BOM.csv` (the last column gives the voltage and dielectric for the capacitors)
+   and `hardware/16mb_cd32x-pos.csv`. LCSC part numbers aren't filled in; pick them at order time.
+   J2 isn't in the placement file: it's a through-hole header, fitted by hand if wanted.
+5. In the fab's placement preview, check the rotation of U2 (bottom BGA: ball A1 must sit on the
+   A1 mark of the footprint), U8 (MSOP-10), U9/U10/U11 (SOT-23-5), U3-U7 (TSSOP), SW1 and BT1. KiCad
+   and JLCPCB use different zero rotations for some packages.
+6. U1/U2 (CY62187EV30LL-55BAXI) and BT1 (Keystone 1058) may not be stocked by the assembler:
+   supply them or fit them yourself. U7 must be programmed, either before assembly or through J2.
+7. Both sides carry a BGA, so one goes through the second reflow upside down. Mention it, and ask
+   for X-ray inspection of both.
+8. The fingers stop 0.5 mm short of the board edge (as v01), so "hard gold fingers" with a
+   chamfer isn't an option without changing the layout. ENIG is fine.
 
 ## 10. Using one 8 MB chip instead of two
 
