@@ -138,7 +138,7 @@ def u8_func(num, name, net):
         'CEOUT': 'chip-enable output: /CE1 of both SRAMs. Follows CEIN (3-5 ns) when power is good; held at VOUT (deselected) during reset',
         'RESET': 'not used', 'nRESET': 'not used',
         'SENSE': 'power-fail input: +5 V through R2 330k / R3 120k; reset below 1.15 V, so below 4.31 V on +5 V',
-        'VBAT': 'CR2032 positive (BT1)'}[name]
+        'VBAT': 'CR2450 positive (BT1)'}[name]
 
 def u9_func(num, name, net):
     return {'IN': '+5 V from the cart edge (C21 2.2 µF)', 'GND': 'ground', 'EN': 'enable, tied to +5 V',

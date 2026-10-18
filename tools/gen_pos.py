@@ -4,8 +4,8 @@
 JLCPCB CPL style: Designator, Val, Package, Mid X, Mid Y, Rotation, Layer. X/Y in mm from the board
 outline's lower-left corner (63.680827, 185.013838), y up. Bottom parts are not mirrored and keep
 KiCad's stored rotation, which is what KiCad's own .pos export does and what JLCPCB expects. J1 (the
-cart-edge fingers), the two mounting holes and J2 (a through-hole header, fitted by hand if wanted)
-are left out. Gerbers must be plotted with "Use auxiliary axis as origin" (set in the board file). Check rotations in the
+cart-edge fingers), the two mounting holes, J2 (a through-hole header) and BT1 (a tabbed CR2450),
+both fitted by hand, are left out. Gerbers must be plotted with "Use auxiliary axis as origin" (set in the board file). Check rotations in the
 fab's placement preview (SOT-23-5 and MSOP-10 especially); J2's anchor is its pin 1.
 
   python3 tools/gen_pos.py"""
@@ -37,7 +37,7 @@ s = open(os.path.join(ROOT, 'hardware', '16mb_cd32x.kicad_pcb')).read()
 rows = []
 for b in blocks(s, '(footprint "'):
     ref = re.search(r'\(property "Reference" "([^"]+)"', b).group(1)
-    if ref.startswith('DRL') or ref in ('J1', 'J2'):   # J2: through-hole programming header, hand-soldered
+    if ref.startswith('DRL') or ref in ('J1', 'J2', 'BT1'):   # J2: through-hole header; BT1: tabbed cell, both fitted by hand
         continue
     fp = re.match(r'\(footprint "([^"]+)"', b).group(1)
     at = re.search(r'\(at ([\d.-]+) ([\d.-]+)(?: ([\d.-]+))?\)', b)

@@ -45,7 +45,7 @@ for b in blocks(s, '(footprint "'):
     at = re.search(r'\(at ([\d.-]+) ([\d.-]+)(?: ([\d.-]+))?\)', b)
     X, Y, rot = float(at.group(1)), float(at.group(2)), float(at.group(3) or 0)
     ref = re.search(r'\(property "Reference" "([^"]+)"', b).group(1)
-    crt = []
+    crt, circ = [], None
     for m in re.finditer(r'\(fp_(?:line|rect) \(start ([\d.-]+) ([\d.-]+)\) \(end ([\d.-]+) ([\d.-]+)\)[^\n]*?\(layer "([FB]).CrtYd"\)', b):
         crt += [xf(X, Y, rot, float(m.group(1)), float(m.group(2))), xf(X, Y, rot, float(m.group(3)), float(m.group(4)))]
     for m in re.finditer(r'\(fp_arc \(start ([\d.-]+) ([\d.-]+)\) \(mid ([\d.-]+) ([\d.-]+)\) \(end ([\d.-]+) ([\d.-]+)\)[^\n]*?\(layer "([FB]).CrtYd"\)', b):
@@ -55,6 +55,7 @@ for b in blocks(s, '(footprint "'):
         cx, cy, ex, ey = map(float, m.groups()[:4])
         r = math.hypot(ex - cx, ey - cy)
         crt += [xf(X, Y, rot, cx - r, cy - r), xf(X, Y, rot, cx + r, cy + r)]
+        circ = (*xf(X, Y, rot, cx, cy), r)   # a round courtyard (BT1): overlaps are tested against the circle
     pads = []
     for p in blocks(b, '(pad "'):
         num = re.match(r'\(pad "([^"]*)" (\w+)', p)
@@ -66,7 +67,7 @@ for b in blocks(s, '(footprint "'):
         pside = ('F' if '"F.Cu"' in lay or '*.Cu' in lay else '') + ('B' if '"B.Cu"' in lay or '*.Cu' in lay else '') + \
             ('I' if '*.Cu' in lay else '')
         pads.append((num.group(1), num.group(2), px, py, float(sz.group(1)), float(sz.group(2)), n.group(1) if n else None, pside))
-    fps.append(dict(ref=ref, side=side, X=X, Y=Y, rot=rot, crt=crt, pads=pads))
+    fps.append(dict(ref=ref, side=side, X=X, Y=Y, rot=rot, crt=crt, pads=pads, circ=circ))
 
 errors = []
 parts = dict(D.PARTS)
@@ -82,7 +83,7 @@ for fp in fps:
 OUT = (63.68, 136.01, 147.48, 185.01)
 HOLES = [(70.580827, 149.513838), (140.580827, 149.513838)]
 EDGE_TOP = 177.6   # the cart-edge pads start below this line
-boxes = {}
+boxes, circles = {}, {}
 for fp in fps:
     if fp['ref'].startswith('DRL') or fp['ref'] == 'J1':
         continue
@@ -92,6 +93,8 @@ for fp in fps:
     xs, ys = [p[0] for p in fp['crt']], [p[1] for p in fp['crt']]
     bx = (min(xs), min(ys), max(xs), max(ys))
     boxes[fp['ref']] = (fp['side'], bx)
+    if fp['circ']:
+        circles[fp['ref']] = fp['circ']
     if bx[0] < OUT[0] + 0.3 or bx[2] > OUT[2] - 0.3 or bx[1] < OUT[1] + 0.3 or bx[3] > EDGE_TOP:
         errors.append(f'{fp["ref"]}: courtyard {tuple(round(v, 2) for v in bx)} outside the usable area')
     for hx, hy in HOLES:
@@ -103,7 +106,19 @@ for i, a in enumerate(refs):
     for b in refs[i + 1:]:
         (sa, A), (sb, B) = boxes[a], boxes[b]
         if sa == sb and A[0] < B[2] and B[0] < A[2] and A[1] < B[3] and B[1] < A[3]:
-            errors.append(f'courtyards overlap on {sa}: {a} and {b}')
+            for c, box in ((a, B), (b, A)):
+                if c in circles:   # round courtyard: the circle (with its pad boxes inside the box) against the other box
+                    cx, cy, r = circles[c]
+                    nx, ny = min(max(cx, box[0]), box[2]), min(max(cy, box[1]), box[3])
+                    pads_c = [p for p in next(fp for fp in fps if fp['ref'] == c)['pads']]
+                    hit = math.hypot(nx - cx, ny - cy) < r or any(
+                        abs(px - (box[0] + box[2]) / 2) < (box[2] - box[0]) / 2 + w / 2 + 0.25 and
+                        abs(py - (box[1] + box[3]) / 2) < (box[3] - box[1]) / 2 + h / 2 + 0.25 for _n, _t, px, py, w, h, *_ in pads_c)
+                    break
+            else:
+                hit = True
+            if hit:
+                errors.append(f'courtyards overlap on {sa}: {a} and {b}')
 
 if '--png' in sys.argv:
     import matplotlib

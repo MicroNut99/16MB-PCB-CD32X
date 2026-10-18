@@ -208,7 +208,6 @@ FP_FILES = {
     'Resistor_SMD:R_0603_1608Metric': 'Resistor_SMD.pretty/R_0603_1608Metric',
     'Capacitor_SMD:C_0603_1608Metric': 'Capacitor_SMD.pretty/C_0603_1608Metric',
     'Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical': 'Connector_PinHeader_2.54mm.pretty/PinHeader_1x04_P2.54mm_Vertical',
-    'Battery:BatteryHolder_Keystone_1058_1x2032': 'Battery.pretty/BatteryHolder_Keystone_1058_1x2032',
     'Button_Switch_SMD:SW_DPDT_CK_JS202011JCQN': 'Button_Switch_SMD.pretty/SW_DPDT_CK_JS202011JCQN',
 }
 
@@ -389,13 +388,14 @@ def main():
                 f'(connect_pads (clearance 0.2)) (min_thickness 0.2) (filled_areas_thickness no) '
                 f'(fill yes (thermal_gap 0.3) (thermal_bridge_width 0.3)) '
                 f'(polygon (pts (xy {f(x1)} {f(y1)}) (xy {f(x2)} {f(y1)}) (xy {f(x2)} {f(y2)}) (xy {f(x1)} {f(y2)}))))')
-    # no top copper under the coin cell. The Keystone 1058 has both contacts on the holder (plastic
-    # body, two solder tabs), so no pad is needed under the cell; this keep-out is a margin.
+    # no top tracks under the coin cell (rev 0.5: a tabbed CR2450 lying on the board, insulated
+    # sleeve, its tabs soldered to the two pads; 12.25 mm radius + 0.5). Tented vias are allowed:
+    # U2's come up there.
     bx, by = PCB_PLACE['BT1'][:2]
-    pts = ' '.join(f'(xy {f(bx + 10.5 * math.cos(math.radians(a)))} {f(by + 10.5 * math.sin(math.radians(a)))})' for a in range(0, 360, 15))
+    pts = ' '.join(f'(xy {f(bx + 12.75 * math.cos(math.radians(a)))} {f(by + 12.75 * math.sin(math.radians(a)))})' for a in range(0, 360, 15))
     keep = (f'(zone (net 0) (net_name "") (layer "F.Cu") (uuid {q(uid())}) (name "no top copper under the coin cell") (hatch edge 0.5) '
             f'(connect_pads (clearance 0)) (min_thickness 0.25) (filled_areas_thickness no) '
-            f'(keepout (tracks not_allowed) (vias not_allowed) (pads allowed) (copperpour not_allowed) (footprints allowed)) '
+            f'(keepout (tracks not_allowed) (vias allowed) (pads allowed) (copperpour not_allowed) (footprints allowed)) '
             f'(placement (enabled no) (sheetname "")) (fill (thermal_gap 0.5) (thermal_bridge_width 0.5)) (polygon (pts {pts})))')
     body = head + nettxt + '\n'.join(out_fp) + '\n' + '\n'.join(edge) + '\n' + zone('GND', 'In1.Cu') + '\n' + \
         zone('+3V3', 'In2.Cu') + '\n' + keep + '\n(embedded_fonts no)\n)\n'

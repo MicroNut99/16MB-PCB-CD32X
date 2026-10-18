@@ -46,8 +46,8 @@
 <text x="620.0" y="771.5" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="bold" xml:space="preserve">U9 TLV75533</text>
 <text x="620.0" y="789.5" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">+5V → +3V3, 500 mA</text>
 <rect x="1110.0" y="735.0" width="240.0" height="60.0" rx="6" fill="#fff0f0" stroke="#cf222e" stroke-width="2"/>
-<text x="1230.0" y="759.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="bold" xml:space="preserve">BT1 CR2032</text>
-<text x="1230.0" y="777.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">VBAT ≈ 3.0 V, 220 mAh</text>
+<text x="1230.0" y="759.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="bold" xml:space="preserve">BT1 CR2450</text>
+<text x="1230.0" y="777.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">VBAT ≈ 3.0 V, 540-620 mAh</text>
 <text x="30.0" y="144.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#1f6feb" font-weight="bold" xml:space="preserve">CA1-CA16</text>
 <polyline points="94.4,140.0 520.0,140.0" fill="none" stroke="#1f6feb" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)"/>
 <text x="30.0" y="224.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#1f6feb" font-weight="bold" xml:space="preserve">CA17-CA20</text>

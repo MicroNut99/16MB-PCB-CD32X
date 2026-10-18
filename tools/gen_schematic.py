@@ -370,7 +370,7 @@ def bom_rating(ref, value, net):
         return f'{v} 0603 ({net})'
     if ref.startswith('R'):
         return '1 % 0603 0.1 W'
-    return {'BT1': 'Keystone 1058', 'SW1': 'C&K JS202011JCQN (as v01)', 'J2': '1x4 2.54 mm pin header, fit by hand',
+    return {'BT1': 'CR2450 with solder tabs, fit by hand after assembly', 'SW1': 'C&K JS202011JCQN (as v01)', 'J2': '1x4 2.54 mm pin header, fit by hand',
             'J1': 'board edge, no part'}.get(ref, value)
 
 main()

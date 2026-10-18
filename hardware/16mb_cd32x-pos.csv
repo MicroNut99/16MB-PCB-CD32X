@@ -1,5 +1,4 @@
 Designator,Val,Package,Mid X,Mid Y,Rotation,Layer
-BT1,CR2032,BatteryHolder_Keystone_1058_1x2032,41.8192mm,21.7638mm,0.0,Top
 C1,100n,C_0603_1608Metric,57.9192mm,23.5138mm,90.0,Bottom
 C2,100n,C_0603_1608Metric,47.3192mm,20.0138mm,90.0,Bottom
 C3,100n,C_0603_1608Metric,57.9192mm,16.5138mm,90.0,Bottom

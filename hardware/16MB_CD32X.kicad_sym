@@ -2,9 +2,9 @@
 (symbol "BATTERY" (pin_numbers (hide yes)) (pin_names (offset 0) (hide yes)) (exclude_from_sim no) (in_bom yes) (on_board yes)
 (property "Reference" "BT" (at 2.54 1.27 0) (effects (font (size 1.27 1.27)) (justify left)))
 (property "Value" "BATTERY" (at 2.54 -1.27 0) (effects (font (size 1.27 1.27)) (justify left)))
-(property "Footprint" "Battery:BatteryHolder_Keystone_1058_1x2032" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Footprint" "16MB_CD32X:BT_CR2450_Tabbed" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-(property "Description" "coin cell (as v01)" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "CR2450 with solder tabs, insulated, soldered by hand (as the Sega CD Backup RAM cart)" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (symbol "BATTERY_0_1" (polyline (pts (xy -2.032 0.762) (xy 2.032 0.762)) (stroke (width 0.3048) (type default)) (fill (type none)))(polyline (pts (xy -1.016 -0.254) (xy 1.016 -0.254)) (stroke (width 0.508) (type default)) (fill (type none)))(polyline (pts (xy 0 2.54) (xy 0 0.762)) (stroke (width 0) (type default)) (fill (type none)))(polyline (pts (xy 0 -2.54) (xy 0 -0.254)) (stroke (width 0) (type default)) (fill (type none)))(polyline (pts (xy 1.27 2.286) (xy 2.286 2.286)) (stroke (width 0.2) (type default)) (fill (type none)))(polyline (pts (xy 1.778 2.794) (xy 1.778 1.778)) (stroke (width 0.2) (type default)) (fill (type none))))
 (symbol "BATTERY_1_1"
 (pin passive line (at 0 3.81 270) (length 1.27) (name "+" (effects (font (size 1.016 1.016)) (hide yes))) (number "1" (effects (font (size 1.016 1.016)))))

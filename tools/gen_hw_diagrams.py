@@ -234,7 +234,7 @@ def block():
     box(s, 790, 520, 150, 70, 'U10 74LVC1G32', 'nXCVR = /CE OR nACC')
     box(s, 520, 650, 200, 70, 'U5 74LVC16245', 'CD ↔ SD, DIR = /OE')
     box(s, 520, 750, 200, 55, 'U9 TLV75533', '+5V → +3V3, 500 mA', fill='#fff0f0', stroke=Pw)
-    box(s, 1110, 735, 240, 60, 'BT1 CR2032', 'VBAT ≈ 3.0 V, 220 mAh', fill='#fff0f0', stroke=Pw)
+    box(s, 1110, 735, 240, 60, 'BT1 CR2450', 'VBAT ≈ 3.0 V, 540-620 mAh', fill='#fff0f0', stroke=Pw)
     def lab(t, y, k):
         s.text(30, y + 4, t, 12, fill=COL[k], weight='bold')
         return 30 + len(t) * 7.3 + 6
@@ -397,7 +397,7 @@ def ground(s, x, y):
 def battery():
     W, H = 1260, 640
     s = SVG(W, H)
-    s.text(20, 30, 'Battery-backup circuit: U8 TPS3613-01 (TI), CR2032 and the standby pulls', 18, weight='bold', font=SANS)
+    s.text(20, 30, 'Battery-backup circuit: U8 TPS3613-01 (TI), CR2450 and the standby pulls', 18, weight='bold', font=SANS)
     s.text(20, 50, 'VOUT = VDD (0.6 Ω) while power is good; VOUT = VBAT (8 Ω) once reset is active and VBAT > VDD. '
            'CEOUT follows CEIN only while reset is inactive.', 12, fill=COL['gnd'], font=SANS)
     Pw, C, G, P, A = COL['power'], COL['ctrl'], COL['gnd'], COL['page'], COL['addr']
@@ -442,7 +442,7 @@ def battery():
     s.line(420, 274, 420, 282, stroke=G, sw=2)
     ground(s, 420, 282)
     s.text(392, 270, 'BT1', 12, anchor='end', weight='bold', font=SANS)
-    s.text(392, 286, 'CR2032', 11, anchor='end', fill=G, font=SANS)
+    s.text(392, 286, 'CR2450', 11, anchor='end', fill=G, font=SANS)
     # CEIN and MR
     s.text(200, 384, '/CE (B17) → U4 → S_CEIN', 12, fill=C, weight='bold')
     s.line(390, 380, 490, 380, stroke=C, sw=2)
@@ -503,7 +503,7 @@ def power_timing():
     W, H = 1240, 540
     s = SVG(W, H)
     s.text(20, 30, 'Power-on and power-off sequence (not to scale)', 18, weight='bold', font=SANS)
-    s.text(20, 50, 'U8 TPS3613-01 with SENSE on +5V (trip 4.31 V), VDD = +3V3, VBAT = CR2032 ≈ 3.0 V', 12, fill=COL['gnd'], font=SANS)
+    s.text(20, 50, 'U8 TPS3613-01 with SENSE on +5V (trip 4.31 V), VDD = +3V3, VBAT = CR2450 ≈ 3.0 V', 12, fill=COL['gnd'], font=SANS)
     x0, w = 200, 960
     Pw, C, P = COL['power'], COL['ctrl'], COL['page']
     # +5V and +3V3 as analog ramps

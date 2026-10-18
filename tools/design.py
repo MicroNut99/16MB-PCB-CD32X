@@ -142,7 +142,7 @@ SYMBOLS = {
     'TLV75533P': (TLV755, 'Package_TO_SOT_SMD:SOT-23-5', 'TLV75533PDBVR', 'U', 'LDO 3.3 V 500 mA'),
     'R': (TWO, 'Resistor_SMD:R_0603_1608Metric', '100k', 'R', 'resistor'),
     'C': (TWO, 'Capacitor_SMD:C_0603_1608Metric', '100n', 'C', 'capacitor'),
-    'BATTERY': (BAT, 'Battery:BatteryHolder_Keystone_1058_1x2032', 'CR2032', 'BT', 'coin cell (as v01)'),
+    'BATTERY': (BAT, '16MB_CD32X:BT_CR2450_Tabbed', 'CR2450', 'BT', 'CR2450 with solder tabs, insulated, soldered by hand (as the Sega CD Backup RAM cart)'),
     'SW_DPDT': (SW_DPDT, 'Button_Switch_SMD:SW_DPDT_CK_JS202011JCQN', 'JS202011JCQN', 'SW', 'MD/CD switch (as v01)'),
     'HEADER4': (HDR4, 'Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical', 'GreenPAK I2C', 'J',
                 'programming header: 5V SDA SCL GND'),

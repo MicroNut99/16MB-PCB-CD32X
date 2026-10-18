@@ -25,6 +25,7 @@ LAYERS = ['F.Cu', 'In1.Cu', 'In2.Cu', 'B.Cu']
 OUTLINE = (63.68, 136.01, 147.48, 185.01)
 HOLES = [(70.580827, 149.513838), (140.580827, 149.513838)]
 BT = (105.5, 163.25)
+BT_R = 12.75   # rev 0.5: CR2450 (24.5 mm) lying on the board, + 0.5 mm: no top-side copper inside
 
 def blocks(s, tag):
     out, i = [], 0
@@ -293,7 +294,7 @@ def fanout(comps):
         for hx, hy in HOLES:
             if math.hypot(x - hx, y - hy) < 4.25 + r:
                 return False
-        if layers == ['F.Cu'] and math.hypot(x - BT[0], y - BT[1]) < 10.5 + r:   # top tracks only: tented vias may sit under the cell (rev 0.5)
+        if layers == ['F.Cu'] and math.hypot(x - BT[0], y - BT[1]) < BT_R + r:   # top tracks only: tented vias may sit under the cell (rev 0.5)
             return False
         for c, p in pads:
             if p['net'] == net or not set(layers) & set(p['layers']):
@@ -503,7 +504,7 @@ def write_dsn(comps, path, stubs, fvias, routed=None):
     for hx, hy in HOLES:
         o.append(f'(keepout "" (circle signal 8500 {um(hx)} {-um(hy)}))')
         o.append(f'(via_keepout "" (circle signal 8500 {um(hx)} {-um(hy)}))')
-    ring = ' '.join(f'{um(BT[0] + 10.5 * math.cos(math.radians(a)))} {-um(BT[1] + 10.5 * math.sin(math.radians(a)))}' for a in range(0, 361, 15))
+    ring = ' '.join(f'{um(BT[0] + BT_R * math.cos(math.radians(a)))} {-um(BT[1] + BT_R * math.sin(math.radians(a)))}' for a in range(0, 361, 15))
     o.append(f'(keepout "coin" (polygon F.Cu 0 {ring}))')
     # (rev 0.5: vias are allowed under the cell, tented, for U2 on the back; top-side tracks are not)
     o.append('(via "Via[0-3]_500:200_um" "Via[0-3]_600:300_um")')
