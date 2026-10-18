@@ -106,6 +106,9 @@ and I can't produce that file.
   the nearest copper). Copper 0.5 mm from the edge, 0.25 mm hole clearance and hole-to-hole (as v01).
   The three GND fingers each get a 1 mm strap to two vias. GND is the plane and uses the default clearance. No vias in the finger strip, no
   tracks between fingers, no top copper under the coin cell.
+- **Result:** 1913 track segments, 284 vias; 0 unrouted, no loose ends, no copper between the fingers,
+  no clearance, copper-to-drill, drill or edge errors on `tools/check_drc.py`. Freerouting 1.9.0,
+  4.5 min routing + 1 h optimization (about 51% shorter).
 - **Checks:** `tools/check_routing.py` (every net connected, loose ends, the finger strip), `tools/check_drc.py` (clearances,
   drills, edge and hole distances; written because KiCad isn't available here). Run KiCad's DRC as
   well after filling the zones.

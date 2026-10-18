@@ -5,7 +5,7 @@ two Infineon CY62187EV30 (64 Mbit each), 3.3 V buffers to the 5 V cart bus, a Gr
 and TPS3613 battery backup. Based on **Mega RAM-Cart 4MB by MiGeRA**, remixed by MicroNut99,
 CERN OHL v1.2 (see `LICENSE-CERN-OHL-1.2.txt`).
 
-> **Status: rev 0.3 (after an independent review).** Schematic done, 4-layer board placed and fully routed (0 unrouted, clean on `tools/check_drc.py`). Not yet checked with KiCad's own DRC. Not built, not tested.
+> **Status: rev 0.3 (after an independent review).** Schematic done, 4-layer board placed and fully routed after a second independent review (0 unrouted, clean on `tools/check_drc.py`, which now also checks copper to drill). Not yet checked with KiCad's own DRC. Not built, not tested.
 
 ## What's here
 
