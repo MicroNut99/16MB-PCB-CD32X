@@ -5,7 +5,7 @@ wired that way. Every pin table below is generated from `tools/design.py`, the s
 and board are generated from, so the tables match `16mb_cd32x.kicad_sch` and `16mb_cd32x.kicad_pcb`.
 Design history and review notes are in [`docs/DESIGN.md`](../docs/DESIGN.md).
 
-> **Status:** rev 0.3, fully routed, not built and not tested.
+> **Status:** rev 0.3, fully routed and clean on `tools/check_drc.py`; not yet checked with KiCad's own DRC; not built, not tested.
 > The diagrams are drawn by `tools/gen_hw_diagrams.py`, the pin tables by `tools/gen_hw_readme.py`.
 > Both take their data from `tools/design.py`. The pinouts follow the manufacturers' top views. Numbers marked *estimate* are
 > reasoned, not measured.
@@ -32,6 +32,7 @@ Design history and review notes are in [`docs/DESIGN.md`](../docs/DESIGN.md).
 10. [Using one 8 MB chip instead of two](#10-using-one-8-mb-chip-instead-of-two)
 11. [Passive parts](#11-passive-parts)
 12. [Open points to verify on the first board](#12-open-points-to-verify-on-the-first-board)
+13. [Repository: files, changing the circuit, datasheets](#13-repository-files-changing-the-circuit-datasheets)
 
 ## 1. Block diagram
 

@@ -220,5 +220,16 @@ src = open(os.path.join(os.path.dirname(__file__), 'docs', 'hardware_readme_body
 for k, v in T.items():
     src = src.replace('{{' + k + '}}', v)
 assert '{{' not in src, src[src.index('{{'):src.index('{{') + 20]
-open(os.path.join(REPO, 'hardware', 'README.md'), 'w').write(src)
+# the repository's front page: short intro, the whole reference, then the repository section
+D_ = os.path.join(os.path.dirname(__file__), 'docs')
+body = src.split('\n', 1)[1].lstrip('\n')          # drop the body's own title line
+body = body.replace('](img/', '](hardware/img/').replace('](../docs/', '](docs/')
+page = (open(os.path.join(D_, 'readme_head.md')).read() + '\n' + body.rstrip() + '\n\n'
+        '## 13. Repository: files, changing the circuit, datasheets\n\n' + open(os.path.join(D_, 'readme_repo_section.md')).read())
+open(os.path.join(REPO, 'README.md'), 'w').write(page)
+open(os.path.join(REPO, 'hardware', 'README.md'), 'w').write(
+    '# hardware/\n\nKiCad project, footprints, routing run and diagrams for the 16MB-PCB-CD32X board.\n\n'
+    'The full hardware reference (every chip and pin, control lines, power, battery circuit, timing, '
+    'the GreenPAK mapper, the 8 MB build) is the repository\'s main [README](../README.md).\n')
+src = page
 print('written', len(src), 'chars')
