@@ -952,14 +952,33 @@ parts off.
 
 > **The 8 MB build in short**
 >
-> 1. **Leave off U2**, the memory chip on the back. It's the only part that has to go. C3, C4 and R7
->    may also be left off, but fitting them does no harm. Every other part on the back stays.
-> 2. **Program the GreenPAK with the 8 MB image:** PCS0 always 1 and PCS1 always 0. Then pages 4-7
->    mirror pages 0-3 instead of selecting the empty U2 site.
->    The alternative is software that only ever writes page numbers 0-3 to 0xA130F0/F2.
+> **1. Leave off U2**, the memory chip on the back. It's the only part that *must* be left off.
+>
+> Everything else on the back stays, because the front chip and the buffers need it:
+>
+> | Parts | Why they stay |
+> |---|---|
+> | C5-C16 | Decoupling for the three buffers on the front (U3, U4, U5) |
+> | R6, R8-R12 | The battery standby pulls U1 needs (its CE2, A20, A21, /BLE, /BHE, /WE) |
+> | C1, C2, C25 | Decoupling for U1's supply (VSRAM) |
+> | C26 | Decoupling for U10 |
+>
+> You can also leave off two caps and a resistor if you want:
+>
+> | Parts | Why they're optional |
+> |---|---|
+> | C3, C4 | On the same SRAM supply as C1 and C2, so one chip doesn't need all four. Fitting them does no harm |
+> | R7 | It only holds U2's chip select (CE2) low; with U2 gone it pulls on nothing |
+>
+> **2. Program the GreenPAK with the 8 MB image:** PCS0 always 1 and PCS1 always 0. Then pages 4-7
+> mirror pages 0-3 instead of selecting the empty U2 site. The alternative is software that only
+> ever writes page numbers 0-3 to 0xA130F0/F2.
 >
 > That's the only difference between the two builds: the same board, one chip fewer, and a
 > different GreenPAK image (or the software rule).
+>
+> 16 MB is the main build. The 8 MB option means the same board works if you only have one chip,
+> or want to bring it up with one first.
 
 **Fit U1 only (front)**, not U2:
 
