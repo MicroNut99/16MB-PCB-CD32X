@@ -950,6 +950,17 @@ Short version; the full details are in [`docs/DESIGN.md`](../docs/DESIGN.md) und
 Yes, one CY62187EV30 works on its own and gives 8 MB. **No copper changes are needed:** leave
 parts off.
 
+> **The 8 MB build in short**
+>
+> 1. **Leave off U2**, the memory chip on the back. It's the only part that has to go. C3, C4 and R7
+>    may also be left off, but fitting them does no harm. Every other part on the back stays.
+> 2. **Program the GreenPAK with the 8 MB image:** PCS0 always 1 and PCS1 always 0. Then pages 4-7
+>    mirror pages 0-3 instead of selecting the empty U2 site.
+>    The alternative is software that only ever writes page numbers 0-3 to 0xA130F0/F2.
+>
+> That's the only difference between the two builds: the same board, one chip fewer, and a
+> different GreenPAK image (or the software rule).
+
 **Fit U1 only (front)**, not U2:
 
 - Pages 0-3 are in U1, and the reset state (windows on pages 0 and 1) lands entirely in U1. The cart
