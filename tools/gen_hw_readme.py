@@ -64,7 +64,7 @@ def u3_func(num, name, net):
         return 'ground'
     if name[1] == 'A':
         return f'input from the cart edge ({net} = 68000 A{net[2:]})'
-    return f'output to SRAM {net.replace("SA", "A")} (both chips; on U2 through the pin swap)'
+    return f'output to SRAM {net.replace("SA", "A")} (both chips)'
 
 def u4_func(num, name, net):
     if 'OE' in name:

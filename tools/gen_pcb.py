@@ -179,12 +179,13 @@ PCB_PLACE = {
     'J2': (77.0, 139.2, 90, 'F'),
     'U10': (139.6, 156.2, 0, 'F'),
     'U11': (113.0, 147.0, 0, 'F'),   # rev 0.4: /WE qualified by /CAS2
-    # bottom: U2 under U1, decoupling and pulls under the parts they belong to
-    'U2': (128.6, 165.0, 0, 'B'),
+    # bottom: U2 under the coin cell, apart from U1 (rev 0.5: the BGAs no longer overlap, so both can
+    # be X-rayed); decoupling and pulls under the parts they belong to
+    'U2': (105.5, 163.25, 0, 'B'),
 }
 SMALL_B = {  # 0603 parts on the back: ref -> (x, y, rot)
     # SRAM decoupling just outside the BGA escape fans (tools/autoroute.py bga_escape_paths)
-    'C1': (121.6, 161.5, 90), 'C2': (135.6, 167.0, 90), 'C3': (121.6, 168.5, 90), 'C4': (135.6, 163.0, 90),
+    'C1': (121.6, 161.5, 90), 'C2': (111.0, 165.0, 90), 'C3': (121.6, 168.5, 90), 'C4': (100.0, 161.5, 90),
     'C5': (66.0, 160.5, 0), 'C6': (72.4, 160.5, 0), 'C7': (66.0, 171.5, 0), 'C8': (72.4, 171.5, 0),
     'C9': (77.0, 160.5, 0), 'C10': (83.4, 160.5, 0), 'C11': (77.0, 171.5, 0), 'C12': (83.4, 171.5, 0),
     'C13': (136.4, 160.5, 0), 'C14': (142.8, 160.5, 0), 'C15': (136.4, 171.5, 0), 'C16': (142.8, 171.5, 0),
@@ -377,7 +378,7 @@ def main():
     head = head.replace('(useauxorigin no)', '(useauxorigin yes)')
     head = head.replace('\t\t(pcbplotparams', '\t\t(aux_axis_origin 63.680827 185.013838)\n\t\t(pcbplotparams', 1)
     tb = blocks(head, '(title_block')[0]
-    head = head.replace(tb, '(title_block (title "16MB SRAM cart for Sega CD32X / Mega Drive") (rev "0.4") '
+    head = head.replace(tb, '(title_block (title "16MB SRAM cart for Sega CD32X / Mega Drive") (rev "0.5") '
                             '(comment 1 "Based on Mega RAM-Cart 4MB by MiGeRA (CERN OHL v1.2), remixed by MicroNut99") '
                             '(comment 2 "Not built, not tested"))')
     nettxt = '\t(net 0 "")\n' + ''.join(f'\t(net {NETNUM[n]} {q(n)})\n' for n in nets)

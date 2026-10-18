@@ -10,7 +10,7 @@ wired that way. Every pin table below is generated from `tools/design.py`, the s
 and board are generated from, so the tables match `16mb_cd32x.kicad_sch` and `16mb_cd32x.kicad_pcb`.
 Design history and review notes are in [`docs/DESIGN.md`](docs/DESIGN.md).
 
-> **Status:** rev 0.4 (U11: every write needs /CAS2, as on MD-32X-RAM-Cart-32Bit). Fully routed (1915 track segments, 277 vias; connectivity and DRC clean in the repo's own checks; fill the zones in KiCad before plotting). Not built, not tested.
+> **Status:** rev 0.5 (U2 moved under the coin cell, apart from U1; rev 0.4: every write needs /CAS2, as on MD-32X-RAM-Cart-32Bit). Routing in progress. Not built, not tested.
 > The diagrams are drawn by `tools/gen_hw_diagrams.py`, the pin tables by `tools/gen_hw_readme.py`.
 > Both take their data from `tools/design.py`. The pinouts follow the manufacturers' top views. Numbers marked *estimate* are
 > reasoned, not measured.
@@ -45,8 +45,9 @@ Design history and review notes are in [`docs/DESIGN.md`](docs/DESIGN.md).
 
 *Every chip and the signals between them. Colours: blue address, green data, orange control, purple page/chip select, red power.*
 
-U1 is on the front, U2 on the back directly under it. U3/U4 sit on the left next to the address
-fingers, U5 and the SRAMs on the right next to the data fingers.
+U1 is on the front next to U5. U2 is on the back, centred under the coin cell, 23 mm from U1 (rev
+0.5), so the two ball arrays don't overlap: each can be X-rayed and reworked on its own. U3/U4 sit
+on the left next to the address fingers, U5 on the right next to the data fingers.
 
 ## 2. Memory organisation and the mapper
 
@@ -392,20 +393,9 @@ area, so the board doesn't need the upper address lines.
 - **/BLE** (A1), **/BHE** (B2): byte enables. /BLE gates IO0-IO7, /BHE gates IO8-IO15. This is how
   byte writes work.
 
-**U2's pin swap.** U2 is mounted on the back directly under U1. Seen through the board, U2's ball in
-row *r* sits under U1's ball in row 9 - *r* (A under H, B under G, and so on, same column). An SRAM
-doesn't care which address pin gets which address bit, or which data pin of a byte gets which bit, as
-long as every read and write goes through the same wiring. So wherever both balls of a stacked pair
-are address pins, U2's ball takes U1's net. The same goes for data pins of the same byte. That gives
-32 stacked pairs (16 address, 16 data), each joined by one via. The rules:
-
-- A20 and A21 are not swapped: they carry the standby pull-downs.
-- Data stays inside its byte: U2's IO0-IO7 carry SD0-SD7 in another order, so /BLE and /BHE still
-  select the right console byte.
-- Control and power pins are untouched.
-
-Software sees no difference. The only thing this breaks is reading a chip's contents in an external
-programmer, which nothing here does. Swapped pins are marked ⇄ below.
+**U2's ball map** is the same as U1's (rev 0.5). Up to rev 0.4 U2 sat directly under U1, with its
+address and data pins swapped so that stacked balls could share a via. With U2 under the coin cell
+that gave nothing, so the swap is gone.
 
 ![U1 ball map](hardware/img/u1_cy62187.svg)
 
@@ -413,61 +403,57 @@ programmer, which nothing here does. Swapped pins are marked ⇄ below.
 
 ![U2 ball map](hardware/img/u2_cy62187.svg)
 
-*U2 in its own top view: the same ball names, with the swapped address and data nets.*
-
-![U1/U2 stacking](hardware/img/stacking.svg)
-
-*How U2 sits under U1, and the 32 stacked ball pairs that share one via.*
+*U2 in its own top view: the same nets as U1, except CE2 (S_CE2_1).*
 
 | Ball | Name | U1 net (front) | U2 net (back) | Function |
 |---|---|---|---|---|
 | A1 | nBLE | S_nBLE | S_nBLE | low-byte enable IO0-IO7, active low (U6); 47k pull-up to VSRAM |
 | A2 | nOE | S_nOE | S_nOE | output enable, active low: the cart /OE via U4 |
-| A3 | A0 | SA0 | SA9 ⇄ | word address (cart CA lines via U3/U4) |
-| A4 | A1 | SA1 | SA10 ⇄ | word address (cart CA lines via U3/U4) |
-| A5 | A2 | SA2 | SA11 ⇄ | word address (cart CA lines via U3/U4) |
+| A3 | A0 | SA0 | SA0 | word address (cart CA lines via U3/U4) |
+| A4 | A1 | SA1 | SA1 | word address (cart CA lines via U3/U4) |
+| A5 | A2 | SA2 | SA2 | word address (cart CA lines via U3/U4) |
 | A6 | CE2 | S_CE2_0 | S_CE2_1 | chip enable 2, active high: picks this chip (GreenPAK PCS via U4); 100k pull-down |
-| B1 | IO8 | SD8 | SD15 ⇄ | high byte data (via U5) |
+| B1 | IO8 | SD8 | SD8 | high byte data (via U5) |
 | B2 | nBHE | S_nBHE | S_nBHE | high-byte enable IO8-IO15, active low (U6); 47k pull-up to VSRAM |
-| B3 | A3 | SA3 | SA12 ⇄ | word address (cart CA lines via U3/U4) |
-| B4 | A4 | SA4 | SA13 ⇄ | word address (cart CA lines via U3/U4) |
+| B3 | A3 | SA3 | SA3 | word address (cart CA lines via U3/U4) |
+| B4 | A4 | SA4 | SA4 | word address (cart CA lines via U3/U4) |
 | B5 | nCE1 | S_nCE1 | S_nCE1 | chip enable 1, active low: the cart /CE after the TPS3613 gate (both chips) |
-| B6 | IO0 | SD0 | SD7 ⇄ | low byte data (via U5) |
-| C1 | IO9 | SD9 | SD14 ⇄ | high byte data (via U5) |
-| C2 | IO10 | SD10 | SD13 ⇄ | high byte data (via U5) |
-| C3 | A5 | SA5 | SA14 ⇄ | word address (cart CA lines via U3/U4) |
-| C4 | A6 | SA6 | SA15 ⇄ | word address (cart CA lines via U3/U4) |
-| C5 | IO1 | SD1 | SD5 ⇄ | low byte data (via U5) |
-| C6 | IO2 | SD2 | SD6 ⇄ | low byte data (via U5) |
+| B6 | IO0 | SD0 | SD0 | low byte data (via U5) |
+| C1 | IO9 | SD9 | SD9 | high byte data (via U5) |
+| C2 | IO10 | SD10 | SD10 | high byte data (via U5) |
+| C3 | A5 | SA5 | SA5 | word address (cart CA lines via U3/U4) |
+| C4 | A6 | SA6 | SA6 | word address (cart CA lines via U3/U4) |
+| C5 | IO1 | SD1 | SD1 | low byte data (via U5) |
+| C6 | IO2 | SD2 | SD2 | low byte data (via U5) |
 | D1 | VSS | GND | GND | ground |
-| D2 | IO11 | SD11 | SD12 ⇄ | high byte data (via U5) |
+| D2 | IO11 | SD11 | SD11 | high byte data (via U5) |
 | D3 | A17 | SA17 | SA17 | word address (cart CA lines via U3/U4) |
-| D4 | A7 | SA7 | SA16 ⇄ | word address (cart CA lines via U3/U4) |
-| D5 | IO3 | SD3 | SD4 ⇄ | low byte data (via U5) |
+| D4 | A7 | SA7 | SA7 | word address (cart CA lines via U3/U4) |
+| D5 | IO3 | SD3 | SD3 | low byte data (via U5) |
 | D6 | VCC | VSRAM | VSRAM | VSRAM (battery-backed supply from U8 VOUT) |
 | E1 | VCC | VSRAM | VSRAM | VSRAM (battery-backed supply from U8 VOUT) |
-| E2 | IO12 | SD12 | SD11 ⇄ | high byte data (via U5) |
+| E2 | IO12 | SD12 | SD12 | high byte data (via U5) |
 | E3 | A21 | SA21 | SA21 | page bit 21 of the 2 MB page inside this chip (GreenPAK PG21 via U4); 100k pull-down for standby |
-| E4 | A16 | SA16 | SA7 ⇄ | word address (cart CA lines via U3/U4) |
-| E5 | IO4 | SD4 | SD3 ⇄ | low byte data (via U5) |
+| E4 | A16 | SA16 | SA16 | word address (cart CA lines via U3/U4) |
+| E5 | IO4 | SD4 | SD4 | low byte data (via U5) |
 | E6 | VSS | GND | GND | ground |
-| F1 | IO14 | SD14 | SD9 ⇄ | high byte data (via U5) |
-| F2 | IO13 | SD13 | SD10 ⇄ | high byte data (via U5) |
-| F3 | A14 | SA14 | SA5 ⇄ | word address (cart CA lines via U3/U4) |
-| F4 | A15 | SA15 | SA6 ⇄ | word address (cart CA lines via U3/U4) |
-| F5 | IO5 | SD5 | SD1 ⇄ | low byte data (via U5) |
-| F6 | IO6 | SD6 | SD2 ⇄ | low byte data (via U5) |
-| G1 | IO15 | SD15 | SD8 ⇄ | high byte data (via U5) |
+| F1 | IO14 | SD14 | SD14 | high byte data (via U5) |
+| F2 | IO13 | SD13 | SD13 | high byte data (via U5) |
+| F3 | A14 | SA14 | SA14 | word address (cart CA lines via U3/U4) |
+| F4 | A15 | SA15 | SA15 | word address (cart CA lines via U3/U4) |
+| F5 | IO5 | SD5 | SD5 | low byte data (via U5) |
+| F6 | IO6 | SD6 | SD6 | low byte data (via U5) |
+| G1 | IO15 | SD15 | SD15 | high byte data (via U5) |
 | G2 | A19 | SA19 | SA19 | word address (cart CA lines via U3/U4) |
-| G3 | A12 | SA12 | SA3 ⇄ | word address (cart CA lines via U3/U4) |
-| G4 | A13 | SA13 | SA4 ⇄ | word address (cart CA lines via U3/U4) |
+| G3 | A12 | SA12 | SA12 | word address (cart CA lines via U3/U4) |
+| G4 | A13 | SA13 | SA13 | word address (cart CA lines via U3/U4) |
 | G5 | nWE | S_nWE | S_nWE | write enable, active low: (/LWR AND /UWR) OR /CAS2 (U6 + U11): only while /CAS2 is low |
-| G6 | IO7 | SD7 | SD0 ⇄ | low byte data (via U5) |
+| G6 | IO7 | SD7 | SD7 | low byte data (via U5) |
 | H1 | A18 | SA18 | SA18 | word address (cart CA lines via U3/U4) |
 | H2 | A8 | SA8 | SA8 | word address (cart CA lines via U3/U4) |
-| H3 | A9 | SA9 | SA0 ⇄ | word address (cart CA lines via U3/U4) |
-| H4 | A10 | SA10 | SA1 ⇄ | word address (cart CA lines via U3/U4) |
-| H5 | A11 | SA11 | SA2 ⇄ | word address (cart CA lines via U3/U4) |
+| H3 | A9 | SA9 | SA9 | word address (cart CA lines via U3/U4) |
+| H4 | A10 | SA10 | SA10 | word address (cart CA lines via U3/U4) |
+| H5 | A11 | SA11 | SA11 | word address (cart CA lines via U3/U4) |
 | H6 | A20 | SA20 | SA20 | page bit 20 of the 2 MB page inside this chip (GreenPAK PG20 via U4); 100k pull-down for standby |
 
 Power: VCC on D6 and E1 (VSRAM), VSS on D1 and E6 (GND), on both chips. Decoupling: C1-C4 100 nF
@@ -495,28 +481,28 @@ and C25 10 µF on VSRAM, next to the BGA escape on the back.
 | Pin | Name | Net | Function on this board |
 |---|---|---|---|
 | 1 | 1OE | GND | output enable, tied low: always driving |
-| 2 | 1Y1 | SA0 | output to SRAM A0 (both chips; on U2 through the pin swap) |
-| 3 | 1Y2 | SA1 | output to SRAM A1 (both chips; on U2 through the pin swap) |
+| 2 | 1Y1 | SA0 | output to SRAM A0 (both chips) |
+| 3 | 1Y2 | SA1 | output to SRAM A1 (both chips) |
 | 4 | GND | GND | ground |
-| 5 | 1Y3 | SA2 | output to SRAM A2 (both chips; on U2 through the pin swap) |
-| 6 | 1Y4 | SA3 | output to SRAM A3 (both chips; on U2 through the pin swap) |
+| 5 | 1Y3 | SA2 | output to SRAM A2 (both chips) |
+| 6 | 1Y4 | SA3 | output to SRAM A3 (both chips) |
 | 7 | VCC | +3V3 | +3.3 V |
-| 8 | 2Y1 | SA4 | output to SRAM A4 (both chips; on U2 through the pin swap) |
-| 9 | 2Y2 | SA5 | output to SRAM A5 (both chips; on U2 through the pin swap) |
+| 8 | 2Y1 | SA4 | output to SRAM A4 (both chips) |
+| 9 | 2Y2 | SA5 | output to SRAM A5 (both chips) |
 | 10 | GND | GND | ground |
-| 11 | 2Y3 | SA6 | output to SRAM A6 (both chips; on U2 through the pin swap) |
-| 12 | 2Y4 | SA7 | output to SRAM A7 (both chips; on U2 through the pin swap) |
-| 13 | 3Y1 | SA8 | output to SRAM A8 (both chips; on U2 through the pin swap) |
-| 14 | 3Y2 | SA9 | output to SRAM A9 (both chips; on U2 through the pin swap) |
+| 11 | 2Y3 | SA6 | output to SRAM A6 (both chips) |
+| 12 | 2Y4 | SA7 | output to SRAM A7 (both chips) |
+| 13 | 3Y1 | SA8 | output to SRAM A8 (both chips) |
+| 14 | 3Y2 | SA9 | output to SRAM A9 (both chips) |
 | 15 | GND | GND | ground |
-| 16 | 3Y3 | SA10 | output to SRAM A10 (both chips; on U2 through the pin swap) |
-| 17 | 3Y4 | SA11 | output to SRAM A11 (both chips; on U2 through the pin swap) |
+| 16 | 3Y3 | SA10 | output to SRAM A10 (both chips) |
+| 17 | 3Y4 | SA11 | output to SRAM A11 (both chips) |
 | 18 | VCC | +3V3 | +3.3 V |
-| 19 | 4Y1 | SA12 | output to SRAM A12 (both chips; on U2 through the pin swap) |
-| 20 | 4Y2 | SA13 | output to SRAM A13 (both chips; on U2 through the pin swap) |
+| 19 | 4Y1 | SA12 | output to SRAM A12 (both chips) |
+| 20 | 4Y2 | SA13 | output to SRAM A13 (both chips) |
 | 21 | GND | GND | ground |
-| 22 | 4Y3 | SA14 | output to SRAM A14 (both chips; on U2 through the pin swap) |
-| 23 | 4Y4 | SA15 | output to SRAM A15 (both chips; on U2 through the pin swap) |
+| 22 | 4Y3 | SA14 | output to SRAM A14 (both chips) |
+| 23 | 4Y4 | SA15 | output to SRAM A15 (both chips) |
 | 24 | 4OE | GND | output enable, tied low: always driving |
 | 25 | 3OE | GND | output enable, tied low: always driving |
 | 26 | 4A4 | CA16 | input from the cart edge (CA16 = 68000 A16) |
@@ -1038,12 +1024,15 @@ Short version; the full details are in [`docs/DESIGN.md`](docs/DESIGN.md) under 
   | Copper to edge | ≥ 0.5 mm |
 
   The fingers have no vias below y = 177.6 mm and no tracks between them. There is no top-side
-  copper under the coin cell.
+  copper under the coin cell. Tented vias are allowed there: U2's sit under the holder's plastic
+  body (the Keystone 1058 has both contacts on the holder).
 - **BGA escape:**
   - Generated by `tools/autoroute.py`, not the autorouter.
-  - The outer two ball rings fan out at 45 degrees on F.Cu (U1) and B.Cu (U2) in identical patterns.
-    A shared net ends in a via that joins both chips.
-  - The 8 inner balls and the two VSRAM pairs go to vias at diagonal gaps and leave on In2.Cu.
+  - U1: the outer two ball rings fan out at 45 degrees on F.Cu and end in vias (U5's pads wall
+    U1 in on the right).
+  - U2: the outer two rings get a short straight escape on B.Cu; the router takes it from there.
+  - On both: the 8 inner balls and the VSRAM balls go to vias at diagonal gaps and leave on
+    In2.Cu; the two GND balls (D1, E6) get a via just outside the array, between rows D and E.
   - The vias in the ball field are 0.5 mm, 0.13 mm from the balls; the two VSRAM vias are 0.45 mm.
 - **Routing:**
   - Freerouting 1.9.0 did the rest. The run is kept in `hardware/routing/` so the board can be
@@ -1069,8 +1058,9 @@ Short version; the full details are in [`docs/DESIGN.md`](docs/DESIGN.md) under 
    and JLCPCB use different zero rotations for some packages.
 6. U1/U2 (CY62187EV30LL-55BAXI) and BT1 (Keystone 1058) may not be stocked by the assembler:
    supply them or fit them yourself. U7 must be programmed, either before assembly or through J2.
-7. Both sides carry a BGA, so one goes through the second reflow upside down. Mention it, and ask
-   for X-ray inspection of both.
+7. Both sides carry a BGA, so one goes through the second reflow upside down. The two don't
+   overlap (U2 is under the battery, 23 mm from U1), so X-ray can check each one on its own; ask
+   for it on both.
 8. The fingers stop 0.5 mm short of the board edge (as v01), so "hard gold fingers" with a
    chamfer isn't an option without changing the layout. ENIG is fine.
 
@@ -1142,7 +1132,7 @@ Two ways to deal with it:
 (R6-R12) are on the back even without U2. A board that can be assembled on one side only would mean
 moving those parts to the front and re-routing. That's possible, but it's a new layout revision.
 
-**Other chips:** the footprint and the pin swap are made for the CY62187EV30's FBGA-48 ball map. A
+**Other chips:** the footprint is made for the CY62187EV30's FBGA-48 ball map. A
 smaller part from the same family (the 16 Mbit CY62167E, TSOP-48 on v01) won't fit this footprint.
 The 4 MB v01 board is the one for that chip.
 

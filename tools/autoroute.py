@@ -144,6 +144,12 @@ def bga_fanout(comps):
     C = {c['ref']: c for c in comps}
     if 'U1' not in C or 'U2' not in C:
         return [], [], set()
+    if abs(C['U1']['X'] - C['U2']['X']) > 0.01 or abs(C['U1']['Y'] - C['U2']['Y']) > 0.01:
+        stubs, vias, done = [], [], set()
+        for ref, layer, full in (('U1', 'F.Cu', True), ('U2', 'B.Cu', False)):
+            s2, v2, d2 = bga_fanout_single(C[ref], layer, full)
+            stubs += s2; vias += v2; done |= d2
+        return stubs, vias, done
     X, Y = C['U1']['X'], C['U1']['Y']
     top = {(round(p['x'] - X, 3), round(p['y'] - Y, 3)): p for p in C['U1']['pads']}
     bot = {(round(p['x'] - X, 3), round(p['y'] - Y, 3)): p for p in C['U2']['pads']}
@@ -212,6 +218,70 @@ def bga_fanout(comps):
             via(net, ex, ey)
     return stubs, vias, done
 
+def bga_fanout_single(cp, layer, full):
+    """One BGA on its own (rev 0.5: U2 sits under the coin cell, apart from U1). The 8 inner balls get
+    a via at a diagonal gap, the VSRAM balls a 0.45 mm via between rows D and E beside columns 1 and 6,
+    the two GND balls (D1/E6 or their mirror images) a via just outside column 1 or 6 between rows D
+    and E. The outer two rings get the escape of bga_escape_paths(): with full=True the whole fan with
+    a via at every end (U1: U5's pads wall it in on the right, so its nets change layer at the fan
+    ends); with full=False only the first straight piece out of the array, and the router takes it
+    from there (U2: nothing but the battery above it)."""
+    X, Y = cp['X'], cp['Y']
+    pads = {(round(p['x'] - X, 3), round(p['y'] - Y, 3)): p for p in cp['pads']}
+    xs = lambda c: (c - 3.5) * P
+    ys = lambda r: ('ABCDEFGH'.index(r) - 3.5) * P
+    ball = lambda r, c: pads[(round(xs(c), 3), round(ys(r), 3))]
+    W = 0.15
+    stubs, vias, done = [], [], set()
+    def poly(net, pts):
+        for a, b in zip(pts, pts[1:]):
+            stubs.append((net, layer, (X + a[0], Y + a[1]), (X + b[0], Y + b[1]), W))
+    site = {('C', 3): (-0.5, -0.5), ('F', 3): (-0.5, 0.5), ('C', 4): (0.5, -0.5), ('F', 4): (0.5, 0.5),
+            ('D', 4): (0.5, -0.5), ('E', 4): (0.5, 0.5), ('D', 3): (-0.5, 0.5), ('E', 3): (0.5, -0.5)}
+    balls, at = {}, {}
+    for (r, c) in site:
+        balls.setdefault(ball(r, c)['net'], []).append((xs(c), ys(r)))
+    for (r, c), (sx, sy) in site.items():
+        p = ball(r, c)
+        net = p['net']
+        if net not in at:
+            for ox, oy in [(sx, sy)] + [(a, b) for a in (-0.5, 0.5) for b in (-0.5, 0.5) if (a, b) != (sx, sy)]:
+                v = (xs(c) + ox * P, ys(r) + oy * P)
+                if all(math.hypot(v[0] - u[0], v[1] - u[1]) > 0.7 for u in at.values()) and \
+                        all(math.hypot(v[0] - q[0], v[1] - q[1]) < 0.6 for q in balls[net]):
+                    break
+            else:
+                raise SystemExit(f'bga_fanout_single: no free gap next to {cp["ref"]} {r}{c}')
+            at[net] = v
+            vias.append((net, X + v[0], Y + v[1]))
+        vx, vy = at[net]
+        poly(net, [(xs(c), ys(r)), (vx, vy)])
+        done.add((cp['ref'], p['num']))
+    for c, sgn in ((1, -1), (6, 1)):
+        for r in 'DE':
+            p = ball(r, c)
+            if p['net'] == 'VSRAM':
+                poly('VSRAM', [(xs(c), ys(r)), (1.5 * sgn, 0.0)])
+            elif p['net'] == 'GND':
+                poly('GND', [(xs(c), ys(r)), (2.25 * sgn, 0.0)])
+            else:
+                continue
+            done.add((cp['ref'], p['num']))
+        vias.append(('VSRAM', X + 1.5 * sgn, Y))
+        SMALL_VIAS.add((round(X + 1.5 * sgn, 4), round(Y, 4)))
+        vias.append(('GND', X + 2.25 * sgn, Y))
+    for (r, c), pts in bga_escape_paths().items():
+        p = ball(r, c)
+        if (cp['ref'], p['num']) in done:
+            continue
+        if p['net'] in PLANES:
+            raise SystemExit(f'bga_fanout_single: {cp["ref"]} {r}{c} is {p["net"]} in the outer rings')
+        poly(p['net'], pts if full else pts[:-2])
+        if full:
+            vias.append((p['net'], X + pts[-1][0], Y + pts[-1][1]))
+        done.add((cp['ref'], p['num']))
+    return stubs, vias, done
+
 def fanout(comps):
     """BGA inner-ball vias (bga_fanout), then one stub + via per SMD pad of a plane net;
     returns [(net, layer, (x1, y1), (x2, y2))] and [(net, x, y)]"""
@@ -223,7 +293,7 @@ def fanout(comps):
         for hx, hy in HOLES:
             if math.hypot(x - hx, y - hy) < 4.25 + r:
                 return False
-        if 'F.Cu' in layers and math.hypot(x - BT[0], y - BT[1]) < 10.5 + r:
+        if layers == ['F.Cu'] and math.hypot(x - BT[0], y - BT[1]) < 10.5 + r:   # top tracks only: tented vias may sit under the cell (rev 0.5)
             return False
         for c, p in pads:
             if p['net'] == net or not set(layers) & set(p['layers']):
@@ -435,7 +505,7 @@ def write_dsn(comps, path, stubs, fvias, routed=None):
         o.append(f'(via_keepout "" (circle signal 8500 {um(hx)} {-um(hy)}))')
     ring = ' '.join(f'{um(BT[0] + 10.5 * math.cos(math.radians(a)))} {-um(BT[1] + 10.5 * math.sin(math.radians(a)))}' for a in range(0, 361, 15))
     o.append(f'(keepout "coin" (polygon F.Cu 0 {ring}))')
-    o.append(f'(via_keepout "coin" (polygon F.Cu 0 {ring}))')
+    # (rev 0.5: vias are allowed under the cell, tented, for U2 on the back; top-side tracks are not)
     o.append('(via "Via[0-3]_500:200_um" "Via[0-3]_600:300_um")')
     o.append('(rule (width 150) (clearance 100) (clearance 100 (type smd_smd)))')
     o.append(')')
