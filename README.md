@@ -10,7 +10,7 @@ wired that way. Every pin table below is generated from `tools/design.py`, the s
 and board are generated from, so the tables match `16mb_cd32x.kicad_sch` and `16mb_cd32x.kicad_pcb`.
 Design history and review notes are in [`docs/DESIGN.md`](docs/DESIGN.md).
 
-> **Status:** rev 0.4 (U11: every write needs /CAS2, as on MD-32X-RAM-Cart-32Bit). Re-routing after the third review (board file unrouted until then). Not built, not tested.
+> **Status:** rev 0.4 (U11: every write needs /CAS2, as on MD-32X-RAM-Cart-32Bit). Fully routed (1915 track segments, 277 vias; connectivity and DRC clean in the repo's own checks; fill the zones in KiCad before plotting). Not built, not tested.
 > The diagrams are drawn by `tools/gen_hw_diagrams.py`, the pin tables by `tools/gen_hw_readme.py`.
 > Both take their data from `tools/design.py`. The pinouts follow the manufacturers' top views. Numbers marked *estimate* are
 > reasoned, not measured.
@@ -878,7 +878,7 @@ SA0-SA21. /CAS2 isn't shown in the table above: it's low in every cart row and h
 
 | Rail | Source | Feeds | Notes |
 |---|---|---|---|
-| +5V | Fingers A02, A31 | U9 IN/EN, U7 VDD/VDD2, R1 (/CART), R2 (SENSE), R4/R5 (I2C), J2.1 | Each finger: 1 mm strap and two vias; C23 10 µF bulk |
+| +5V | Fingers A02, A31 | U9 IN/EN, U7 VDD/VDD2, R1 (/CART), R2 (SENSE), R4/R5 (I2C), J2.1 | Each finger: 1 mm strap to a via and a 0.3 mm In2.Cu track; C23 10 µF bulk |
 | +3V3 | U9 OUT | U3, U4, U5 (4 VCC pins each), U6, U10, U11, U8 VDD | 0.3 mm tracks plus a fill on In2.Cu |
 | VSRAM | U8 VOUT | U1, U2 VCC (D6, E1); pull-ups R10-R12 | 3.3 V on console power, the cell's voltage off it |
 | VBAT | BT1 + | U8 VBAT | CR2032, nominally 3.0 V |

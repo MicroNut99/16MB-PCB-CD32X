@@ -265,9 +265,13 @@ def fanout(comps):
                 pts = None
                 print(f'  fanout: no room for the strap vias of {c["ref"]}.{p["num"]} ({p["net"]})')
             if pts:
+                # beside the board edge (A32) the outer via comes in, so the 1 mm strap's round end
+                # stays 0.5 mm from the edge
+                pts = [(min(max(vx, OUTLINE[0] + 1.01), OUTLINE[2] - 1.01), vy) for vx, vy in pts]
                 xs = [p['x']] + [vx for vx, _ in pts]
+                lo, hi = min(xs), max(xs)
                 stubs.append((p['net'], layer, (p['x'], p['y']), (p['x'], top), 1.0))
-                stubs.append((p['net'], layer, (min(xs), top), (max(xs), top), 1.0))
+                stubs.append((p['net'], layer, (lo, top), (hi, top), 1.0))
                 for vx, vy in pts:
                     vias.append((p['net'], vx, vy))
                 continue
