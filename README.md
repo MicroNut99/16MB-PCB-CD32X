@@ -16,7 +16,7 @@ CERN OHL v1.2 (see `LICENSE-CERN-OHL-1.2.txt`).
 | `hardware/16MB_CD32X.kicad_sym` | project symbols |
 | `hardware/16MB_CD32X.pretty/` | CY62187 48-ball FBGA footprint (0.75 mm pitch) |
 | `hardware/MegaDriveCart.pretty/` | MiGeRA's cart-edge footprints from v01 |
-| `hardware/README.md` | **hardware reference**: every chip and pin, control lines, power, the battery circuit, timing, the GreenPAK mapper spec (16 MB and 8 MB builds), using one 8 MB chip |
+| `hardware/README.md` | **hardware reference** (with pinout and circuit diagrams in `hardware/img/`, drawn by `tools/gen_hw_diagrams.py`): every chip and pin, control lines, power, the battery circuit, timing, the GreenPAK mapper spec (16 MB and 8 MB builds), using one 8 MB chip |
 | `docs/DESIGN.md` | how it works: memory map, mapper registers, GreenPAK logic, battery backup, open items |
 | `docs/NETLIST.md` | every net and its pins, for checking against the datasheets |
 | `BOM.csv` | parts list |

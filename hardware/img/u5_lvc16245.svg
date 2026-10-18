@@ -1,0 +1,216 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="744" viewBox="0 0 760 744"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#424a53"/></marker></defs><rect width="100%" height="100%" fill="#ffffff"/><text x="20.0" y="28.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="17" text-anchor="start" fill="#1f2328" font-weight="bold" xml:space="preserve">U5 · TI SN74LVC16245A 16-bit bus transceiver</text>
+<text x="20.0" y="48.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" text-anchor="start" fill="#57606a" font-weight="normal" xml:space="preserve">TSSOP-48 (DGG) · top view · pinout per TI datasheet</text>
+<rect x="126.5" y="92.0" width="240.4" height="544.0" rx="6" fill="#f6f8fa" stroke="#424a53" stroke-width="2"/>
+<circle cx="138.5" cy="104.0" r="4.0" fill="#424a53" stroke="#424a53" stroke-width="1.5"/>
+<text x="246.7" y="368.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="15" text-anchor="middle" fill="#1f2328" font-weight="bold" xml:space="preserve">U5</text>
+<text x="246.7" y="386.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">SN74LVC16245ADGGR</text>
+<text x="45.2" y="80.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" text-anchor="middle" fill="#1f2328" font-weight="bold" xml:space="preserve">U5</text>
+<text x="448.1" y="80.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" text-anchor="middle" fill="#1f2328" font-weight="bold" xml:space="preserve">U5</text>
+<line x1="100.5" y1="111.0" x2="126.5" y2="111.0" stroke="#424a53" stroke-width="2"/>
+<text x="96.5" y="115.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="end" fill="#57606a" font-weight="normal" xml:space="preserve">1</text>
+<text x="134.5" y="115.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#1f2328" font-weight="bold" xml:space="preserve">1DIR</text>
+<text x="62.5" y="115.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#bf5700" font-weight="normal" xml:space="preserve">nOE</text>
+<line x1="100.5" y1="133.0" x2="126.5" y2="133.0" stroke="#424a53" stroke-width="2"/>
+<text x="96.5" y="137.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="end" fill="#57606a" font-weight="normal" xml:space="preserve">2</text>
+<text x="134.5" y="137.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#1f2328" font-weight="bold" xml:space="preserve">1B1</text>
+<text x="62.5" y="137.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#1a7f37" font-weight="normal" xml:space="preserve">SD0</text>
+<line x1="100.5" y1="155.0" x2="126.5" y2="155.0" stroke="#424a53" stroke-width="2"/>
+<text x="96.5" y="159.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="end" fill="#57606a" font-weight="normal" xml:space="preserve">3</text>
+<text x="134.5" y="159.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#1f2328" font-weight="bold" xml:space="preserve">1B2</text>
+<text x="62.5" y="159.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#1a7f37" font-weight="normal" xml:space="preserve">SD1</text>
+<line x1="100.5" y1="177.0" x2="126.5" y2="177.0" stroke="#424a53" stroke-width="2"/>
+<text x="96.5" y="181.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="end" fill="#57606a" font-weight="normal" xml:space="preserve">4</text>
+<text x="134.5" y="181.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#1f2328" font-weight="bold" xml:space="preserve">GND</text>
+<text x="62.5" y="181.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#57606a" font-weight="normal" xml:space="preserve">GND</text>
+<line x1="100.5" y1="199.0" x2="126.5" y2="199.0" stroke="#424a53" stroke-width="2"/>
+<text x="96.5" y="203.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="end" fill="#57606a" font-weight="normal" xml:space="preserve">5</text>
+<text x="134.5" y="203.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#1f2328" font-weight="bold" xml:space="preserve">1B3</text>
+<text x="62.5" y="203.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#1a7f37" font-weight="normal" xml:space="preserve">SD2</text>
+<line x1="100.5" y1="221.0" x2="126.5" y2="221.0" stroke="#424a53" stroke-width="2"/>
+<text x="96.5" y="225.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="end" fill="#57606a" font-weight="normal" xml:space="preserve">6</text>
+<text x="134.5" y="225.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#1f2328" font-weight="bold" xml:space="preserve">1B4</text>
+<text x="62.5" y="225.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#1a7f37" font-weight="normal" xml:space="preserve">SD3</text>
+<line x1="100.5" y1="243.0" x2="126.5" y2="243.0" stroke="#424a53" stroke-width="2"/>
+<text x="96.5" y="247.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="end" fill="#57606a" font-weight="normal" xml:space="preserve">7</text>
+<text x="134.5" y="247.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#1f2328" font-weight="bold" xml:space="preserve">VCC</text>
+<text x="62.5" y="247.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#cf222e" font-weight="normal" xml:space="preserve">+3V3</text>
+<line x1="100.5" y1="265.0" x2="126.5" y2="265.0" stroke="#424a53" stroke-width="2"/>
+<text x="96.5" y="269.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="end" fill="#57606a" font-weight="normal" xml:space="preserve">8</text>
+<text x="134.5" y="269.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#1f2328" font-weight="bold" xml:space="preserve">1B5</text>
+<text x="62.5" y="269.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#1a7f37" font-weight="normal" xml:space="preserve">SD4</text>
+<line x1="100.5" y1="287.0" x2="126.5" y2="287.0" stroke="#424a53" stroke-width="2"/>
+<text x="96.5" y="291.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="end" fill="#57606a" font-weight="normal" xml:space="preserve">9</text>
+<text x="134.5" y="291.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#1f2328" font-weight="bold" xml:space="preserve">1B6</text>
+<text x="62.5" y="291.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#1a7f37" font-weight="normal" xml:space="preserve">SD5</text>
+<line x1="100.5" y1="309.0" x2="126.5" y2="309.0" stroke="#424a53" stroke-width="2"/>
+<text x="96.5" y="313.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="end" fill="#57606a" font-weight="normal" xml:space="preserve">10</text>
+<text x="134.5" y="313.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#1f2328" font-weight="bold" xml:space="preserve">GND</text>
+<text x="62.5" y="313.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#57606a" font-weight="normal" xml:space="preserve">GND</text>
+<line x1="100.5" y1="331.0" x2="126.5" y2="331.0" stroke="#424a53" stroke-width="2"/>
+<text x="96.5" y="335.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="end" fill="#57606a" font-weight="normal" xml:space="preserve">11</text>
+<text x="134.5" y="335.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#1f2328" font-weight="bold" xml:space="preserve">1B7</text>
+<text x="62.5" y="335.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#1a7f37" font-weight="normal" xml:space="preserve">SD6</text>
+<line x1="100.5" y1="353.0" x2="126.5" y2="353.0" stroke="#424a53" stroke-width="2"/>
+<text x="96.5" y="357.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="end" fill="#57606a" font-weight="normal" xml:space="preserve">12</text>
+<text x="134.5" y="357.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#1f2328" font-weight="bold" xml:space="preserve">1B8</text>
+<text x="62.5" y="357.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#1a7f37" font-weight="normal" xml:space="preserve">SD7</text>
+<line x1="100.5" y1="375.0" x2="126.5" y2="375.0" stroke="#424a53" stroke-width="2"/>
+<text x="96.5" y="379.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="end" fill="#57606a" font-weight="normal" xml:space="preserve">13</text>
+<text x="134.5" y="379.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#1f2328" font-weight="bold" xml:space="preserve">2B1</text>
+<text x="62.5" y="379.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#1a7f37" font-weight="normal" xml:space="preserve">SD8</text>
+<line x1="100.5" y1="397.0" x2="126.5" y2="397.0" stroke="#424a53" stroke-width="2"/>
+<text x="96.5" y="401.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="end" fill="#57606a" font-weight="normal" xml:space="preserve">14</text>
+<text x="134.5" y="401.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#1f2328" font-weight="bold" xml:space="preserve">2B2</text>
+<text x="62.5" y="401.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#1a7f37" font-weight="normal" xml:space="preserve">SD9</text>
+<line x1="100.5" y1="419.0" x2="126.5" y2="419.0" stroke="#424a53" stroke-width="2"/>
+<text x="96.5" y="423.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="end" fill="#57606a" font-weight="normal" xml:space="preserve">15</text>
+<text x="134.5" y="423.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#1f2328" font-weight="bold" xml:space="preserve">GND</text>
+<text x="62.5" y="423.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#57606a" font-weight="normal" xml:space="preserve">GND</text>
+<line x1="100.5" y1="441.0" x2="126.5" y2="441.0" stroke="#424a53" stroke-width="2"/>
+<text x="96.5" y="445.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="end" fill="#57606a" font-weight="normal" xml:space="preserve">16</text>
+<text x="134.5" y="445.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#1f2328" font-weight="bold" xml:space="preserve">2B3</text>
+<text x="62.5" y="445.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#1a7f37" font-weight="normal" xml:space="preserve">SD10</text>
+<line x1="100.5" y1="463.0" x2="126.5" y2="463.0" stroke="#424a53" stroke-width="2"/>
+<text x="96.5" y="467.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="end" fill="#57606a" font-weight="normal" xml:space="preserve">17</text>
+<text x="134.5" y="467.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#1f2328" font-weight="bold" xml:space="preserve">2B4</text>
+<text x="62.5" y="467.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#1a7f37" font-weight="normal" xml:space="preserve">SD11</text>
+<line x1="100.5" y1="485.0" x2="126.5" y2="485.0" stroke="#424a53" stroke-width="2"/>
+<text x="96.5" y="489.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="end" fill="#57606a" font-weight="normal" xml:space="preserve">18</text>
+<text x="134.5" y="489.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#1f2328" font-weight="bold" xml:space="preserve">VCC</text>
+<text x="62.5" y="489.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#cf222e" font-weight="normal" xml:space="preserve">+3V3</text>
+<line x1="100.5" y1="507.0" x2="126.5" y2="507.0" stroke="#424a53" stroke-width="2"/>
+<text x="96.5" y="511.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="end" fill="#57606a" font-weight="normal" xml:space="preserve">19</text>
+<text x="134.5" y="511.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#1f2328" font-weight="bold" xml:space="preserve">2B5</text>
+<text x="62.5" y="511.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#1a7f37" font-weight="normal" xml:space="preserve">SD12</text>
+<line x1="100.5" y1="529.0" x2="126.5" y2="529.0" stroke="#424a53" stroke-width="2"/>
+<text x="96.5" y="533.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="end" fill="#57606a" font-weight="normal" xml:space="preserve">20</text>
+<text x="134.5" y="533.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#1f2328" font-weight="bold" xml:space="preserve">2B6</text>
+<text x="62.5" y="533.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#1a7f37" font-weight="normal" xml:space="preserve">SD13</text>
+<line x1="100.5" y1="551.0" x2="126.5" y2="551.0" stroke="#424a53" stroke-width="2"/>
+<text x="96.5" y="555.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="end" fill="#57606a" font-weight="normal" xml:space="preserve">21</text>
+<text x="134.5" y="555.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#1f2328" font-weight="bold" xml:space="preserve">GND</text>
+<text x="62.5" y="555.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#57606a" font-weight="normal" xml:space="preserve">GND</text>
+<line x1="100.5" y1="573.0" x2="126.5" y2="573.0" stroke="#424a53" stroke-width="2"/>
+<text x="96.5" y="577.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="end" fill="#57606a" font-weight="normal" xml:space="preserve">22</text>
+<text x="134.5" y="577.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#1f2328" font-weight="bold" xml:space="preserve">2B7</text>
+<text x="62.5" y="577.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#1a7f37" font-weight="normal" xml:space="preserve">SD14</text>
+<line x1="100.5" y1="595.0" x2="126.5" y2="595.0" stroke="#424a53" stroke-width="2"/>
+<text x="96.5" y="599.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="end" fill="#57606a" font-weight="normal" xml:space="preserve">23</text>
+<text x="134.5" y="599.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#1f2328" font-weight="bold" xml:space="preserve">2B8</text>
+<text x="62.5" y="599.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#1a7f37" font-weight="normal" xml:space="preserve">SD15</text>
+<line x1="100.5" y1="617.0" x2="126.5" y2="617.0" stroke="#424a53" stroke-width="2"/>
+<text x="96.5" y="621.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="end" fill="#57606a" font-weight="normal" xml:space="preserve">24</text>
+<text x="134.5" y="621.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#1f2328" font-weight="bold" xml:space="preserve">2DIR</text>
+<text x="62.5" y="621.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#bf5700" font-weight="normal" xml:space="preserve">nOE</text>
+<line x1="366.9" y1="111.0" x2="392.9" y2="111.0" stroke="#424a53" stroke-width="2"/>
+<text x="396.9" y="115.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#57606a" font-weight="normal" xml:space="preserve">48</text>
+<text x="358.9" y="115.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#1f2328" font-weight="bold" xml:space="preserve">1OE</text>
+<text x="430.9" y="115.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#bf5700" font-weight="normal" xml:space="preserve">nXCVR</text>
+<line x1="366.9" y1="133.0" x2="392.9" y2="133.0" stroke="#424a53" stroke-width="2"/>
+<text x="396.9" y="137.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#57606a" font-weight="normal" xml:space="preserve">47</text>
+<text x="358.9" y="137.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#1f2328" font-weight="bold" xml:space="preserve">1A1</text>
+<text x="430.9" y="137.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#1a7f37" font-weight="normal" xml:space="preserve">CD0</text>
+<line x1="366.9" y1="155.0" x2="392.9" y2="155.0" stroke="#424a53" stroke-width="2"/>
+<text x="396.9" y="159.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#57606a" font-weight="normal" xml:space="preserve">46</text>
+<text x="358.9" y="159.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#1f2328" font-weight="bold" xml:space="preserve">1A2</text>
+<text x="430.9" y="159.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#1a7f37" font-weight="normal" xml:space="preserve">CD1</text>
+<line x1="366.9" y1="177.0" x2="392.9" y2="177.0" stroke="#424a53" stroke-width="2"/>
+<text x="396.9" y="181.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#57606a" font-weight="normal" xml:space="preserve">45</text>
+<text x="358.9" y="181.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#1f2328" font-weight="bold" xml:space="preserve">GND</text>
+<text x="430.9" y="181.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#57606a" font-weight="normal" xml:space="preserve">GND</text>
+<line x1="366.9" y1="199.0" x2="392.9" y2="199.0" stroke="#424a53" stroke-width="2"/>
+<text x="396.9" y="203.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#57606a" font-weight="normal" xml:space="preserve">44</text>
+<text x="358.9" y="203.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#1f2328" font-weight="bold" xml:space="preserve">1A3</text>
+<text x="430.9" y="203.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#1a7f37" font-weight="normal" xml:space="preserve">CD2</text>
+<line x1="366.9" y1="221.0" x2="392.9" y2="221.0" stroke="#424a53" stroke-width="2"/>
+<text x="396.9" y="225.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#57606a" font-weight="normal" xml:space="preserve">43</text>
+<text x="358.9" y="225.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#1f2328" font-weight="bold" xml:space="preserve">1A4</text>
+<text x="430.9" y="225.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#1a7f37" font-weight="normal" xml:space="preserve">CD3</text>
+<line x1="366.9" y1="243.0" x2="392.9" y2="243.0" stroke="#424a53" stroke-width="2"/>
+<text x="396.9" y="247.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#57606a" font-weight="normal" xml:space="preserve">42</text>
+<text x="358.9" y="247.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#1f2328" font-weight="bold" xml:space="preserve">VCC</text>
+<text x="430.9" y="247.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#cf222e" font-weight="normal" xml:space="preserve">+3V3</text>
+<line x1="366.9" y1="265.0" x2="392.9" y2="265.0" stroke="#424a53" stroke-width="2"/>
+<text x="396.9" y="269.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#57606a" font-weight="normal" xml:space="preserve">41</text>
+<text x="358.9" y="269.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#1f2328" font-weight="bold" xml:space="preserve">1A5</text>
+<text x="430.9" y="269.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#1a7f37" font-weight="normal" xml:space="preserve">CD4</text>
+<line x1="366.9" y1="287.0" x2="392.9" y2="287.0" stroke="#424a53" stroke-width="2"/>
+<text x="396.9" y="291.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#57606a" font-weight="normal" xml:space="preserve">40</text>
+<text x="358.9" y="291.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#1f2328" font-weight="bold" xml:space="preserve">1A6</text>
+<text x="430.9" y="291.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#1a7f37" font-weight="normal" xml:space="preserve">CD5</text>
+<line x1="366.9" y1="309.0" x2="392.9" y2="309.0" stroke="#424a53" stroke-width="2"/>
+<text x="396.9" y="313.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#57606a" font-weight="normal" xml:space="preserve">39</text>
+<text x="358.9" y="313.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#1f2328" font-weight="bold" xml:space="preserve">GND</text>
+<text x="430.9" y="313.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#57606a" font-weight="normal" xml:space="preserve">GND</text>
+<line x1="366.9" y1="331.0" x2="392.9" y2="331.0" stroke="#424a53" stroke-width="2"/>
+<text x="396.9" y="335.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#57606a" font-weight="normal" xml:space="preserve">38</text>
+<text x="358.9" y="335.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#1f2328" font-weight="bold" xml:space="preserve">1A7</text>
+<text x="430.9" y="335.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#1a7f37" font-weight="normal" xml:space="preserve">CD6</text>
+<line x1="366.9" y1="353.0" x2="392.9" y2="353.0" stroke="#424a53" stroke-width="2"/>
+<text x="396.9" y="357.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#57606a" font-weight="normal" xml:space="preserve">37</text>
+<text x="358.9" y="357.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#1f2328" font-weight="bold" xml:space="preserve">1A8</text>
+<text x="430.9" y="357.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#1a7f37" font-weight="normal" xml:space="preserve">CD7</text>
+<line x1="366.9" y1="375.0" x2="392.9" y2="375.0" stroke="#424a53" stroke-width="2"/>
+<text x="396.9" y="379.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#57606a" font-weight="normal" xml:space="preserve">36</text>
+<text x="358.9" y="379.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#1f2328" font-weight="bold" xml:space="preserve">2A1</text>
+<text x="430.9" y="379.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#1a7f37" font-weight="normal" xml:space="preserve">CD8</text>
+<line x1="366.9" y1="397.0" x2="392.9" y2="397.0" stroke="#424a53" stroke-width="2"/>
+<text x="396.9" y="401.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#57606a" font-weight="normal" xml:space="preserve">35</text>
+<text x="358.9" y="401.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#1f2328" font-weight="bold" xml:space="preserve">2A2</text>
+<text x="430.9" y="401.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#1a7f37" font-weight="normal" xml:space="preserve">CD9</text>
+<line x1="366.9" y1="419.0" x2="392.9" y2="419.0" stroke="#424a53" stroke-width="2"/>
+<text x="396.9" y="423.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#57606a" font-weight="normal" xml:space="preserve">34</text>
+<text x="358.9" y="423.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#1f2328" font-weight="bold" xml:space="preserve">GND</text>
+<text x="430.9" y="423.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#57606a" font-weight="normal" xml:space="preserve">GND</text>
+<line x1="366.9" y1="441.0" x2="392.9" y2="441.0" stroke="#424a53" stroke-width="2"/>
+<text x="396.9" y="445.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#57606a" font-weight="normal" xml:space="preserve">33</text>
+<text x="358.9" y="445.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#1f2328" font-weight="bold" xml:space="preserve">2A3</text>
+<text x="430.9" y="445.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#1a7f37" font-weight="normal" xml:space="preserve">CD10</text>
+<line x1="366.9" y1="463.0" x2="392.9" y2="463.0" stroke="#424a53" stroke-width="2"/>
+<text x="396.9" y="467.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#57606a" font-weight="normal" xml:space="preserve">32</text>
+<text x="358.9" y="467.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#1f2328" font-weight="bold" xml:space="preserve">2A4</text>
+<text x="430.9" y="467.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#1a7f37" font-weight="normal" xml:space="preserve">CD11</text>
+<line x1="366.9" y1="485.0" x2="392.9" y2="485.0" stroke="#424a53" stroke-width="2"/>
+<text x="396.9" y="489.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#57606a" font-weight="normal" xml:space="preserve">31</text>
+<text x="358.9" y="489.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#1f2328" font-weight="bold" xml:space="preserve">VCC</text>
+<text x="430.9" y="489.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#cf222e" font-weight="normal" xml:space="preserve">+3V3</text>
+<line x1="366.9" y1="507.0" x2="392.9" y2="507.0" stroke="#424a53" stroke-width="2"/>
+<text x="396.9" y="511.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#57606a" font-weight="normal" xml:space="preserve">30</text>
+<text x="358.9" y="511.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#1f2328" font-weight="bold" xml:space="preserve">2A5</text>
+<text x="430.9" y="511.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#1a7f37" font-weight="normal" xml:space="preserve">CD12</text>
+<line x1="366.9" y1="529.0" x2="392.9" y2="529.0" stroke="#424a53" stroke-width="2"/>
+<text x="396.9" y="533.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#57606a" font-weight="normal" xml:space="preserve">29</text>
+<text x="358.9" y="533.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#1f2328" font-weight="bold" xml:space="preserve">2A6</text>
+<text x="430.9" y="533.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#1a7f37" font-weight="normal" xml:space="preserve">CD13</text>
+<line x1="366.9" y1="551.0" x2="392.9" y2="551.0" stroke="#424a53" stroke-width="2"/>
+<text x="396.9" y="555.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#57606a" font-weight="normal" xml:space="preserve">28</text>
+<text x="358.9" y="555.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#1f2328" font-weight="bold" xml:space="preserve">GND</text>
+<text x="430.9" y="555.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#57606a" font-weight="normal" xml:space="preserve">GND</text>
+<line x1="366.9" y1="573.0" x2="392.9" y2="573.0" stroke="#424a53" stroke-width="2"/>
+<text x="396.9" y="577.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#57606a" font-weight="normal" xml:space="preserve">27</text>
+<text x="358.9" y="577.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#1f2328" font-weight="bold" xml:space="preserve">2A7</text>
+<text x="430.9" y="577.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#1a7f37" font-weight="normal" xml:space="preserve">CD14</text>
+<line x1="366.9" y1="595.0" x2="392.9" y2="595.0" stroke="#424a53" stroke-width="2"/>
+<text x="396.9" y="599.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#57606a" font-weight="normal" xml:space="preserve">26</text>
+<text x="358.9" y="599.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#1f2328" font-weight="bold" xml:space="preserve">2A8</text>
+<text x="430.9" y="599.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#1a7f37" font-weight="normal" xml:space="preserve">CD15</text>
+<line x1="366.9" y1="617.0" x2="392.9" y2="617.0" stroke="#424a53" stroke-width="2"/>
+<text x="396.9" y="621.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#57606a" font-weight="normal" xml:space="preserve">25</text>
+<text x="358.9" y="621.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#1f2328" font-weight="bold" xml:space="preserve">2OE</text>
+<text x="430.9" y="621.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#bf5700" font-weight="normal" xml:space="preserve">nXCVR</text>
+<text x="20.0" y="666.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" text-anchor="start" fill="#1f2328" font-weight="normal" xml:space="preserve">A port = console side (CD0-CD15), B port = SRAM side (SD0-SD15).</text>
+<text x="20.0" y="686.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" text-anchor="start" fill="#1f2328" font-weight="normal" xml:space="preserve">DIR = cart /OE: low (read) B→A, high (write) A→B. /OE = nXCVR: on only while /CE and a strobe are low.</text>
+<rect x="20.0" y="707.0" width="12.0" height="12.0" rx="0" fill="#1f6feb" stroke="#1f6feb" stroke-width="1"/>
+<text x="37.0" y="717.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" text-anchor="start" fill="#1f2328" font-weight="normal" xml:space="preserve">address</text>
+<rect x="99.0" y="707.0" width="12.0" height="12.0" rx="0" fill="#1a7f37" stroke="#1a7f37" stroke-width="1"/>
+<text x="116.0" y="717.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" text-anchor="start" fill="#1f2328" font-weight="normal" xml:space="preserve">data</text>
+<rect x="157.0" y="707.0" width="12.0" height="12.0" rx="0" fill="#bf5700" stroke="#bf5700" stroke-width="1"/>
+<text x="174.0" y="717.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" text-anchor="start" fill="#1f2328" font-weight="normal" xml:space="preserve">control</text>
+<rect x="236.0" y="707.0" width="12.0" height="12.0" rx="0" fill="#8250df" stroke="#8250df" stroke-width="1"/>
+<text x="253.0" y="717.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" text-anchor="start" fill="#1f2328" font-weight="normal" xml:space="preserve">page / chip select</text>
+<rect x="392.0" y="707.0" width="12.0" height="12.0" rx="0" fill="#cf222e" stroke="#cf222e" stroke-width="1"/>
+<text x="409.0" y="717.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" text-anchor="start" fill="#1f2328" font-weight="normal" xml:space="preserve">power</text>
+<rect x="457.0" y="707.0" width="12.0" height="12.0" rx="0" fill="#57606a" stroke="#57606a" stroke-width="1"/>
+<text x="474.0" y="717.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" text-anchor="start" fill="#1f2328" font-weight="normal" xml:space="preserve">ground</text>
+<rect x="529.0" y="707.0" width="12.0" height="12.0" rx="0" fill="#8c959f" stroke="#8c959f" stroke-width="1"/>
+<text x="546.0" y="717.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" text-anchor="start" fill="#1f2328" font-weight="normal" xml:space="preserve">not connected</text></svg>

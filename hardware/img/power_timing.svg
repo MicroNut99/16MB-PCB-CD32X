@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="540" viewBox="0 0 1240 540"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#424a53"/></marker></defs><rect width="100%" height="100%" fill="#ffffff"/><text x="20.0" y="30.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="18" text-anchor="start" fill="#1f2328" font-weight="bold" xml:space="preserve">Power-on and power-off sequence (not to scale)</text>
+<text x="20.0" y="50.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" text-anchor="start" fill="#57606a" font-weight="normal" xml:space="preserve">U8 TPS3613-01 with SENSE on +5V (trip 4.31 V), VDD = +3V3, VBAT = CR2032 ≈ 3.0 V</text>
+<text x="190.0" y="94.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#cf222e" font-weight="bold" xml:space="preserve">+5V</text>
+<polyline points="200.0,110.0 248.0,110.0 315.2,80.0 987.2,80.0 1064.0,93.5 1131.2,110.0 1160.0,110.0" fill="none" stroke="#cf222e" stroke-width="2" stroke-linejoin="round"/>
+<line x1="200.0" y1="84.2" x2="1160.0" y2="84.2" stroke="#cf222e" stroke-width="1" stroke-dasharray="2,4"/>
+<text x="1164.0" y="92.2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" text-anchor="start" fill="#cf222e" font-weight="normal" xml:space="preserve">4.31 V</text>
+<text x="190.0" y="154.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#cf222e" font-weight="bold" xml:space="preserve">+3V3 (VDD)</text>
+<polyline points="200.0,170.0 267.2,170.0 315.2,140.0 1044.8,140.0 1112.0,158.0 1150.4,170.0 1160.0,170.0" fill="none" stroke="#cf222e" stroke-width="2" stroke-linejoin="round"/>
+<text x="190.0" y="213.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#bf5700" font-weight="bold" xml:space="preserve">U8 reset</text>
+<line x1="200.0" y1="200.0" x2="305.6" y2="200.0" stroke="#bf5700" stroke-width="2"/>
+<line x1="305.6" y1="200.0" x2="526.4" y2="200.0" stroke="#bf5700" stroke-width="2"/>
+<line x1="526.4" y1="218.0" x2="1025.6" y2="218.0" stroke="#bf5700" stroke-width="2"/>
+<line x1="1025.6" y1="200.0" x2="1160.0" y2="200.0" stroke="#bf5700" stroke-width="2"/>
+<line x1="526.4" y1="200.0" x2="526.4" y2="218.0" stroke="#bf5700" stroke-width="2"/>
+<line x1="1025.6" y1="200.0" x2="1025.6" y2="218.0" stroke="#bf5700" stroke-width="2"/>
+<text x="190.0" y="263.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#bf5700" font-weight="bold" xml:space="preserve">CE gate</text>
+<path d="M204,250 L522.4000000000001,250 L526.4000000000001,259.0 L522.4000000000001,268 L204,268 L200,259.0 z" fill="#bf570022" stroke="#bf5700" stroke-width="1.5"/>
+<text x="363.2" y="263.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="middle" fill="#bf5700" font-weight="normal" xml:space="preserve">blocked: /CE1 = VOUT</text>
+<path d="M530.4000000000001,250 L1021.5999999999999,250 L1025.6,259.0 L1021.5999999999999,268 L530.4000000000001,268 L526.4000000000001,259.0 z" fill="#bf570022" stroke="#bf5700" stroke-width="1.5"/>
+<text x="776.0" y="263.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="middle" fill="#bf5700" font-weight="normal" xml:space="preserve">/CE1 follows /CE</text>
+<path d="M1029.6,250 L1156,250 L1160,259.0 L1156,268 L1029.6,268 L1025.6,259.0 z" fill="#bf570022" stroke="#bf5700" stroke-width="1.5"/>
+<text x="1092.8" y="263.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="middle" fill="#bf5700" font-weight="normal" xml:space="preserve">blocked</text>
+<text x="190.0" y="313.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#cf222e" font-weight="bold" xml:space="preserve">VSRAM source</text>
+<path d="M204,300 L306.4,300 L310.4,309.0 L306.4,318 L204,318 L200,309.0 z" fill="#cf222e22" stroke="#cf222e" stroke-width="1.5"/>
+<text x="255.2" y="313.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="middle" fill="#cf222e" font-weight="normal" xml:space="preserve">VBAT</text>
+<path d="M314.4,300 L1079.2,300 L1083.2,309.0 L1079.2,318 L314.4,318 L310.4,309.0 z" fill="#cf222e22" stroke="#cf222e" stroke-width="1.5"/>
+<text x="696.8" y="313.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="middle" fill="#cf222e" font-weight="normal" xml:space="preserve">VDD = +3V3</text>
+<path d="M1087.2,300 L1156,300 L1160,309.0 L1156,318 L1087.2,318 L1083.2,309.0 z" fill="#cf222e22" stroke="#cf222e" stroke-width="1.5"/>
+<text x="1121.6" y="313.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="middle" fill="#cf222e" font-weight="normal" xml:space="preserve">VBAT</text>
+<text x="190.0" y="363.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#8250df" font-weight="bold" xml:space="preserve">SRAM state</text>
+<path d="M204,350 L522.4000000000001,350 L526.4000000000001,359.0 L522.4000000000001,368 L204,368 L200,359.0 z" fill="#8250df22" stroke="#8250df" stroke-width="1.5"/>
+<text x="363.2" y="363.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="middle" fill="#8250df" font-weight="normal" xml:space="preserve">standby (retains data)</text>
+<path d="M530.4000000000001,350 L1021.5999999999999,350 L1025.6,359.0 L1021.5999999999999,368 L530.4000000000001,368 L526.4000000000001,359.0 z" fill="#8250df22" stroke="#8250df" stroke-width="1.5"/>
+<text x="776.0" y="363.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="middle" fill="#8250df" font-weight="normal" xml:space="preserve">read / write</text>
+<path d="M1029.6,350 L1156,350 L1160,359.0 L1156,368 L1029.6,368 L1025.6,359.0 z" fill="#8250df22" stroke="#8250df" stroke-width="1.5"/>
+<text x="1092.8" y="363.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="middle" fill="#8250df" font-weight="normal" xml:space="preserve">standby</text>
+<line x1="305.6" y1="72.0" x2="305.6" y2="380.0" stroke="#d0d7de" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="305.6" y="398.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">+5V &gt; 4.31 V</text>
+<line x1="526.4" y1="72.0" x2="526.4" y2="380.0" stroke="#d0d7de" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="526.4" y="398.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">+60-140 ms</text>
+<line x1="1025.6" y1="72.0" x2="1025.6" y2="380.0" stroke="#d0d7de" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="1025.6" y="398.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">+5V &lt; 4.31 V</text>
+<line x1="1083.2" y1="72.0" x2="1083.2" y2="394.0" stroke="#d0d7de" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="1083.2" y="412.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">VDD &lt; VBAT</text>
+<text x="20.0" y="446.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" text-anchor="start" fill="#1f2328" font-weight="normal" xml:space="preserve">1  At power-on the SRAMs stay deselected until 60-140 ms after +5V passes 4.31 V: bus noise while the console starts cannot reach them.</text>
+<text x="20.0" y="466.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" text-anchor="start" fill="#1f2328" font-weight="normal" xml:space="preserve">2  At power-off U8 forces /CE1 high as soon as +5V drops below 4.31 V (a write already under way may finish, ≤ 15 µs).</text>
+<text x="20.0" y="486.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" text-anchor="start" fill="#1f2328" font-weight="normal" xml:space="preserve">3  Only then, once +3V3 falls below the cell voltage, does VSRAM move to the battery: chip deselect comes before the supply change.</text>
+<text x="20.0" y="506.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" text-anchor="start" fill="#1f2328" font-weight="normal" xml:space="preserve">4  VSRAM never drops below about 3.0 V in the change-over; the SRAMs keep data down to 1.5 V.</text></svg>

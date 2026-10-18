@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="830" viewBox="0 0 1400 830"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#424a53"/></marker></defs><rect width="100%" height="100%" fill="#ffffff"/><text x="20.0" y="30.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="18" text-anchor="start" fill="#1f2328" font-weight="bold" xml:space="preserve">16MB-PCB-CD32X · block diagram (rev 0.3)</text>
+<text x="20.0" y="50.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" text-anchor="start" fill="#57606a" font-weight="normal" xml:space="preserve">Left: 5 V cart edge. Middle: 3.3 V logic (the GreenPAK runs at 5 V). Right: VSRAM, battery-backed.</text>
+<rect x="15.0" y="70.0" width="225.0" height="745.0" rx="8" fill="#fff8f0" stroke="#d0d7de" stroke-width="1"/>
+<text x="127.0" y="90.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" text-anchor="middle" fill="#1f2328" font-weight="bold" xml:space="preserve">cart edge J1 (5 V)</text>
+<rect x="1090.0" y="70.0" width="295.0" height="745.0" rx="8" fill="#f3f0ff" stroke="#d0d7de" stroke-width="1"/>
+<text x="1237.0" y="90.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" text-anchor="middle" fill="#1f2328" font-weight="bold" xml:space="preserve">VSRAM domain (battery-backed)</text>
+<rect x="1110.0" y="110.0" width="240.0" height="430.0" rx="6" fill="#f6f8fa" stroke="#424a53" stroke-width="2"/>
+<text x="1230.0" y="319.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="bold" xml:space="preserve">U1 + U2</text>
+<text x="1230.0" y="337.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">CY62187EV30 × 2, 4M × 16 each</text>
+<text x="1230.0" y="351.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">U1 front (pages 0-3)</text>
+<text x="1230.0" y="365.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">U2 back (pages 4-7)</text>
+<text x="1230.0" y="379.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">stacked, 32 shared vias</text>
+<text x="1230.0" y="393.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve"></text>
+<text x="1230.0" y="407.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">standby pulls R6-R12:</text>
+<text x="1230.0" y="421.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">CE2, A20, A21 low</text>
+<text x="1230.0" y="435.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">/BLE, /BHE, /WE high</text>
+<rect x="520.0" y="110.0" width="200.0" height="60.0" rx="6" fill="#f6f8fa" stroke="#424a53" stroke-width="2"/>
+<text x="620.0" y="134.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="bold" xml:space="preserve">U3 74LVC16244</text>
+<text x="620.0" y="152.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">CA1-CA16 → SA0-SA15</text>
+<rect x="520.0" y="200.0" width="200.0" height="150.0" rx="6" fill="#f6f8fa" stroke="#424a53" stroke-width="2"/>
+<text x="620.0" y="269.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="bold" xml:space="preserve">U4 74LVC16244</text>
+<text x="620.0" y="287.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">CA17-20 → SA16-19</text>
+<text x="620.0" y="301.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">PG20/21 → SA20/21</text>
+<text x="620.0" y="315.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">PCS0/1 → CE2 (U1/U2)</text>
+<text x="620.0" y="329.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">/CE → CEIN</text>
+<text x="620.0" y="343.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">/OE → SRAM /OE</text>
+<rect x="270.0" y="390.0" width="190.0" height="100.0" rx="6" fill="#f6f0ff" stroke="#8250df" stroke-width="2"/>
+<text x="365.0" y="434.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="bold" xml:space="preserve">U7 SLG46826</text>
+<text x="365.0" y="452.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">GreenPAK mapper (5 V)</text>
+<text x="365.0" y="466.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">2 page registers</text>
+<text x="365.0" y="480.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">+ page mux</text>
+<rect x="790.0" y="262.0" width="200.0" height="70.0" rx="6" fill="#fff0f0" stroke="#cf222e" stroke-width="2"/>
+<text x="890.0" y="291.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="bold" xml:space="preserve">U8 TPS3613-01</text>
+<text x="890.0" y="309.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">CE gating +</text>
+<text x="890.0" y="323.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">battery switch-over</text>
+<rect x="520.0" y="520.0" width="200.0" height="70.0" rx="6" fill="#f6f8fa" stroke="#424a53" stroke-width="2"/>
+<text x="620.0" y="549.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="bold" xml:space="preserve">U6 74LVC08</text>
+<text x="620.0" y="567.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">/WE /BLE /BHE, nACC</text>
+<rect x="790.0" y="520.0" width="150.0" height="70.0" rx="6" fill="#f6f8fa" stroke="#424a53" stroke-width="2"/>
+<text x="865.0" y="549.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="bold" xml:space="preserve">U10 74LVC1G32</text>
+<text x="865.0" y="567.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">nXCVR = /CE OR nACC</text>
+<rect x="520.0" y="650.0" width="200.0" height="70.0" rx="6" fill="#f6f8fa" stroke="#424a53" stroke-width="2"/>
+<text x="620.0" y="679.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="bold" xml:space="preserve">U5 74LVC16245</text>
+<text x="620.0" y="697.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">CD ↔ SD, DIR = /OE</text>
+<rect x="520.0" y="750.0" width="200.0" height="55.0" rx="6" fill="#fff0f0" stroke="#cf222e" stroke-width="2"/>
+<text x="620.0" y="771.5" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="bold" xml:space="preserve">U9 TLV75533</text>
+<text x="620.0" y="789.5" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">+5V → +3V3, 500 mA</text>
+<rect x="1110.0" y="735.0" width="240.0" height="60.0" rx="6" fill="#fff0f0" stroke="#cf222e" stroke-width="2"/>
+<text x="1230.0" y="759.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="bold" xml:space="preserve">BT1 CR2032</text>
+<text x="1230.0" y="777.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">VBAT ≈ 3.0 V, 220 mAh</text>
+<text x="30.0" y="144.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#1f6feb" font-weight="bold" xml:space="preserve">CA1-CA16</text>
+<polyline points="94.4,140.0 520.0,140.0" fill="none" stroke="#1f6feb" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="30.0" y="224.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#1f6feb" font-weight="bold" xml:space="preserve">CA17-CA20</text>
+<polyline points="101.7,220.0 520.0,220.0" fill="none" stroke="#1f6feb" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="30.0" y="304.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#bf5700" font-weight="bold" xml:space="preserve">/CE (B17)</text>
+<polyline points="101.7,300.0 520.0,300.0" fill="none" stroke="#bf5700" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="30.0" y="329.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#bf5700" font-weight="bold" xml:space="preserve">/OE (B16)</text>
+<polyline points="101.7,325.0 520.0,325.0" fill="none" stroke="#bf5700" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="30.0" y="414.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#1f6feb" font-weight="bold" xml:space="preserve">CA21, CA1, CA2</text>
+<polyline points="138.2,410.0 270.0,410.0" fill="none" stroke="#1f6feb" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="30.0" y="444.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#bf5700" font-weight="bold" xml:space="preserve">/TIME /UWR /RESET</text>
+<polyline points="160.1,440.0 270.0,440.0" fill="none" stroke="#bf5700" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="30.0" y="474.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#1a7f37" font-weight="bold" xml:space="preserve">CD8-CD10</text>
+<polyline points="94.4,470.0 270.0,470.0" fill="none" stroke="#1a7f37" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="460.0,420.0 490.0,420.0 490.0,260.0 520.0,260.0" fill="none" stroke="#8250df" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="492.0" y="380.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#8250df" font-weight="normal" xml:space="preserve">PG20/21, PCS0/1</text>
+<text x="30.0" y="559.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#bf5700" font-weight="bold" xml:space="preserve">/LWR /UWR /OE</text>
+<polyline points="130.9,555.0 520.0,555.0" fill="none" stroke="#bf5700" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="30.0" y="689.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#1a7f37" font-weight="bold" xml:space="preserve">CD0-CD15</text>
+<polyline points="94.4,685.0 520.0,685.0" fill="none" stroke="#1a7f37" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="380.0" y="680.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" text-anchor="start" fill="#1a7f37" font-weight="normal" xml:space="preserve">↔</text>
+<text x="30.0" y="782.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#cf222e" font-weight="bold" xml:space="preserve">+5V (A02, A31)</text>
+<polyline points="138.2,778.0 520.0,778.0" fill="none" stroke="#cf222e" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="30.0" y="806.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#57606a" font-weight="bold" xml:space="preserve">GND: A01, A18, A32 → In1.Cu plane</text>
+<circle cx="250.0" cy="300.0" r="3.0" fill="#bf5700" stroke="#bf5700" stroke-width="1.5"/>
+<polyline points="250.0,300.0 250.0,615.0 865.0,615.0 865.0,590.0" fill="none" stroke="#bf5700" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="400.0" y="609.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#bf5700" font-weight="normal" xml:space="preserve">/CE also → U10</text>
+<polyline points="720.0,140.0 1110.0,140.0" fill="none" stroke="#1f6feb" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="915.0" y="134.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="middle" fill="#1f6feb" font-weight="normal" xml:space="preserve">SA0-SA15</text>
+<polyline points="720.0,215.0 1110.0,215.0" fill="none" stroke="#1f6feb" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="915.0" y="209.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="middle" fill="#1f6feb" font-weight="normal" xml:space="preserve">SA16-SA21</text>
+<polyline points="720.0,235.0 1110.0,235.0" fill="none" stroke="#8250df" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="915.0" y="230.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="middle" fill="#8250df" font-weight="normal" xml:space="preserve">S_CE2_0 → U1 CE2, S_CE2_1 → U2 CE2</text>
+<polyline points="720.0,300.0 790.0,300.0" fill="none" stroke="#bf5700" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="755.0" y="294.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="middle" fill="#bf5700" font-weight="normal" xml:space="preserve">S_CEIN</text>
+<polyline points="720.0,345.0 1110.0,345.0" fill="none" stroke="#bf5700" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="1050.0" y="339.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="middle" fill="#bf5700" font-weight="normal" xml:space="preserve">S_nOE → /OE</text>
+<polyline points="990.0,285.0 1110.0,285.0" fill="none" stroke="#bf5700" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="1050.0" y="279.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="middle" fill="#bf5700" font-weight="normal" xml:space="preserve">S_nCE1 → /CE1</text>
+<text x="890.0" y="256.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="middle" fill="#cf222e" font-weight="normal" xml:space="preserve">+5V → R2/R3 → SENSE</text>
+<polyline points="720.0,535.0 760.0,535.0 760.0,450.0 1110.0,450.0" fill="none" stroke="#bf5700" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="940.0" y="444.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="middle" fill="#bf5700" font-weight="normal" xml:space="preserve">S_nWE, S_nBLE, S_nBHE</text>
+<polyline points="720.0,570.0 790.0,570.0" fill="none" stroke="#bf5700" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="755.0" y="564.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="middle" fill="#bf5700" font-weight="normal" xml:space="preserve">nACC</text>
+<polyline points="900.0,590.0 900.0,635.0 620.0,635.0 620.0,650.0" fill="none" stroke="#bf5700" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="760.0" y="650.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="middle" fill="#bf5700" font-weight="normal" xml:space="preserve">nXCVR → U5 /OE</text>
+<polyline points="720.0,685.0 1230.0,685.0 1230.0,540.0" fill="none" stroke="#1a7f37" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="1000.0" y="679.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="middle" fill="#1a7f37" font-weight="normal" xml:space="preserve">SD0-SD15</text>
+<polyline points="990.0,318.0 1040.0,318.0 1040.0,505.0 1110.0,505.0" fill="none" stroke="#cf222e" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="1046.0" y="490.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#cf222e" font-weight="normal" xml:space="preserve">VOUT = VSRAM</text>
+<polyline points="1110.0,765.0 970.0,765.0 970.0,332.0" fill="none" stroke="#cf222e" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="1040.0" y="759.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="middle" fill="#cf222e" font-weight="normal" xml:space="preserve">VBAT</text>
+<polyline points="720.0,778.0 760.0,778.0" fill="none" stroke="#cf222e" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="766.0" y="782.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#cf222e" font-weight="normal" xml:space="preserve">+3V3 → U3, U4, U5, U6, U10, U8 VDD</text></svg>

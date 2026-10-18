@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1460" height="450" viewBox="0 0 1460 450"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#424a53"/></marker></defs><rect width="100%" height="100%" fill="#ffffff"/><text x="20.0" y="28.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="17" text-anchor="start" fill="#1f2328" font-weight="bold" xml:space="preserve">J1 · Mega Drive cart edge: the fingers this board uses</text>
+<text x="20.0" y="48.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" text-anchor="start" fill="#57606a" font-weight="normal" xml:space="preserve">B row on the front (F.Cu), A row on the back (B.Cu); pads as MiGeRA's v01 MegaDriveCart footprint. Grey fingers are not connected.</text>
+<text x="20.0" y="152.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="13" text-anchor="start" fill="#1f2328" font-weight="bold" xml:space="preserve">front, B row</text>
+<text x="20.0" y="168.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11" text-anchor="start" fill="#57606a" font-weight="normal" xml:space="preserve">seen from the front</text>
+<rect x="160.0" y="120.0" width="28.0" height="60.0" rx="3" fill="#eaeef2" stroke="#d0d7de" stroke-width="1"/>
+<text x="174.0" y="196.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">B01</text>
+<rect x="200.0" y="120.0" width="28.0" height="60.0" rx="3" fill="#eaeef2" stroke="#d0d7de" stroke-width="1"/>
+<text x="214.0" y="196.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">B02</text>
+<rect x="240.0" y="120.0" width="28.0" height="60.0" rx="3" fill="#eaeef2" stroke="#d0d7de" stroke-width="1"/>
+<text x="254.0" y="196.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">B03</text>
+<rect x="280.0" y="120.0" width="28.0" height="60.0" rx="3" fill="#1f6feb" stroke="#1f6feb" stroke-width="1"/>
+<text x="294.0" y="196.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">B04</text>
+<text x="294.0" y="114.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#1f6feb" font-weight="normal" xml:space="preserve" transform="rotate(-60 294.0 114.0)">CA9</text>
+<rect x="320.0" y="120.0" width="28.0" height="60.0" rx="3" fill="#1f6feb" stroke="#1f6feb" stroke-width="1"/>
+<text x="334.0" y="196.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">B05</text>
+<text x="334.0" y="114.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#1f6feb" font-weight="normal" xml:space="preserve" transform="rotate(-60 334.0 114.0)">CA10</text>
+<rect x="360.0" y="120.0" width="28.0" height="60.0" rx="3" fill="#1f6feb" stroke="#1f6feb" stroke-width="1"/>
+<text x="374.0" y="196.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">B06</text>
+<text x="374.0" y="114.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#1f6feb" font-weight="normal" xml:space="preserve" transform="rotate(-60 374.0 114.0)">CA18</text>
+<rect x="400.0" y="120.0" width="28.0" height="60.0" rx="3" fill="#1f6feb" stroke="#1f6feb" stroke-width="1"/>
+<text x="414.0" y="196.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">B07</text>
+<text x="414.0" y="114.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#1f6feb" font-weight="normal" xml:space="preserve" transform="rotate(-60 414.0 114.0)">CA19</text>
+<rect x="440.0" y="120.0" width="28.0" height="60.0" rx="3" fill="#1f6feb" stroke="#1f6feb" stroke-width="1"/>
+<text x="454.0" y="196.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">B08</text>
+<text x="454.0" y="114.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#1f6feb" font-weight="normal" xml:space="preserve" transform="rotate(-60 454.0 114.0)">CA20</text>
+<rect x="480.0" y="120.0" width="28.0" height="60.0" rx="3" fill="#1f6feb" stroke="#1f6feb" stroke-width="1"/>
+<text x="494.0" y="196.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">B09</text>
+<text x="494.0" y="114.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#1f6feb" font-weight="normal" xml:space="preserve" transform="rotate(-60 494.0 114.0)">CA21</text>
+<rect x="520.0" y="120.0" width="28.0" height="60.0" rx="3" fill="#eaeef2" stroke="#d0d7de" stroke-width="1"/>
+<text x="534.0" y="196.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">B10</text>
+<rect x="560.0" y="120.0" width="28.0" height="60.0" rx="3" fill="#eaeef2" stroke="#d0d7de" stroke-width="1"/>
+<text x="574.0" y="196.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">B11</text>
+<rect x="600.0" y="120.0" width="28.0" height="60.0" rx="3" fill="#eaeef2" stroke="#d0d7de" stroke-width="1"/>
+<text x="614.0" y="196.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">B12</text>
+<rect x="640.0" y="120.0" width="28.0" height="60.0" rx="3" fill="#eaeef2" stroke="#d0d7de" stroke-width="1"/>
+<text x="654.0" y="196.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">B13</text>
+<rect x="680.0" y="120.0" width="28.0" height="60.0" rx="3" fill="#eaeef2" stroke="#d0d7de" stroke-width="1"/>
+<text x="694.0" y="196.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">B14</text>
+<rect x="720.0" y="120.0" width="28.0" height="60.0" rx="3" fill="#eaeef2" stroke="#d0d7de" stroke-width="1"/>
+<text x="734.0" y="196.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">B15</text>
+<rect x="760.0" y="120.0" width="28.0" height="60.0" rx="3" fill="#bf5700" stroke="#bf5700" stroke-width="1"/>
+<text x="774.0" y="196.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">B16</text>
+<text x="774.0" y="114.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#bf5700" font-weight="normal" xml:space="preserve" transform="rotate(-60 774.0 114.0)">/OE</text>
+<rect x="800.0" y="120.0" width="28.0" height="60.0" rx="3" fill="#bf5700" stroke="#bf5700" stroke-width="1"/>
+<text x="814.0" y="196.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">B17</text>
+<text x="814.0" y="114.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#bf5700" font-weight="normal" xml:space="preserve" transform="rotate(-60 814.0 114.0)">/CE</text>
+<rect x="840.0" y="120.0" width="28.0" height="60.0" rx="3" fill="#eaeef2" stroke="#d0d7de" stroke-width="1"/>
+<text x="854.0" y="196.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">B18</text>
+<rect x="880.0" y="120.0" width="28.0" height="60.0" rx="3" fill="#eaeef2" stroke="#d0d7de" stroke-width="1"/>
+<text x="894.0" y="196.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">B19</text>
+<rect x="920.0" y="120.0" width="28.0" height="60.0" rx="3" fill="#eaeef2" stroke="#d0d7de" stroke-width="1"/>
+<text x="934.0" y="196.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">B20</text>
+<rect x="960.0" y="120.0" width="28.0" height="60.0" rx="3" fill="#eaeef2" stroke="#d0d7de" stroke-width="1"/>
+<text x="974.0" y="196.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">B21</text>
+<rect x="1000.0" y="120.0" width="28.0" height="60.0" rx="3" fill="#1a7f37" stroke="#1a7f37" stroke-width="1"/>
+<text x="1014.0" y="196.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">B22</text>
+<text x="1014.0" y="114.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#1a7f37" font-weight="normal" xml:space="preserve" transform="rotate(-60 1014.0 114.0)">CD15</text>
+<rect x="1040.0" y="120.0" width="28.0" height="60.0" rx="3" fill="#1a7f37" stroke="#1a7f37" stroke-width="1"/>
+<text x="1054.0" y="196.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">B23</text>
+<text x="1054.0" y="114.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#1a7f37" font-weight="normal" xml:space="preserve" transform="rotate(-60 1054.0 114.0)">CD14</text>
+<rect x="1080.0" y="120.0" width="28.0" height="60.0" rx="3" fill="#1a7f37" stroke="#1a7f37" stroke-width="1"/>
+<text x="1094.0" y="196.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">B24</text>
+<text x="1094.0" y="114.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#1a7f37" font-weight="normal" xml:space="preserve" transform="rotate(-60 1094.0 114.0)">CD13</text>
+<rect x="1120.0" y="120.0" width="28.0" height="60.0" rx="3" fill="#1a7f37" stroke="#1a7f37" stroke-width="1"/>
+<text x="1134.0" y="196.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">B25</text>
+<text x="1134.0" y="114.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#1a7f37" font-weight="normal" xml:space="preserve" transform="rotate(-60 1134.0 114.0)">CD12</text>
+<rect x="1160.0" y="120.0" width="28.0" height="60.0" rx="3" fill="#eaeef2" stroke="#d0d7de" stroke-width="1"/>
+<text x="1174.0" y="196.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">B26</text>
+<rect x="1200.0" y="120.0" width="28.0" height="60.0" rx="3" fill="#bf5700" stroke="#bf5700" stroke-width="1"/>
+<text x="1214.0" y="196.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">B27</text>
+<text x="1214.0" y="114.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#bf5700" font-weight="normal" xml:space="preserve" transform="rotate(-60 1214.0 114.0)">/RESET</text>
+<rect x="1240.0" y="120.0" width="28.0" height="60.0" rx="3" fill="#bf5700" stroke="#bf5700" stroke-width="1"/>
+<text x="1254.0" y="196.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">B28</text>
+<text x="1254.0" y="114.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#bf5700" font-weight="normal" xml:space="preserve" transform="rotate(-60 1254.0 114.0)">/LWR</text>
+<rect x="1280.0" y="120.0" width="28.0" height="60.0" rx="3" fill="#bf5700" stroke="#bf5700" stroke-width="1"/>
+<text x="1294.0" y="196.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">B29</text>
+<text x="1294.0" y="114.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#bf5700" font-weight="normal" xml:space="preserve" transform="rotate(-60 1294.0 114.0)">/UWR</text>
+<rect x="1320.0" y="120.0" width="28.0" height="60.0" rx="3" fill="#eaeef2" stroke="#d0d7de" stroke-width="1"/>
+<text x="1334.0" y="196.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">B30</text>
+<rect x="1360.0" y="120.0" width="28.0" height="60.0" rx="3" fill="#bf5700" stroke="#bf5700" stroke-width="1"/>
+<text x="1374.0" y="196.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">B31</text>
+<text x="1374.0" y="114.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#bf5700" font-weight="normal" xml:space="preserve" transform="rotate(-60 1374.0 114.0)">/TIME</text>
+<rect x="1400.0" y="120.0" width="28.0" height="60.0" rx="3" fill="#bf5700" stroke="#bf5700" stroke-width="1"/>
+<text x="1414.0" y="196.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">B32</text>
+<text x="1414.0" y="114.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#bf5700" font-weight="normal" xml:space="preserve" transform="rotate(-60 1414.0 114.0)">/CART</text>
+<text x="20.0" y="322.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="13" text-anchor="start" fill="#1f2328" font-weight="bold" xml:space="preserve">back, A row</text>
+<text x="20.0" y="338.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11" text-anchor="start" fill="#57606a" font-weight="normal" xml:space="preserve">seen from the back</text>
+<rect x="1400.0" y="290.0" width="28.0" height="60.0" rx="3" fill="#57606a" stroke="#57606a" stroke-width="1"/>
+<text x="1414.0" y="366.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">A01</text>
+<text x="1414.0" y="284.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#57606a" font-weight="normal" xml:space="preserve" transform="rotate(-60 1414.0 284.0)">GND</text>
+<rect x="1360.0" y="290.0" width="28.0" height="60.0" rx="3" fill="#cf222e" stroke="#cf222e" stroke-width="1"/>
+<text x="1374.0" y="366.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">A02</text>
+<text x="1374.0" y="284.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#cf222e" font-weight="normal" xml:space="preserve" transform="rotate(-60 1374.0 284.0)">+5V</text>
+<rect x="1320.0" y="290.0" width="28.0" height="60.0" rx="3" fill="#1f6feb" stroke="#1f6feb" stroke-width="1"/>
+<text x="1334.0" y="366.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">A03</text>
+<text x="1334.0" y="284.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#1f6feb" font-weight="normal" xml:space="preserve" transform="rotate(-60 1334.0 284.0)">CA8</text>
+<rect x="1280.0" y="290.0" width="28.0" height="60.0" rx="3" fill="#1f6feb" stroke="#1f6feb" stroke-width="1"/>
+<text x="1294.0" y="366.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">A04</text>
+<text x="1294.0" y="284.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#1f6feb" font-weight="normal" xml:space="preserve" transform="rotate(-60 1294.0 284.0)">CA11</text>
+<rect x="1240.0" y="290.0" width="28.0" height="60.0" rx="3" fill="#1f6feb" stroke="#1f6feb" stroke-width="1"/>
+<text x="1254.0" y="366.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">A05</text>
+<text x="1254.0" y="284.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#1f6feb" font-weight="normal" xml:space="preserve" transform="rotate(-60 1254.0 284.0)">CA7</text>
+<rect x="1200.0" y="290.0" width="28.0" height="60.0" rx="3" fill="#1f6feb" stroke="#1f6feb" stroke-width="1"/>
+<text x="1214.0" y="366.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">A06</text>
+<text x="1214.0" y="284.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#1f6feb" font-weight="normal" xml:space="preserve" transform="rotate(-60 1214.0 284.0)">CA12</text>
+<rect x="1160.0" y="290.0" width="28.0" height="60.0" rx="3" fill="#1f6feb" stroke="#1f6feb" stroke-width="1"/>
+<text x="1174.0" y="366.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">A07</text>
+<text x="1174.0" y="284.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#1f6feb" font-weight="normal" xml:space="preserve" transform="rotate(-60 1174.0 284.0)">CA6</text>
+<rect x="1120.0" y="290.0" width="28.0" height="60.0" rx="3" fill="#1f6feb" stroke="#1f6feb" stroke-width="1"/>
+<text x="1134.0" y="366.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">A08</text>
+<text x="1134.0" y="284.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#1f6feb" font-weight="normal" xml:space="preserve" transform="rotate(-60 1134.0 284.0)">CA13</text>
+<rect x="1080.0" y="290.0" width="28.0" height="60.0" rx="3" fill="#1f6feb" stroke="#1f6feb" stroke-width="1"/>
+<text x="1094.0" y="366.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">A09</text>
+<text x="1094.0" y="284.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#1f6feb" font-weight="normal" xml:space="preserve" transform="rotate(-60 1094.0 284.0)">CA5</text>
+<rect x="1040.0" y="290.0" width="28.0" height="60.0" rx="3" fill="#1f6feb" stroke="#1f6feb" stroke-width="1"/>
+<text x="1054.0" y="366.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">A10</text>
+<text x="1054.0" y="284.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#1f6feb" font-weight="normal" xml:space="preserve" transform="rotate(-60 1054.0 284.0)">CA14</text>
+<rect x="1000.0" y="290.0" width="28.0" height="60.0" rx="3" fill="#1f6feb" stroke="#1f6feb" stroke-width="1"/>
+<text x="1014.0" y="366.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">A11</text>
+<text x="1014.0" y="284.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#1f6feb" font-weight="normal" xml:space="preserve" transform="rotate(-60 1014.0 284.0)">CA4</text>
+<rect x="960.0" y="290.0" width="28.0" height="60.0" rx="3" fill="#1f6feb" stroke="#1f6feb" stroke-width="1"/>
+<text x="974.0" y="366.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">A12</text>
+<text x="974.0" y="284.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#1f6feb" font-weight="normal" xml:space="preserve" transform="rotate(-60 974.0 284.0)">CA15</text>
+<rect x="920.0" y="290.0" width="28.0" height="60.0" rx="3" fill="#1f6feb" stroke="#1f6feb" stroke-width="1"/>
+<text x="934.0" y="366.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">A13</text>
+<text x="934.0" y="284.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#1f6feb" font-weight="normal" xml:space="preserve" transform="rotate(-60 934.0 284.0)">CA3</text>
+<rect x="880.0" y="290.0" width="28.0" height="60.0" rx="3" fill="#1f6feb" stroke="#1f6feb" stroke-width="1"/>
+<text x="894.0" y="366.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">A14</text>
+<text x="894.0" y="284.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#1f6feb" font-weight="normal" xml:space="preserve" transform="rotate(-60 894.0 284.0)">CA16</text>
+<rect x="840.0" y="290.0" width="28.0" height="60.0" rx="3" fill="#1f6feb" stroke="#1f6feb" stroke-width="1"/>
+<text x="854.0" y="366.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">A15</text>
+<text x="854.0" y="284.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#1f6feb" font-weight="normal" xml:space="preserve" transform="rotate(-60 854.0 284.0)">CA2</text>
+<rect x="800.0" y="290.0" width="28.0" height="60.0" rx="3" fill="#1f6feb" stroke="#1f6feb" stroke-width="1"/>
+<text x="814.0" y="366.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">A16</text>
+<text x="814.0" y="284.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#1f6feb" font-weight="normal" xml:space="preserve" transform="rotate(-60 814.0 284.0)">CA17</text>
+<rect x="760.0" y="290.0" width="28.0" height="60.0" rx="3" fill="#1f6feb" stroke="#1f6feb" stroke-width="1"/>
+<text x="774.0" y="366.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">A17</text>
+<text x="774.0" y="284.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#1f6feb" font-weight="normal" xml:space="preserve" transform="rotate(-60 774.0 284.0)">CA1</text>
+<rect x="720.0" y="290.0" width="28.0" height="60.0" rx="3" fill="#57606a" stroke="#57606a" stroke-width="1"/>
+<text x="734.0" y="366.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">A18</text>
+<text x="734.0" y="284.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#57606a" font-weight="normal" xml:space="preserve" transform="rotate(-60 734.0 284.0)">GND</text>
+<rect x="680.0" y="290.0" width="28.0" height="60.0" rx="3" fill="#1a7f37" stroke="#1a7f37" stroke-width="1"/>
+<text x="694.0" y="366.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">A19</text>
+<text x="694.0" y="284.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#1a7f37" font-weight="normal" xml:space="preserve" transform="rotate(-60 694.0 284.0)">CD7</text>
+<rect x="640.0" y="290.0" width="28.0" height="60.0" rx="3" fill="#1a7f37" stroke="#1a7f37" stroke-width="1"/>
+<text x="654.0" y="366.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">A20</text>
+<text x="654.0" y="284.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#1a7f37" font-weight="normal" xml:space="preserve" transform="rotate(-60 654.0 284.0)">CD0</text>
+<rect x="600.0" y="290.0" width="28.0" height="60.0" rx="3" fill="#1a7f37" stroke="#1a7f37" stroke-width="1"/>
+<text x="614.0" y="366.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">A21</text>
+<text x="614.0" y="284.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#1a7f37" font-weight="normal" xml:space="preserve" transform="rotate(-60 614.0 284.0)">CD8</text>
+<rect x="560.0" y="290.0" width="28.0" height="60.0" rx="3" fill="#1a7f37" stroke="#1a7f37" stroke-width="1"/>
+<text x="574.0" y="366.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">A22</text>
+<text x="574.0" y="284.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#1a7f37" font-weight="normal" xml:space="preserve" transform="rotate(-60 574.0 284.0)">CD6</text>
+<rect x="520.0" y="290.0" width="28.0" height="60.0" rx="3" fill="#1a7f37" stroke="#1a7f37" stroke-width="1"/>
+<text x="534.0" y="366.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">A23</text>
+<text x="534.0" y="284.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#1a7f37" font-weight="normal" xml:space="preserve" transform="rotate(-60 534.0 284.0)">CD1</text>
+<rect x="480.0" y="290.0" width="28.0" height="60.0" rx="3" fill="#1a7f37" stroke="#1a7f37" stroke-width="1"/>
+<text x="494.0" y="366.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">A24</text>
+<text x="494.0" y="284.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#1a7f37" font-weight="normal" xml:space="preserve" transform="rotate(-60 494.0 284.0)">CD9</text>
+<rect x="440.0" y="290.0" width="28.0" height="60.0" rx="3" fill="#1a7f37" stroke="#1a7f37" stroke-width="1"/>
+<text x="454.0" y="366.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">A25</text>
+<text x="454.0" y="284.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#1a7f37" font-weight="normal" xml:space="preserve" transform="rotate(-60 454.0 284.0)">CD5</text>
+<rect x="400.0" y="290.0" width="28.0" height="60.0" rx="3" fill="#1a7f37" stroke="#1a7f37" stroke-width="1"/>
+<text x="414.0" y="366.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">A26</text>
+<text x="414.0" y="284.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#1a7f37" font-weight="normal" xml:space="preserve" transform="rotate(-60 414.0 284.0)">CD2</text>
+<rect x="360.0" y="290.0" width="28.0" height="60.0" rx="3" fill="#1a7f37" stroke="#1a7f37" stroke-width="1"/>
+<text x="374.0" y="366.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">A27</text>
+<text x="374.0" y="284.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#1a7f37" font-weight="normal" xml:space="preserve" transform="rotate(-60 374.0 284.0)">CD10</text>
+<rect x="320.0" y="290.0" width="28.0" height="60.0" rx="3" fill="#1a7f37" stroke="#1a7f37" stroke-width="1"/>
+<text x="334.0" y="366.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">A28</text>
+<text x="334.0" y="284.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#1a7f37" font-weight="normal" xml:space="preserve" transform="rotate(-60 334.0 284.0)">CD4</text>
+<rect x="280.0" y="290.0" width="28.0" height="60.0" rx="3" fill="#1a7f37" stroke="#1a7f37" stroke-width="1"/>
+<text x="294.0" y="366.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">A29</text>
+<text x="294.0" y="284.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#1a7f37" font-weight="normal" xml:space="preserve" transform="rotate(-60 294.0 284.0)">CD3</text>
+<rect x="240.0" y="290.0" width="28.0" height="60.0" rx="3" fill="#1a7f37" stroke="#1a7f37" stroke-width="1"/>
+<text x="254.0" y="366.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">A30</text>
+<text x="254.0" y="284.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#1a7f37" font-weight="normal" xml:space="preserve" transform="rotate(-60 254.0 284.0)">CD11</text>
+<rect x="200.0" y="290.0" width="28.0" height="60.0" rx="3" fill="#cf222e" stroke="#cf222e" stroke-width="1"/>
+<text x="214.0" y="366.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">A31</text>
+<text x="214.0" y="284.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#cf222e" font-weight="normal" xml:space="preserve" transform="rotate(-60 214.0 284.0)">+5V</text>
+<rect x="160.0" y="290.0" width="28.0" height="60.0" rx="3" fill="#57606a" stroke="#57606a" stroke-width="1"/>
+<text x="174.0" y="366.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">A32</text>
+<text x="174.0" y="284.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#57606a" font-weight="normal" xml:space="preserve" transform="rotate(-60 174.0 284.0)">GND</text>
+<line x1="150.0" y1="385.0" x2="1440.0" y2="385.0" stroke="#d0d7de" stroke-width="1"/>
+<text x="160.0" y="402.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11" text-anchor="start" fill="#57606a" font-weight="normal" xml:space="preserve">card edge: this side goes into the console slot</text>
+<rect x="20.0" y="427.0" width="12.0" height="12.0" rx="0" fill="#1f6feb" stroke="#1f6feb" stroke-width="1"/>
+<text x="37.0" y="437.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" text-anchor="start" fill="#1f2328" font-weight="normal" xml:space="preserve">address</text>
+<rect x="99.0" y="427.0" width="12.0" height="12.0" rx="0" fill="#1a7f37" stroke="#1a7f37" stroke-width="1"/>
+<text x="116.0" y="437.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" text-anchor="start" fill="#1f2328" font-weight="normal" xml:space="preserve">data</text>
+<rect x="157.0" y="427.0" width="12.0" height="12.0" rx="0" fill="#bf5700" stroke="#bf5700" stroke-width="1"/>
+<text x="174.0" y="437.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" text-anchor="start" fill="#1f2328" font-weight="normal" xml:space="preserve">control</text>
+<rect x="236.0" y="427.0" width="12.0" height="12.0" rx="0" fill="#cf222e" stroke="#cf222e" stroke-width="1"/>
+<text x="253.0" y="437.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" text-anchor="start" fill="#1f2328" font-weight="normal" xml:space="preserve">power</text>
+<rect x="301.0" y="427.0" width="12.0" height="12.0" rx="0" fill="#57606a" stroke="#57606a" stroke-width="1"/>
+<text x="318.0" y="437.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" text-anchor="start" fill="#1f2328" font-weight="normal" xml:space="preserve">ground</text>
+<rect x="373.0" y="427.0" width="12.0" height="12.0" rx="0" fill="#8c959f" stroke="#8c959f" stroke-width="1"/>
+<text x="390.0" y="437.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" text-anchor="start" fill="#1f2328" font-weight="normal" xml:space="preserve">not connected</text></svg>

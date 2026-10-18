@@ -5,7 +5,9 @@ wired that way. Every pin table below is generated from `tools/design.py`, the s
 and board are generated from, so the tables match `16mb_cd32x.kicad_sch` and `16mb_cd32x.kicad_pcb`.
 Design history and review notes are in [`docs/DESIGN.md`](../docs/DESIGN.md).
 
-> **Status:** rev 0.3, fully routed, not built and not tested. Numbers marked *estimate* are
+> **Status:** rev 0.3, fully routed, not built and not tested.
+> The diagrams are drawn by `tools/gen_hw_diagrams.py`, the pin tables by `tools/gen_hw_readme.py`.
+> Both take their data from `tools/design.py`. The pinouts follow the manufacturers' top views. Numbers marked *estimate* are
 > reasoned, not measured.
 
 **Conventions**
@@ -33,27 +35,9 @@ Design history and review notes are in [`docs/DESIGN.md`](../docs/DESIGN.md).
 
 ## 1. Block diagram
 
-```
-                     5 V console side                         3.3 V side                      VSRAM (3.3 V or battery)
- cart edge
- CA1-CA16  ───────────────────────────► U3 74LVC16244 ──► SA0-SA15 ─────────────────────────► U1, U2  A0-A15
- CA17-CA20 ───────────────────────────► U4 74LVC16244 ──► SA16-SA19 ────────────────────────► U1, U2  A16-A19
- CA21, CA1, CA2, /TIME, /UWR,  ┌──────────────┐ PG20 PG21 ──► U4 ──► SA20 SA21 ─────────────────► U1, U2  A20 A21
- CD8-CD10, /RESET ────────────►│ U7 SLG46826  │ PCS0 ───────► U4 ──► S_CE2_0 ───────────────────► U1 CE2
-                               │ (5 V mapper) │ PCS1 ───────► U4 ──► S_CE2_1 ───────────────────► U2 CE2
-                               └──────────────┘
- /CE ─────────────────────────────────────► U4 ──► S_CEIN ──► U8 TPS3613 CEIN ─► CEOUT ─► S_nCE1 ► U1, U2  /CE1
- /OE ─────────────────────────────────────► U4 ──► S_nOE ───────────────────────────────────────► U1, U2  /OE
- /LWR /UWR /OE ───────────────────────────► U6 74LVC08 ──► S_nWE S_nBLE S_nBHE ────────────────► U1, U2  /WE /BLE /BHE
-                                                     └──► nACC ─┐
- /CE ──────────────────────────────────────────────────────────►U10 74LVC1G32 ─► nXCVR ─► U5 /OE
- CD0-CD15 ◄────────────────────────────────► U5 74LVC16245 ◄──► SD0-SD15 ◄──────────────────► U1, U2  IO0-IO15
-                                             DIR = /OE
+![Block diagram](img/block.svg)
 
- +5V (A02, A31) ─► U9 TLV75533 ─► +3V3 ─► U3 U4 U5 U6 U10, U8 VDD
- +5V ─► U7 VDD/VDD2      +5V ─► R2/R3 ─► U8 SENSE (power fail below 4.31 V)
- CR2032 (BT1) ─► U8 VBAT;   U8 VOUT ─► VSRAM ─► U1, U2 VCC  (+ standby pulls R6-R12)
-```
+*Every chip and the signals between them. Colours: blue address, green data, orange control, purple page/chip select, red power.*
 
 U1 is on the front, U2 on the back directly under it. U3/U4 sit on the left next to the address
 fingers, U5 and the SRAMs on the right next to the data fingers.
@@ -72,6 +56,10 @@ The console only sees a 4 MB cart window (68000 A1-A21 plus /CE), so the board s
 - For each access, CA21 picks the register, and its value drives the page lines:
 
 {{pages}}
+
+![Windows and pages](img/pages.svg)
+
+*The two windows, the eight pages, and what the 8 MB build does with pages 4-7.*
 
 So inside a window, CA1-CA20 → SA0-SA19 (the offset inside the 2 MB page), and the page register
 supplies SA20, SA21 and the chip select:
@@ -148,6 +136,10 @@ PG20 = sel[0]   PG21 = sel[1]   PCS1 = sel[2]   PCS0 = !sel[2]
 ```
 
 That's 6 D flip-flops and a handful of LUTs. The full specification for both builds follows.
+
+![GreenPAK mapper logic](img/mapper.svg)
+
+*The mapper inside U7, with the GreenPAK pin numbers. The orange box is the only difference in the 8 MB build.*
 
 ### Mapper specification for the GreenPAK: 16 MB and 8 MB builds
 
@@ -286,6 +278,10 @@ the front, the A row (A01-A32) on the back. Only the pads below are connected. E
 left open, as on v01: A22/A23, video, sound, /AS, /DTACK and the rest. /CE already marks the cart
 area, so the board doesn't need the upper address lines.
 
+![Cart edge fingers](img/edge.svg)
+
+*Every finger of J1 and the net on it; grey fingers are not connected.*
+
 {{edge}}
 
 ## 4. The chips, pin by pin
@@ -330,6 +326,18 @@ are address pins, U2's ball takes U1's net. The same goes for data pins of the s
 Software sees no difference. The only thing this breaks is reading a chip's contents in an external
 programmer, which nothing here does. Swapped pins are marked ⇄ below.
 
+![U1 ball map](img/u1_cy62187.svg)
+
+*U1 ball map in the datasheet's top view (Figure 1), with the nets on this board.*
+
+![U2 ball map](img/u2_cy62187.svg)
+
+*U2 in its own top view: the same ball names, with the swapped address and data nets.*
+
+![U1/U2 stacking](img/stacking.svg)
+
+*How U2 sits under U1, and the 32 stacked ball pairs that share one via.*
+
 {{sram}}
 
 Power: VCC on D6 and E1 (VSRAM), VSS on D1 and E6 (GND), on both chips. Decoupling: C1-C4 100 nF
@@ -349,6 +357,10 @@ and C25 10 µF on VSRAM, next to the BGA escape on the back.
 - **Decoupling:** 100 nF per VCC pin (C5-C8 for U3, C9-C12 for U4), on the back.
 
 **U3** carries CA1-CA16 → SA0-SA15.
+
+![U3 and U4 pinout](img/u3_u4_lvc16244.svg)
+
+*SN74LVC16244A, TSSOP-48 top view as in the TI datasheet, with U3's and U4's nets.*
 
 {{u3}}
 
@@ -379,6 +391,10 @@ read, /OE rose and flipped DIR towards the SRAM while the SRAM's outputs were st
 Supply and decoupling: VCC 3.3 V, the A side drives the console at 3.3 V (see open points),
 C13-C16.
 
+![U5 pinout](img/u5_lvc16245.svg)
+
+*SN74LVC16245A, TSSOP-48 top view as in the TI datasheet.*
+
 {{u5}}
 
 ### U6: TI SN74LVC08APWR, quad 2-input AND, TSSOP-14
@@ -387,6 +403,14 @@ It turns the console's strobes into the SRAM's /WE, /BLE and /BHE, and makes nAC
 enable. All are active-low signals, so an AND gate acts as an active-low OR. The inputs come straight
 from the 5 V cart edge (5 V tolerant). The outputs are 3.3 V, with Ioff, and the gate is decoupled by C17.
 
+![U6 pinout](img/u6_lvc08.svg)
+
+*SN74LVC08A, TSSOP-14 top view as in the TI datasheet.*
+
+![Strobe logic](img/strobes.svg)
+
+*The four U6 gates and U10 as wired on this board.*
+
 {{u6}}
 
 ### U10: TI SN74LVC1G32DBVR, single 2-input OR, SOT-23-5
@@ -394,12 +418,20 @@ from the 5 V cart edge (5 V tolerant). The outputs are 3.3 V, with Ioff, and the
 nXCVR = /CE OR nACC is low only when both are low: the cart is selected *and* a strobe is active. It
 drives U5's two output enables. C26 decouples it.
 
+![U10 pinout](img/u10_lvc1g32.svg)
+
+*SN74LVC1G32, SOT-23-5 (DBV) top view as in the TI datasheet.*
+
 {{u10}}
 
 ### U7: Renesas SLG46826G, GreenPAK configurable mixed-signal IC, TSSOP-20
 
 The mapper, described in [section 2](#why-each-line-goes-to-the-greenpak-u7). It runs at +5 V on
 VDD and VDD2, decoupled by C18 and C24. It is programmed over I2C on J2.
+
+![U7 pinout](img/u7_slg46826.svg)
+
+*SLG46826, TSSOP-20 top view as in the Renesas datasheet.*
 
 {{u7}}
 
@@ -409,6 +441,10 @@ The heart of the battery circuit; [section 7](#7-battery-backup-circuit) explain
 -01 is the adjustable version: its reset threshold is set by the SENSE divider, 1.13 / 1.15 / 1.17 V
 min / typ / max with 12 mV hysteresis.
 
+![U8 pinout](img/u8_tps3613.svg)
+
+*TPS3613-01, MSOP-10 (DGS) top view as in the TI datasheet.*
+
 {{u8}}
 
 ### U9: TI TLV75533PDBVR, 3.3 V 500 mA LDO, SOT-23-5
@@ -416,6 +452,10 @@ min / typ / max with 12 mV hysteresis.
 It makes +3V3 from the console's +5 V for U3, U4, U5, U6, U10 and U8 VDD, and through U8 for the
 SRAMs. The datasheet asks for at least 1 µF effective on IN and OUT. 2.2 µF X5R/X7R parts (C21, C22)
 leave margin for DC-bias derating.
+
+![U9 pinout](img/u9_tlv75533.svg)
+
+*TLV75533P, SOT-23-5 (DBV) top view as in the TI datasheet.*
 
 {{u9}}
 
@@ -446,6 +486,10 @@ leave margin for DC-bias derating.
 | /CART | B32 | Cart present (driven by this board) | SW1 / R1 |
 
 ### What each bus cycle does on the board
+
+![Bus cycle timing](img/bus_timing.svg)
+
+*A word read, a byte or word write, and a page-register write, as seen at the board.*
 
 | Cycle | /CE | /OE | /LWR | /UWR | SRAM /CE1 | /WE | /BLE | /BHE | SRAM /OE | U5 | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -497,6 +541,10 @@ chip answers a cart access is decided by CE2 (the page), and which word inside i
 
 ## 7. Battery-backup circuit
 
+![Battery-backup circuit](img/battery.svg)
+
+*U8 with the LDO, the cell, the SENSE divider and the standby pulls.*
+
 ### Parts
 
 - **BT1:** CR2032, about 220 mAh.
@@ -527,6 +575,10 @@ chip answers a cart access is decided by CE2 (the page), and which word inside i
 - **Battery current of U8 itself:** 0.5 µA max in battery mode.
 
 ### What happens, step by step
+
+![Power sequence](img/power_timing.svg)
+
+*What U8 does to /CE1 and the SRAM supply at power-on and power-off.*
 
 1. **Console off.**
    - VOUT = VBAT ≈ 3.0 V feeds both SRAMs. Their data-retention minimum is 1.5 V.

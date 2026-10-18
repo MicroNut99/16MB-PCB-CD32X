@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="700" viewBox="0 0 1180 700"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#424a53"/></marker></defs><rect width="100%" height="100%" fill="#ffffff"/><text x="20.0" y="30.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="18" text-anchor="start" fill="#1f2328" font-weight="bold" xml:space="preserve">SRAM strobe logic: U6 74LVC08 (4 x AND) and U10 74LVC1G32 (OR)</text>
+<text x="20.0" y="50.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" text-anchor="start" fill="#57606a" font-weight="normal" xml:space="preserve">All signals are active low, so each AND gate works as an active-low OR. Inputs straight from the 5 V cart edge (5 V tolerant); outputs 3.3 V.</text>
+<path d="M260,90 h35 a25,25 0 0 1 0,50 h-35 z" fill="#f6f8fa" stroke="#424a53" stroke-width="2"/>
+<text x="285.0" y="120.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11" text-anchor="middle" fill="#1f2328" font-weight="bold" xml:space="preserve">U6-1</text>
+<line x1="140.0" y1="105.0" x2="260.0" y2="105.0" stroke="#bf5700" stroke-width="2"/>
+<text x="136.0" y="109.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#bf5700" font-weight="bold" xml:space="preserve">/LWR (1)</text>
+<line x1="140.0" y1="125.0" x2="260.0" y2="125.0" stroke="#bf5700" stroke-width="2"/>
+<text x="136.0" y="129.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#bf5700" font-weight="bold" xml:space="preserve">/UWR (2)</text>
+<line x1="320.0" y1="115.0" x2="410.0" y2="115.0" stroke="#bf5700" stroke-width="2" marker-end="url(#arr)"/>
+<text x="416.0" y="119.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#bf5700" font-weight="bold" xml:space="preserve">S_nWE (3) → SRAM /WE, both chips</text>
+<path d="M260,175 h35 a25,25 0 0 1 0,50 h-35 z" fill="#f6f8fa" stroke="#424a53" stroke-width="2"/>
+<text x="285.0" y="205.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11" text-anchor="middle" fill="#1f2328" font-weight="bold" xml:space="preserve">U6-2</text>
+<line x1="140.0" y1="190.0" x2="260.0" y2="190.0" stroke="#bf5700" stroke-width="2"/>
+<text x="136.0" y="194.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#bf5700" font-weight="bold" xml:space="preserve">/LWR (4)</text>
+<line x1="140.0" y1="210.0" x2="260.0" y2="210.0" stroke="#bf5700" stroke-width="2"/>
+<text x="136.0" y="214.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#bf5700" font-weight="bold" xml:space="preserve">/OE (5)</text>
+<line x1="320.0" y1="200.0" x2="410.0" y2="200.0" stroke="#bf5700" stroke-width="2" marker-end="url(#arr)"/>
+<text x="416.0" y="204.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#bf5700" font-weight="bold" xml:space="preserve">S_nBLE (6) → SRAM /BLE  (IO0-IO7)</text>
+<path d="M260,260 h35 a25,25 0 0 1 0,50 h-35 z" fill="#f6f8fa" stroke="#424a53" stroke-width="2"/>
+<text x="285.0" y="290.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11" text-anchor="middle" fill="#1f2328" font-weight="bold" xml:space="preserve">U6-3</text>
+<line x1="140.0" y1="275.0" x2="260.0" y2="275.0" stroke="#bf5700" stroke-width="2"/>
+<text x="136.0" y="279.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#bf5700" font-weight="bold" xml:space="preserve">/UWR (9)</text>
+<line x1="140.0" y1="295.0" x2="260.0" y2="295.0" stroke="#bf5700" stroke-width="2"/>
+<text x="136.0" y="299.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#bf5700" font-weight="bold" xml:space="preserve">/OE (10)</text>
+<line x1="320.0" y1="285.0" x2="410.0" y2="285.0" stroke="#bf5700" stroke-width="2" marker-end="url(#arr)"/>
+<text x="416.0" y="289.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#bf5700" font-weight="bold" xml:space="preserve">S_nBHE (8) → SRAM /BHE  (IO8-IO15)</text>
+<path d="M260,345 h35 a25,25 0 0 1 0,50 h-35 z" fill="#f6f8fa" stroke="#424a53" stroke-width="2"/>
+<text x="285.0" y="375.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11" text-anchor="middle" fill="#1f2328" font-weight="bold" xml:space="preserve">U6-4</text>
+<line x1="140.0" y1="360.0" x2="260.0" y2="360.0" stroke="#bf5700" stroke-width="2"/>
+<text x="136.0" y="364.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#bf5700" font-weight="bold" xml:space="preserve">/OE (12)</text>
+<line x1="140.0" y1="380.0" x2="260.0" y2="380.0" stroke="#bf5700" stroke-width="2"/>
+<text x="136.0" y="384.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#bf5700" font-weight="bold" xml:space="preserve">S_nWE (13)</text>
+<line x1="320.0" y1="370.0" x2="410.0" y2="370.0" stroke="#bf5700" stroke-width="2" marker-end="url(#arr)"/>
+<text x="416.0" y="374.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#bf5700" font-weight="bold" xml:space="preserve">nACC (11) → U10 pin 2</text>
+<path d="M775,430 q55,0 75,25 q-20,25 -75,25 q15,-25 0,-50 z" fill="#f6f8fa" stroke="#424a53" stroke-width="2"/>
+<text x="805.0" y="460.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11" text-anchor="middle" fill="#1f2328" font-weight="bold" xml:space="preserve">U10</text>
+<line x1="660.0" y1="445.0" x2="783.0" y2="445.0" stroke="#bf5700" stroke-width="2"/>
+<text x="656.0" y="449.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#bf5700" font-weight="bold" xml:space="preserve">/CE (1), cart edge B17</text>
+<line x1="660.0" y1="465.0" x2="783.0" y2="465.0" stroke="#bf5700" stroke-width="2"/>
+<text x="656.0" y="469.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#bf5700" font-weight="bold" xml:space="preserve">nACC (2), from U6-4</text>
+<line x1="850.0" y1="455.0" x2="940.0" y2="455.0" stroke="#bf5700" stroke-width="2" marker-end="url(#arr)"/>
+<text x="946.0" y="459.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#bf5700" font-weight="bold" xml:space="preserve">nXCVR (4) → U5 1OE, 2OE</text>
+<text x="40.0" y="545.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#1f2328" font-weight="normal" xml:space="preserve">/WE  = /LWR · /UWR        low when either write strobe is low</text>
+<text x="40.0" y="567.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#1f2328" font-weight="normal" xml:space="preserve">/BLE = /LWR · /OE         low on a low-byte write or on any read</text>
+<text x="40.0" y="589.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#1f2328" font-weight="normal" xml:space="preserve">/BHE = /UWR · /OE         low on a high-byte write or on any read</text>
+<text x="40.0" y="611.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#1f2328" font-weight="normal" xml:space="preserve">nACC = /OE · /WE          low during any read or write strobe</text>
+<text x="40.0" y="633.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#1f2328" font-weight="normal" xml:space="preserve">nXCVR = /CE + nACC        low only while the cart is selected AND a strobe is low</text>
+<text x="40.0" y="523.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" text-anchor="start" fill="#1f2328" font-weight="bold" xml:space="preserve">Equations (· = AND, + = OR, on active-low signals):</text>
+<text x="20.0" y="680.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" text-anchor="start" fill="#1f2328" font-weight="normal" xml:space="preserve">Pin numbers in brackets. U6 is not gated by /CE: its outputs pulse on every 68000 write, and the SRAMs ignore them unless /CE1 is low.</text></svg>

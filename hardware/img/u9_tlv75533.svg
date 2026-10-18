@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="260" viewBox="0 0 760 260"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#424a53"/></marker></defs><rect width="100%" height="100%" fill="#ffffff"/><text x="20.0" y="28.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="17" text-anchor="start" fill="#1f2328" font-weight="bold" xml:space="preserve">U9 · TI TLV75533P 3.3 V 500 mA LDO</text>
+<text x="20.0" y="48.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" text-anchor="start" fill="#57606a" font-weight="normal" xml:space="preserve">SOT-23-5 (DBV) · top view · pinout per TI datasheet</text>
+<rect x="119.2" y="92.0" width="230.0" height="82.0" rx="6" fill="#f6f8fa" stroke="#424a53" stroke-width="2"/>
+<circle cx="131.2" cy="104.0" r="4.0" fill="#424a53" stroke="#424a53" stroke-width="1.5"/>
+<text x="234.2" y="137.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="15" text-anchor="middle" fill="#1f2328" font-weight="bold" xml:space="preserve">U9</text>
+<text x="234.2" y="155.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">TLV75533PDBVR</text>
+<text x="41.6" y="80.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" text-anchor="middle" fill="#1f2328" font-weight="bold" xml:space="preserve">U9</text>
+<text x="426.8" y="80.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" text-anchor="middle" fill="#1f2328" font-weight="bold" xml:space="preserve">U9</text>
+<line x1="93.2" y1="111.0" x2="119.2" y2="111.0" stroke="#424a53" stroke-width="2"/>
+<text x="89.2" y="115.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="end" fill="#57606a" font-weight="normal" xml:space="preserve">1</text>
+<text x="127.2" y="115.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#1f2328" font-weight="bold" xml:space="preserve">IN</text>
+<text x="55.2" y="115.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#cf222e" font-weight="normal" xml:space="preserve">+5V</text>
+<line x1="93.2" y1="133.0" x2="119.2" y2="133.0" stroke="#424a53" stroke-width="2"/>
+<text x="89.2" y="137.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="end" fill="#57606a" font-weight="normal" xml:space="preserve">2</text>
+<text x="127.2" y="137.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#1f2328" font-weight="bold" xml:space="preserve">GND</text>
+<text x="55.2" y="137.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#57606a" font-weight="normal" xml:space="preserve">GND</text>
+<line x1="93.2" y1="155.0" x2="119.2" y2="155.0" stroke="#424a53" stroke-width="2"/>
+<text x="89.2" y="159.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="end" fill="#57606a" font-weight="normal" xml:space="preserve">3</text>
+<text x="127.2" y="159.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#1f2328" font-weight="bold" xml:space="preserve">EN</text>
+<text x="55.2" y="159.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#cf222e" font-weight="normal" xml:space="preserve">+5V</text>
+<line x1="349.2" y1="111.0" x2="375.2" y2="111.0" stroke="#424a53" stroke-width="2"/>
+<text x="379.2" y="115.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#57606a" font-weight="normal" xml:space="preserve">5</text>
+<text x="341.2" y="115.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#1f2328" font-weight="bold" xml:space="preserve">OUT</text>
+<text x="413.2" y="115.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#cf222e" font-weight="normal" xml:space="preserve">+3V3</text>
+<line x1="349.2" y1="155.0" x2="375.2" y2="155.0" stroke="#424a53" stroke-width="2"/>
+<text x="379.2" y="159.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="start" fill="#57606a" font-weight="normal" xml:space="preserve">4</text>
+<text x="341.2" y="159.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#1f2328" font-weight="bold" xml:space="preserve">NC</text>
+<text x="413.2" y="159.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#8c959f" font-weight="normal" xml:space="preserve">n.c.</text>
+<text x="20.0" y="204.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" text-anchor="start" fill="#1f2328" font-weight="normal" xml:space="preserve">C21 2.2 µF on IN, C22 2.2 µF on OUT (datasheet minimum 1 µF effective).</text>
+<rect x="20.0" y="225.0" width="12.0" height="12.0" rx="0" fill="#1f6feb" stroke="#1f6feb" stroke-width="1"/>
+<text x="37.0" y="235.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" text-anchor="start" fill="#1f2328" font-weight="normal" xml:space="preserve">address</text>
+<rect x="99.0" y="225.0" width="12.0" height="12.0" rx="0" fill="#1a7f37" stroke="#1a7f37" stroke-width="1"/>
+<text x="116.0" y="235.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" text-anchor="start" fill="#1f2328" font-weight="normal" xml:space="preserve">data</text>
+<rect x="157.0" y="225.0" width="12.0" height="12.0" rx="0" fill="#bf5700" stroke="#bf5700" stroke-width="1"/>
+<text x="174.0" y="235.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" text-anchor="start" fill="#1f2328" font-weight="normal" xml:space="preserve">control</text>
+<rect x="236.0" y="225.0" width="12.0" height="12.0" rx="0" fill="#8250df" stroke="#8250df" stroke-width="1"/>
+<text x="253.0" y="235.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" text-anchor="start" fill="#1f2328" font-weight="normal" xml:space="preserve">page / chip select</text>
+<rect x="392.0" y="225.0" width="12.0" height="12.0" rx="0" fill="#cf222e" stroke="#cf222e" stroke-width="1"/>
+<text x="409.0" y="235.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" text-anchor="start" fill="#1f2328" font-weight="normal" xml:space="preserve">power</text>
+<rect x="457.0" y="225.0" width="12.0" height="12.0" rx="0" fill="#57606a" stroke="#57606a" stroke-width="1"/>
+<text x="474.0" y="235.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" text-anchor="start" fill="#1f2328" font-weight="normal" xml:space="preserve">ground</text>
+<rect x="529.0" y="225.0" width="12.0" height="12.0" rx="0" fill="#8c959f" stroke="#8c959f" stroke-width="1"/>
+<text x="546.0" y="235.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" text-anchor="start" fill="#1f2328" font-weight="normal" xml:space="preserve">not connected</text></svg>

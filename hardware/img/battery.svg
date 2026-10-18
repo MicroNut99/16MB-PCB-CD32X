@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="640" viewBox="0 0 1260 640"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#424a53"/></marker></defs><rect width="100%" height="100%" fill="#ffffff"/><text x="20.0" y="30.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="18" text-anchor="start" fill="#1f2328" font-weight="bold" xml:space="preserve">Battery-backup circuit: U8 TPS3613-01 (TI), CR2032 and the standby pulls</text>
+<text x="20.0" y="50.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" text-anchor="start" fill="#57606a" font-weight="normal" xml:space="preserve">VOUT = VDD (0.6 Ω) while power is good; VOUT = VBAT (8 Ω) once reset is active and VBAT &gt; VDD. CEOUT follows CEIN only while reset is inactive.</text>
+<rect x="520.0" y="140.0" width="230.0" height="320.0" rx="6" fill="#f6f8fa" stroke="#424a53" stroke-width="2"/>
+<text x="635.0" y="166.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="15" text-anchor="middle" fill="#1f2328" font-weight="bold" xml:space="preserve">U8 TPS3613-01</text>
+<text x="635.0" y="183.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">MSOP-10 (DGS)</text>
+<line x1="490.0" y1="200.0" x2="520.0" y2="200.0" stroke="#424a53" stroke-width="2"/>
+<text x="528.0" y="204.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#1f2328" font-weight="bold" xml:space="preserve">2 VDD</text>
+<line x1="490.0" y1="250.0" x2="520.0" y2="250.0" stroke="#424a53" stroke-width="2"/>
+<text x="528.0" y="254.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#1f2328" font-weight="bold" xml:space="preserve">10 VBAT</text>
+<line x1="490.0" y1="330.0" x2="520.0" y2="330.0" stroke="#424a53" stroke-width="2"/>
+<text x="528.0" y="334.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#1f2328" font-weight="bold" xml:space="preserve">8 SENSE</text>
+<line x1="490.0" y1="380.0" x2="520.0" y2="380.0" stroke="#424a53" stroke-width="2"/>
+<text x="528.0" y="384.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#1f2328" font-weight="bold" xml:space="preserve">5 CEIN</text>
+<line x1="490.0" y1="430.0" x2="520.0" y2="430.0" stroke="#424a53" stroke-width="2"/>
+<text x="528.0" y="434.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#1f2328" font-weight="bold" xml:space="preserve">4 /MR</text>
+<line x1="750.0" y1="200.0" x2="780.0" y2="200.0" stroke="#424a53" stroke-width="2"/>
+<text x="742.0" y="204.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#1f2328" font-weight="bold" xml:space="preserve">1 VOUT</text>
+<line x1="750.0" y1="380.0" x2="780.0" y2="380.0" stroke="#424a53" stroke-width="2"/>
+<text x="742.0" y="384.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#1f2328" font-weight="bold" xml:space="preserve">6 CEOUT</text>
+<line x1="750.0" y1="430.0" x2="780.0" y2="430.0" stroke="#424a53" stroke-width="2"/>
+<text x="742.0" y="434.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#1f2328" font-weight="bold" xml:space="preserve">3 GND</text>
+<text x="635.0" y="262.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">switch VDD ⇄ VBAT</text>
+<text x="635.0" y="300.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">reset while SENSE &lt; 1.15 V</text>
+<text x="635.0" y="315.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">and 60-140 ms after</text>
+<text x="635.0" y="345.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">CE gate off in reset</text>
+<line x1="790.0" y1="430.0" x2="790.0" y2="438.0" stroke="#57606a" stroke-width="2"/>
+<line x1="782.0" y1="438.0" x2="798.0" y2="438.0" stroke="#57606a" stroke-width="2"/>
+<line x1="785.0" y1="442.0" x2="795.0" y2="442.0" stroke="#57606a" stroke-width="2"/>
+<line x1="788.0" y1="446.0" x2="792.0" y2="446.0" stroke="#57606a" stroke-width="2"/>
+<line x1="780.0" y1="430.0" x2="790.0" y2="430.0" stroke="#57606a" stroke-width="2"/>
+<text x="20.0" y="204.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" text-anchor="start" fill="#cf222e" font-weight="bold" xml:space="preserve">+5V</text>
+<line x1="55.0" y1="200.0" x2="160.0" y2="200.0" stroke="#cf222e" stroke-width="2.2"/>
+<circle cx="90.0" cy="200.0" r="3.0" fill="#cf222e" stroke="#cf222e" stroke-width="1.5"/>
+<rect x="160.0" y="175.0" width="160.0" height="50.0" rx="6" fill="#f6f8fa" stroke="#424a53" stroke-width="2"/>
+<text x="240.0" y="194.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="bold" xml:space="preserve">U9 TLV75533</text>
+<text x="240.0" y="212.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">C21 / C22 2.2 µF</text>
+<line x1="320.0" y1="200.0" x2="490.0" y2="200.0" stroke="#cf222e" stroke-width="2.2"/>
+<text x="405.0" y="194.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="middle" fill="#cf222e" font-weight="bold" xml:space="preserve">+3V3 (VDD)</text>
+<text x="405.0" y="216.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">C19 100 nF</text>
+<line x1="90.0" y1="200.0" x2="90.0" y2="212.0" stroke="#424a53" stroke-width="2"/>
+<rect x="82.0" y="212.0" width="16.0" height="76.0" rx="0" fill="#ffffff" stroke="#424a53" stroke-width="1.8"/>
+<line x1="90.0" y1="288.0" x2="90.0" y2="300.0" stroke="#424a53" stroke-width="2"/>
+<text x="104.0" y="254.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#1f2328" font-weight="normal" xml:space="preserve">R2 330k</text>
+<circle cx="90.0" cy="330.0" r="3.0" fill="#424a53" stroke="#424a53" stroke-width="1.5"/>
+<line x1="90.0" y1="300.0" x2="90.0" y2="330.0" stroke="#424a53" stroke-width="2"/>
+<line x1="90.0" y1="330.0" x2="90.0" y2="342.0" stroke="#424a53" stroke-width="2"/>
+<rect x="82.0" y="342.0" width="16.0" height="86.0" rx="0" fill="#ffffff" stroke="#424a53" stroke-width="1.8"/>
+<line x1="90.0" y1="428.0" x2="90.0" y2="440.0" stroke="#424a53" stroke-width="2"/>
+<text x="104.0" y="389.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#1f2328" font-weight="normal" xml:space="preserve">R3 120k</text>
+<line x1="90.0" y1="440.0" x2="90.0" y2="448.0" stroke="#57606a" stroke-width="2"/>
+<line x1="82.0" y1="448.0" x2="98.0" y2="448.0" stroke="#57606a" stroke-width="2"/>
+<line x1="85.0" y1="452.0" x2="95.0" y2="452.0" stroke="#57606a" stroke-width="2"/>
+<line x1="88.0" y1="456.0" x2="92.0" y2="456.0" stroke="#57606a" stroke-width="2"/>
+<line x1="90.0" y1="330.0" x2="490.0" y2="330.0" stroke="#424a53" stroke-width="2"/>
+<text x="300.0" y="324.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="middle" fill="#1f2328" font-weight="normal" xml:space="preserve">SENSE = +5V × 120k / 450k</text>
+<line x1="420.0" y1="250.0" x2="490.0" y2="250.0" stroke="#cf222e" stroke-width="2.2"/>
+<text x="455.0" y="244.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="middle" fill="#cf222e" font-weight="bold" xml:space="preserve">VBAT</text>
+<line x1="420.0" y1="250.0" x2="420.0" y2="266.0" stroke="#cf222e" stroke-width="2"/>
+<line x1="400.0" y1="266.0" x2="440.0" y2="266.0" stroke="#cf222e" stroke-width="3"/>
+<line x1="408.0" y1="274.0" x2="432.0" y2="274.0" stroke="#cf222e" stroke-width="3"/>
+<line x1="420.0" y1="274.0" x2="420.0" y2="282.0" stroke="#57606a" stroke-width="2"/>
+<line x1="420.0" y1="282.0" x2="420.0" y2="290.0" stroke="#57606a" stroke-width="2"/>
+<line x1="412.0" y1="290.0" x2="428.0" y2="290.0" stroke="#57606a" stroke-width="2"/>
+<line x1="415.0" y1="294.0" x2="425.0" y2="294.0" stroke="#57606a" stroke-width="2"/>
+<line x1="418.0" y1="298.0" x2="422.0" y2="298.0" stroke="#57606a" stroke-width="2"/>
+<text x="392.0" y="270.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" text-anchor="end" fill="#1f2328" font-weight="bold" xml:space="preserve">BT1</text>
+<text x="392.0" y="286.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11" text-anchor="end" fill="#57606a" font-weight="normal" xml:space="preserve">CR2032</text>
+<text x="200.0" y="384.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#bf5700" font-weight="bold" xml:space="preserve">/CE (B17) → U4 → S_CEIN</text>
+<line x1="390.0" y1="380.0" x2="490.0" y2="380.0" stroke="#bf5700" stroke-width="2"/>
+<text x="200.0" y="434.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#cf222e" font-weight="normal" xml:space="preserve">+3V3 (manual reset unused)</text>
+<line x1="400.0" y1="430.0" x2="490.0" y2="430.0" stroke="#cf222e" stroke-width="1.5" stroke-dasharray="4,3"/>
+<line x1="780.0" y1="200.0" x2="930.0" y2="200.0" stroke="#cf222e" stroke-width="2.6"/>
+<text x="855.0" y="194.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" text-anchor="middle" fill="#cf222e" font-weight="bold" xml:space="preserve">VSRAM</text>
+<text x="855.0" y="218.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">C20 1 µF, C25 10 µF,</text>
+<text x="855.0" y="232.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">C1-C4 100 nF</text>
+<line x1="780.0" y1="380.0" x2="930.0" y2="380.0" stroke="#bf5700" stroke-width="2.2"/>
+<text x="855.0" y="374.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="middle" fill="#bf5700" font-weight="bold" xml:space="preserve">S_nCE1</text>
+<text x="855.0" y="398.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">= VOUT during reset</text>
+<rect x="930.0" y="140.0" width="310.0" height="320.0" rx="6" fill="#f3f0ff" stroke="#8250df" stroke-width="2"/>
+<text x="1085.0" y="166.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="bold" xml:space="preserve">U1, U2 CY62187EV30</text>
+<text x="944.0" y="204.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#cf222e" font-weight="bold" xml:space="preserve">VCC (D6, E1) ← VSRAM</text>
+<text x="944.0" y="250.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#8250df" font-weight="bold" xml:space="preserve">CE2 (A6): R6 / R7 100k to GND</text>
+<text x="944.0" y="274.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#1f6feb" font-weight="bold" xml:space="preserve">A20 (H6), A21 (E3): R8 / R9 100k</text>
+<text x="944.0" y="290.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#1f6feb" font-weight="bold" xml:space="preserve">   to GND</text>
+<text x="944.0" y="316.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#bf5700" font-weight="bold" xml:space="preserve">/BLE (A1), /BHE (B2): R10 / R11</text>
+<text x="944.0" y="332.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#bf5700" font-weight="bold" xml:space="preserve">   47k to VSRAM</text>
+<text x="944.0" y="356.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#bf5700" font-weight="bold" xml:space="preserve">/WE (G5): R12 47k to VSRAM</text>
+<text x="944.0" y="384.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#bf5700" font-weight="bold" xml:space="preserve">/CE1 (B5) ← S_nCE1</text>
+<text x="944.0" y="430.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" fill="#57606a" font-weight="bold" xml:space="preserve">VSS (D1, E6) → GND</text>
+<text x="944.0" y="410.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11" text-anchor="start" fill="#57606a" font-weight="normal" xml:space="preserve">data retention: VCC ≥ 1.5 V</text>
+<text x="20.0" y="510.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" text-anchor="start" fill="#1f2328" font-weight="normal" xml:space="preserve">Trip point: reset while SENSE &lt; 1.15 V (1.13-1.17 V), i.e. +5V below 4.31 V (4.24-4.39 V); hysteresis 12 mV at SENSE ≈ 45 mV at +5V.</text>
+<text x="20.0" y="532.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" text-anchor="start" fill="#1f2328" font-weight="normal" xml:space="preserve">Power-off: /CE1 is forced high first (a write already under way may finish, ≤ 15 µs); VOUT moves to the cell only once VDD &lt; VBAT.</text>
+<text x="20.0" y="554.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" text-anchor="start" fill="#1f2328" font-weight="normal" xml:space="preserve">Power-on: VOUT returns to VDD; /CE1 stays blocked for 60-140 ms after +5V is back above the trip point.</text>
+<text x="20.0" y="576.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" text-anchor="start" fill="#1f2328" font-weight="normal" xml:space="preserve">Standby (console off): buffers and GreenPAK are unpowered with high-impedance outputs (Ioff). The pulls hold CE1, CE2, A20, A21,</text>
+<text x="20.0" y="598.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" text-anchor="start" fill="#1f2328" font-weight="normal" xml:space="preserve">/BLE and /BHE at CMOS levels, as the datasheet requires for ISB2 = 8 µA typ / 48 µA max per chip. U8 itself: 0.5 µA max from VBAT.</text></svg>
