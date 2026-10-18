@@ -161,7 +161,7 @@ def edge_table():
         'nCE': ('in', 'cart chip enable (/CE0): low while the 68000 addresses the cart area', 'U10 A, U4 3A1 → U8 CEIN → SRAM /CE1'),
         'nOE': ('in', 'output enable: low on reads', 'U4 3A2 → SRAM /OE; U5 DIR; U6 gates 2-4'),
         'nLWR': ('in', 'lower (odd) byte write strobe, D0-D7', 'U6 gates 1, 2'),
-        'nCAS2': ('in', '/CAS2: low on a 68000 access to the cart area; qualifies every SRAM write', 'U11 B → SRAM /WE'),
+        'nCAS2': ('in', '/CAS2: low on a 68000 access to 0x000000-0x7FFFFF; qualifies every SRAM write', 'U11 B → SRAM /WE; R13 100k pull-up'),
         'nUWR': ('in', 'upper (even) byte write strobe, D8-D15', 'U6 gates 1, 3; GreenPAK IO1 (register clock)'),
         'nTIME': ('in', 'low for accesses to 0xA13000-0xA130FF', 'GreenPAK IO0'),
         'nRESET': ('in', 'system reset', 'GreenPAK IO5'),

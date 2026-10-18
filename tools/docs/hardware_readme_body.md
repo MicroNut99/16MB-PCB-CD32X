@@ -449,8 +449,11 @@ board is based on, makes with its 74HC138 (enabled by B21).
 Why it's needed: through the 32X, the cart's /CE can be low while the SH2 reads the cart, and the
 68000 may meanwhile write somewhere else, such as the VDP or work RAM. That write's /LWR or /UWR
 reaches the cart edge too. Without /CAS2, it would land in the selected SRAM as a garbage write.
-/CAS2 is only low when the 68000's access is really aimed at the cart. The qualified /WE also feeds
-U6 gate 4, so such a stray strobe can't switch U5 on either. C28 decouples U11.
+/CAS2 is low for 68000 reads and writes in 0x000000-0x7FFFFF (logic-analyser measurements posted by
+Charles MacDonald), which covers the cart at 0x000000 and at 0x400000 in Sega CD mode, and not for
+0xA130xx. The qualified /WE also feeds U6 gate 4, so a stray strobe can't switch U5 on either. C28
+decouples U11. R13 (100k to +5V) holds /CAS2 high, meaning no writes, on a console that doesn't drive
+B21 (the Genesis 3 reportedly lacks it); a console that drives it isn't affected.
 
 ![U11 pinout](img/u11_lvc1g32.svg)
 
@@ -680,9 +683,11 @@ data latched (*estimate*).
 | Page select | CA21 → GreenPAK LUTs → U4 → SRAM A20/A21/CE2 → tAA/tACE 55 ns → U5 | ≈ 100 ns; check the GreenPAK macrocell delays |
 
 **Writes:**
-- U5 turns on when the strobe falls. The data reaches the SRAM about 15 ns later.
-- The SRAM needs tSD = 25 ns data setup before the strobe rises, and the strobe is held for well
-  over 100 ns.
+- The SRAMs' /WE pulse is the overlap of /CAS2 and the write strobe. On a plain Mega Drive /CAS2 is
+  about 150 ns wide inside the 200 ns strobes (measured by others; not measured through the 32X).
+  The SRAM needs tPWE ≥ 40 ns and tSCE ≥ 45 ns.
+- U5 turns on when /WE falls. The data reaches the SRAM about 15 ns later.
+- The SRAM needs tSD = 25 ns data setup before /WE rises: about 135 ns are left inside a 150 ns /WE.
 - At the end of the write, /WE rises after two gates (U6, U11) but U5 turns off after four (U6, U11, U6 gate 4, U10), and then U5's own delay.
   So data holds past write end, which tHD = 0 ns asks for.
 
@@ -815,6 +820,15 @@ The 4 MB v01 board is the one for that chip.
 - **The GreenPAK project** has to be made in GreenPAK Designer from the logic in
   [section 2](#why-each-line-goes-to-the-greenpak-u7).
 - **The fab's hole-to-copper minimum** must be 0.25 mm or less.
+- **32-bit word and long reads and writes:** run the two diagnostic ROMs from MD-32X-RAM-Cart-32Bit
+  (`32bit_Longs_only_Diag.zip`): they should pass on this board as they do on the base cart.
+- **Page registers with the 32X adapter enabled:** Charles MacDonald reports that with the adapter
+  enabled (ADEN = 1), /LWR isn't pulsed for writes to the /TIME area. These registers use /UWR, and
+  the 32X manual itself defines bank registers at 0xA130F1-FF written with RV = 1, but nobody
+  confirms /UWR gets through. Test it. Until then, software should set pages before enabling the
+  adapter, or with RV = 1 as the manual's `AllBankSet` does.
+- **/CAS2 through the 32X:** check on a scope that /CAS2 at B21 covers the /LWR and /UWR pulses of
+  a cart write in Sega CD + 32X mode.
 
 ---
 

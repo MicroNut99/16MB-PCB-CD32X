@@ -279,6 +279,7 @@ RES = [  # ref, value, net1, net2, why
     ('R10', '47k', 'VSRAM', 'S_nBLE', 'BLE at CMOS level in standby (datasheet); 47k against LVC Ioff (review)'),
     ('R11', '47k', 'VSRAM', 'S_nBHE', 'BHE at CMOS level in standby (datasheet)'),
     ('R12', '47k', 'VSRAM', 'S_nWE', 'no stray write while U6 is unpowered'),
+    ('R13', '100k', '+5V', 'nCAS2', '/CAS2 high (no writes) if a console does not drive B21 (review, rev 0.4)'),
 ]
 for ref, val, a, b, why in RES:
     PARTS[ref] = ('R', val, {'1': a, '2': b})
@@ -361,7 +362,7 @@ PLACE = {  # ref: (x, y)   centre of the symbol
 PLACE_SMALL = {
     'R1': (67.31, 133.35), 'C27': (57.15, 133.35),
     'R6': (78.74, 180.34), 'R7': (88.9, 180.34), 'R8': (99.06, 180.34), 'R9': (109.22, 180.34),
-    'R10': (78.74, 233.68), 'R11': (88.9, 233.68), 'R12': (99.06, 233.68),
+    'R10': (78.74, 233.68), 'R11': (88.9, 233.68), 'R12': (99.06, 233.68), 'R13': (111.76, 233.68),
     'C17': (25.4, 254.0),
     'C5': (114.3, 111.76), 'C6': (121.92, 111.76), 'C7': (129.54, 111.76), 'C8': (137.16, 111.76),
     'C9': (175.26, 111.76), 'C10': (182.88, 111.76), 'C11': (190.5, 111.76), 'C12': (198.12, 111.76),

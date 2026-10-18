@@ -12,7 +12,7 @@
 | `docs/DESIGN.md` | how it works: memory map, mapper registers, GreenPAK logic, battery backup, open items |
 | `docs/NETLIST.md` | every net and its pins, for checking against the datasheets |
 | `BOM.csv` | parts list |
-| `hardware/16mb_cd32x-pos.csv` | pick-and-place (JLCPCB CPL style: designator, X/Y from the board's lower-left corner, rotation, side). Check the rotations in the fab's preview |
+| `hardware/16mb_cd32x-pos.csv` | pick-and-place, written by `tools/gen_pos.py` (JLCPCB CPL style: designator, X/Y from the board's lower-left corner, rotation, side). Check the rotations in the fab's preview |
 | `tools/design.py` | **the circuit as data**; the schematic is generated from it |
 | `tools/gen_schematic.py`, `tools/gen_bga_footprint.py` | generators |
 | `tools/check_schematic.py` | reads the schematic back and checks it against `design.py` |

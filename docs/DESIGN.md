@@ -149,6 +149,14 @@ feeds U6 gate 4 (nACC), so a stray strobe can't turn U5 on. The GreenPAK (U7) is
 registers only listen at 0xA130xx (/TIME). Earlier notes here said the /CE gating made /CAS2
 unnecessary; that was wrong.
 
+Review of rev 0.4 (Fable, Oct 17): equivalent to the base design in every 68000 cycle, and safer on a
+68000 write elsewhere during an SH2 read (U5 stays off too). Added R13 (100k, /CAS2 to +5V) so
+writes are blocked on a console that doesn't drive B21. Noted: the base design's KiCad files differ
+from the cart as built (some 74HCT08 and 138 pins unrouted, the 08's output shorted to its input), so
+its logic is taken from the user's description. Open, for the first board: whether the page
+registers can be written with the 32X adapter enabled (/TIME area writes reportedly don't pulse /LWR
+then), /CAS2 timing through the 32X, and the 32-bit diagnostic ROMs.
+
 ## Second review, Oct 17 (after routing)
 
 Independently re-checked and found right: U2's pin swap (a permutation of SA0-SA21 with A20/A21

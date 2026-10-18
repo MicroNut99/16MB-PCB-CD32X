@@ -354,7 +354,7 @@ area, so the board doesn't need the upper address lines.
 | B09 | CA21 | in | 68000 A21 | GreenPAK IO4 (window select) |
 | B16 | nOE | in | output enable: low on reads | U4 3A2 → SRAM /OE; U5 DIR; U6 gates 2-4 |
 | B17 | nCE | in | cart chip enable (/CE0): low while the 68000 addresses the cart area | U10 A, U4 3A1 → U8 CEIN → SRAM /CE1 |
-| B21 | nCAS2 | in | /CAS2: low on a 68000 access to the cart area; qualifies every SRAM write | U11 B → SRAM /WE |
+| B21 | nCAS2 | in | /CAS2: low on a 68000 access to 0x000000-0x7FFFFF; qualifies every SRAM write | U11 B → SRAM /WE; R13 100k pull-up |
 | B22 | CD15 | in/out | 68000 D15 | U5 2A8 ↔ SD15 |
 | B23 | CD14 | in/out | 68000 D14 | U5 2A7 ↔ SD14 |
 | B24 | CD13 | in/out | 68000 D13 | U5 2A6 ↔ SD13 |
@@ -731,8 +731,11 @@ board is based on, makes with its 74HC138 (enabled by B21).
 Why it's needed: through the 32X, the cart's /CE can be low while the SH2 reads the cart, and the
 68000 may meanwhile write somewhere else, such as the VDP or work RAM. That write's /LWR or /UWR
 reaches the cart edge too. Without /CAS2, it would land in the selected SRAM as a garbage write.
-/CAS2 is only low when the 68000's access is really aimed at the cart. The qualified /WE also feeds
-U6 gate 4, so such a stray strobe can't switch U5 on either. C28 decouples U11.
+/CAS2 is low for 68000 reads and writes in 0x000000-0x7FFFFF (logic-analyser measurements posted by
+Charles MacDonald), which covers the cart at 0x000000 and at 0x400000 in Sega CD mode, and not for
+0xA130xx. The qualified /WE also feeds U6 gate 4, so a stray strobe can't switch U5 on either. C28
+decouples U11. R13 (100k to +5V) holds /CAS2 high, meaning no writes, on a console that doesn't drive
+B21 (the Genesis 3 reportedly lacks it); a console that drives it isn't affected.
 
 ![U11 pinout](hardware/img/u11_lvc1g32.svg)
 
@@ -1006,9 +1009,11 @@ data latched (*estimate*).
 | Page select | CA21 → GreenPAK LUTs → U4 → SRAM A20/A21/CE2 → tAA/tACE 55 ns → U5 | ≈ 100 ns; check the GreenPAK macrocell delays |
 
 **Writes:**
-- U5 turns on when the strobe falls. The data reaches the SRAM about 15 ns later.
-- The SRAM needs tSD = 25 ns data setup before the strobe rises, and the strobe is held for well
-  over 100 ns.
+- The SRAMs' /WE pulse is the overlap of /CAS2 and the write strobe. On a plain Mega Drive /CAS2 is
+  about 150 ns wide inside the 200 ns strobes (measured by others; not measured through the 32X).
+  The SRAM needs tPWE ≥ 40 ns and tSCE ≥ 45 ns.
+- U5 turns on when /WE falls. The data reaches the SRAM about 15 ns later.
+- The SRAM needs tSD = 25 ns data setup before /WE rises: about 135 ns are left inside a 150 ns /WE.
 - At the end of the write, /WE rises after two gates (U6, U11) but U5 turns off after four (U6, U11, U6 gate 4, U10), and then U5's own delay.
   So data holds past write end, which tHD = 0 ns asks for.
 
@@ -1135,6 +1140,7 @@ The 4 MB v01 board is the one for that chip.
 | R10 | 47k | VSRAM – S_nBLE | BLE at CMOS level in standby (datasheet); 47k against LVC Ioff (review) |
 | R11 | 47k | VSRAM – S_nBHE | BHE at CMOS level in standby (datasheet) |
 | R12 | 47k | VSRAM – S_nWE | no stray write while U6 is unpowered |
+| R13 | 100k | +5V – nCAS2 | /CAS2 high (no writes) if a console does not drive B21 (review, rev 0.4) |
 | C1 | 100n | VSRAM – GND | U1 ball D6 |
 | C2 | 100n | VSRAM – GND | U1 ball E1 |
 | C3 | 100n | VSRAM – GND | U2 ball D6 |
@@ -1182,6 +1188,15 @@ The 4 MB v01 board is the one for that chip.
 - **The GreenPAK project** has to be made in GreenPAK Designer from the logic in
   [section 2](#why-each-line-goes-to-the-greenpak-u7).
 - **The fab's hole-to-copper minimum** must be 0.25 mm or less.
+- **32-bit word and long reads and writes:** run the two diagnostic ROMs from MD-32X-RAM-Cart-32Bit
+  (`32bit_Longs_only_Diag.zip`): they should pass on this board as they do on the base cart.
+- **Page registers with the 32X adapter enabled:** Charles MacDonald reports that with the adapter
+  enabled (ADEN = 1), /LWR isn't pulsed for writes to the /TIME area. These registers use /UWR, and
+  the 32X manual itself defines bank registers at 0xA130F1-FF written with RV = 1, but nobody
+  confirms /UWR gets through. Test it. Until then, software should set pages before enabling the
+  adapter, or with RV = 1 as the manual's `AllBankSet` does.
+- **/CAS2 through the 32X:** check on a scope that /CAS2 at B21 covers the /LWR and /UWR pulses of
+  a cart write in Sega CD + 32X mode.
 
 ---
 
@@ -1206,7 +1221,7 @@ edge and outline.
 | `docs/DESIGN.md` | how it works: memory map, mapper registers, GreenPAK logic, battery backup, open items |
 | `docs/NETLIST.md` | every net and its pins, for checking against the datasheets |
 | `BOM.csv` | parts list |
-| `hardware/16mb_cd32x-pos.csv` | pick-and-place (JLCPCB CPL style: designator, X/Y from the board's lower-left corner, rotation, side). Check the rotations in the fab's preview |
+| `hardware/16mb_cd32x-pos.csv` | pick-and-place, written by `tools/gen_pos.py` (JLCPCB CPL style: designator, X/Y from the board's lower-left corner, rotation, side). Check the rotations in the fab's preview |
 | `tools/design.py` | **the circuit as data**; the schematic is generated from it |
 | `tools/gen_schematic.py`, `tools/gen_bga_footprint.py` | generators |
 | `tools/check_schematic.py` | reads the schematic back and checks it against `design.py` |
