@@ -1253,9 +1253,13 @@ The 4 MB v01 board is the one for that chip.
 The bus voltages aren't on this list: they're settled by design (rev 0.5, [U5, U12](#u5-u12-ti-sn74lvc4245apwr-8-bit-dual-supply-bus-transceiver-tssop-24-rev-05)).
 The console side is 5 V, the SRAMs see only 3.3 V.
 
-- **32X SH2 reads.** /BLE and /BHE come from /OE through U6, so a read takes tDBE = 55 ns from the
-  strobe rather than tDOE = 25 ns. That's fine for the 68000; check it for SH2 cart reads through the
-  32X.
+SH2 read timing is settled too. A read through this board takes about 70 ns from the strobe (/BLE
+and /BHE come from /OE through U6, so tDBE = 55 ns sets it, not tDOE = 25 ns). The 32X hardware
+manual (section 4.1, "32X Mode and Cartridge ROM") gives SH2 cart accesses 6 to 15 wait states on a
+2-clock minimum bus cycle: at least 8 SH2 clocks, about 350 ns at 23 MHz. The 68000 gets 0 to 5
+waits on a 4-clock minimum (about 520 ns at 7.67 MHz). The SH2 reading the base 4 MB RAM cart at
+0x22000000 also works on real hardware in the Sonic CD / Kobo 32X port (MicroNut99/Sonic2011CD32X).
+
 - **Power-on lockout.** The SRAMs are inaccessible for 60-140 ms after +5 V is good (U8 reset delay).
   Harmless when the Sega CD BIOS boots first. Booting a plain Mega Drive straight from this cart may
   not work.
@@ -1269,10 +1273,13 @@ The console side is 5 V, the SRAMs see only 3.3 V.
 - **32-bit word and long reads and writes:** run the two diagnostic ROMs from MD-32X-RAM-Cart-32Bit
   (`32bit_Longs_only_Diag.zip`): they should pass on this board as they do on the base cart.
 - **Page registers with the 32X adapter enabled:** Charles MacDonald reports that with the adapter
-  enabled (ADEN = 1), /LWR isn't pulsed for writes to the /TIME area. These registers use /UWR, and
-  the 32X manual itself defines bank registers at 0xA130F1-FF written with RV = 1, but nobody
-  confirms /UWR gets through. Test it. Until then, software should set pages before enabling the
-  adapter, or with RV = 1 as the manual's `AllBankSet` does.
+  enabled (ADEN = 1), /LWR isn't pulsed for writes to the /TIME area. These registers use /UWR. On
+  the other side, the 32X manual's ADEN = 1 memory map lists 0xA130F0 as "Bank Set Register" (a cart
+  register), and the Sonic CD / Kobo 32X port writes the cart on real hardware with ADEN = 1 by
+  setting RV = 1 (bit 0 of 0xA15107) around the copy (`safe_cart_xfer` in `cd32x/kobo/hw_md.s`). So
+  the expected way is the same: write the page registers with RV = 1, or before enabling the
+  adapter. Test both on the first board. (With RV = 1 the SH2s can't reach the cart, so they must
+  stay off the cart while pages change, and purge their cache after.)
 - **/CAS2 through the 32X:** check on a scope that /CAS2 at B21 covers the /LWR and /UWR pulses of
   a cart write in Sega CD + 32X mode.
 

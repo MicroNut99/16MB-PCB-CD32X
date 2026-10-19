@@ -132,7 +132,7 @@ VDD2, C25 10 µF on VSRAM, 2.2 µF on the LDO). The review's data-levels point (
 bus) is closed by rev 0.5: the console side is 5 V (reads at 5 V CMOS, writes taken at TTL levels),
 the SRAMs see only 3.3 V. Still open, to check on the first board:
 - **Power-on:** U8 holds /CE1 high for 60-140 ms after +5 V comes up. In CD mode the BIOS boots first, so that's harmless. Booting a plain Mega Drive straight from this cart may not work.
-- **Read timing:** /BLE and /BHE come from /OE through U6, so a read takes 55 ns (tDBE) from /OE rather than 25 ns (tDOE). Fine for the 68000. Unverified for 32X SH2 cart reads.
+- **Read timing:** /BLE and /BHE come from /OE through U6, so a read takes 55 ns (tDBE) from /OE rather than 25 ns (tDOE). Fine for the 68000, and for the SH2: the 32X manual (4.1) gives SH2 cart accesses 6-15 wait states on a 2-clock minimum, at least ~350 ns, and the SH2 reads the base 4 MB RAM cart on real hardware in the Sonic CD / Kobo 32X port.
 - **BGA footprint orientation:** Figure 10 shows the PIN 1 DOT top-left in the top view, with the columns 1-6 left to right and A1 = top-left. The footprint uses exactly that (tools/gen_bga_footprint.py). Check it once more against the part when ordering.
 
 ## Rev 0.4, Oct 17: every write needs /CAS2 (edge B21)
