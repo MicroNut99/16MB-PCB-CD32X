@@ -12,9 +12,9 @@ C9,100n,Capacitor_SMD:C_0603_1608Metric,capacitor,16 V X7R 0603 (+3V3)
 C10,100n,Capacitor_SMD:C_0603_1608Metric,capacitor,16 V X7R 0603 (+3V3)
 C11,100n,Capacitor_SMD:C_0603_1608Metric,capacitor,16 V X7R 0603 (+3V3)
 C12,100n,Capacitor_SMD:C_0603_1608Metric,capacitor,16 V X7R 0603 (+3V3)
-C13,100n,Capacitor_SMD:C_0603_1608Metric,capacitor,16 V X7R 0603 (+3V3)
+C13,100n,Capacitor_SMD:C_0603_1608Metric,capacitor,16 V X7R 0603 (+5V)
 C14,100n,Capacitor_SMD:C_0603_1608Metric,capacitor,16 V X7R 0603 (+3V3)
-C15,100n,Capacitor_SMD:C_0603_1608Metric,capacitor,16 V X7R 0603 (+3V3)
+C15,100n,Capacitor_SMD:C_0603_1608Metric,capacitor,16 V X7R 0603 (+5V)
 C16,100n,Capacitor_SMD:C_0603_1608Metric,capacitor,16 V X7R 0603 (+3V3)
 C17,100n,Capacitor_SMD:C_0603_1608Metric,capacitor,16 V X7R 0603 (+3V3)
 C18,100n,Capacitor_SMD:C_0603_1608Metric,capacitor,16 V X7R 0603 (+5V)
@@ -43,14 +43,16 @@ R10,47k,Resistor_SMD:R_0603_1608Metric,resistor,1 % 0603 0.1 W
 R11,47k,Resistor_SMD:R_0603_1608Metric,resistor,1 % 0603 0.1 W
 R12,47k,Resistor_SMD:R_0603_1608Metric,resistor,1 % 0603 0.1 W
 R13,100k,Resistor_SMD:R_0603_1608Metric,resistor,1 % 0603 0.1 W
+R14,10k,Resistor_SMD:R_0603_1608Metric,resistor,1 % 0603 0.1 W
 U1,CY62187EV30LL-55BAXI,16MB_CD32X:FBGA-48_8x9.5mm_6x8_P0.75mm,"64 Mbit (4M x 16) SRAM, 2.2-3.6 V, 48-ball FBGA",CY62187EV30LL-55BAXI
 U2,CY62187EV30LL-55BAXI,16MB_CD32X:FBGA-48_8x9.5mm_6x8_P0.75mm,"64 Mbit (4M x 16) SRAM, 2.2-3.6 V, 48-ball FBGA",CY62187EV30LL-55BAXI
 U3,SN74LVC16244ADGGR,Package_SO:TSSOP-48_6.1x12.5mm_P0.5mm,"16-bit buffer, 3.3 V, 5 V tolerant inputs, Ioff",SN74LVC16244ADGGR
 U4,SN74LVC16244ADGGR,Package_SO:TSSOP-48_6.1x12.5mm_P0.5mm,"16-bit buffer, 3.3 V, 5 V tolerant inputs, Ioff",SN74LVC16244ADGGR
-U5,SN74LVC16245ADGGR,Package_SO:TSSOP-48_6.1x12.5mm_P0.5mm,"16-bit transceiver, 3.3 V, 5 V tolerant I/O, Ioff",SN74LVC16245ADGGR
+U5,SN74LVC4245APWR,16MB_CD32X:TSSOP-24_4.4x7.8mm_P0.65mm,"8-bit transceiver, 5 V A port (console) / 3.3 V B port (SRAM)",SN74LVC4245APWR
 U6,SN74LVC08APWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,"quad AND, 3.3 V",SN74LVC08APWR
 U7,SLG46826G,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,"GreenPAK, mapper",SLG46826G
 U8,TPS3613-01DGSR,Package_SO:MSOP-10_3x3mm_P0.5mm,battery-backup supervisor with chip-enable gating,TPS3613-01DGSR
 U9,TLV75533PDBVR,Package_TO_SOT_SMD:SOT-23-5,LDO 3.3 V 500 mA,TLV75533PDBVR
 U10,SN74LVC1G32DBVR,Package_TO_SOT_SMD:SOT-23-5,"single OR, 3.3 V, 5 V tolerant inputs",SN74LVC1G32DBVR
 U11,SN74LVC1G32DBVR,Package_TO_SOT_SMD:SOT-23-5,"single OR, 3.3 V, 5 V tolerant inputs",SN74LVC1G32DBVR
+U12,SN74LVC4245APWR,16MB_CD32X:TSSOP-24_4.4x7.8mm_P0.65mm,"8-bit transceiver, 5 V A port (console) / 3.3 V B port (SRAM)",SN74LVC4245APWR

@@ -6,7 +6,7 @@ netlist / BOM reports. Change the circuit here, not in the .kicad_sch, then run 
 Sources for every pin number (checked Oct 17 2026):
   CY62187EV30      Infineon datasheet 001-48998 Rev *N, Figure 1 (ball map) and Figure 10 (package)
   SN74LVC16244A    TI datasheet, DGG (TSSOP-48) pin table
-  SN74LVC16245A    TI datasheet, DGG (TSSOP-48) pin table
+  SN74LVC4245A     TI datasheet SCAS375, DB/DW/PW (24-pin) pin functions table (rev 0.5: replaces the 16245)
   SN74LVC08A       TI datasheet (SN74LVC08A-Q1 SCES480E), PW (TSSOP-14) pin table
   SN74LVC1G32      DBV (SOT-23-5): 1, 2 inputs, 3 GND, 4 Y, 5 VCC (OR gate: the two inputs are interchangeable)
   SLG46826         Renesas datasheet, TSSOP-20 pin table
@@ -80,6 +80,23 @@ def lvc16244_pins():
             out.append(P(n, nm, 'input', 'L'))
     return out
 
+def lvc4245_pins():
+    """SN74LVC4245A: 8-bit dual-supply transceiver. A port on VCCA = 5 V (TTL inputs, 5 V CMOS outputs),
+    B port on VCCB = 3.3 V. DIR and /OE are referenced to VCCA with TTL thresholds (VIH 2 V).
+    /OE low: DIR low = B to A, DIR high = A to B."""
+    t = {1: 'VCCA', 2: 'DIR', 3: 'A1', 4: 'A2', 5: 'A3', 6: 'A4', 7: 'A5', 8: 'A6', 9: 'A7', 10: 'A8',
+         11: 'GND', 12: 'GND', 13: 'GND', 14: 'B8', 15: 'B7', 16: 'B6', 17: 'B5', 18: 'B4', 19: 'B3',
+         20: 'B2', 21: 'B1', 22: 'nOE', 23: 'VCCB', 24: 'VCCB'}
+    out = []
+    for n, nm in t.items():
+        if nm in ('GND', 'VCCA', 'VCCB'):
+            out.append(P(n, nm, 'power_in', 'R'))
+        elif nm[0] in 'AB' and nm[1:].isdigit():
+            out.append(P(n, nm, 'bidirectional', 'L' if nm[0] == 'A' else 'R'))
+        else:
+            out.append(P(n, nm, 'input', 'L'))
+    return out
+
 def lvc16245_pins():
     t = {1: '1DIR', 2: '1B1', 3: '1B2', 4: 'GND', 5: '1B3', 6: '1B4', 7: 'VCC', 8: '1B5', 9: '1B6', 10: 'GND',
          11: '1B7', 12: '1B8', 13: '2B1', 14: '2B2', 15: 'GND', 16: '2B3', 17: '2B4', 18: 'VCC', 19: '2B5',
@@ -130,6 +147,8 @@ SYMBOLS = {
                     '64 Mbit (4M x 16) SRAM, 2.2-3.6 V, 48-ball FBGA'),
     'SN74LVC16244A': (lvc16244_pins(), 'Package_SO:TSSOP-48_6.1x12.5mm_P0.5mm', 'SN74LVC16244ADGGR', 'U',
                       '16-bit buffer, 3.3 V, 5 V tolerant inputs, Ioff'),
+    'SN74LVC4245A': (lvc4245_pins(), '16MB_CD32X:TSSOP-24_4.4x7.8mm_P0.65mm', 'SN74LVC4245APWR', 'U',
+                     '8-bit transceiver, 5 V A port (console) / 3.3 V B port (SRAM)'),
     'SN74LVC16245A': (lvc16245_pins(), 'Package_SO:TSSOP-48_6.1x12.5mm_P0.5mm', 'SN74LVC16245ADGGR', 'U',
                       '16-bit transceiver, 3.3 V, 5 V tolerant I/O, Ioff'),
     'SN74LVC08A': (LVC08, 'Package_SO:TSSOP-14_4.4x5mm_P0.65mm', 'SN74LVC08APWR', 'U', 'quad AND, 3.3 V'),
@@ -195,21 +214,27 @@ for i in range(16):
 PARTS['U3'] = ('SN74LVC16244A', None, U3)
 PARTS['U4'] = ('SN74LVC16244A', None, U4)
 
-U5 = {}
-for num, name, _, _ in SYMBOLS['SN74LVC16245A'][0]:
-    if name == 'GND':
-        U5[num] = 'GND'
-    elif name == 'VCC':
-        U5[num] = '+3V3'
-    elif name.endswith('DIR'):
-        U5[num] = 'nOE'      # read (/OE low): B (SRAM) -> A (cart); otherwise A -> B
-    elif name.endswith('OE'):
-        U5[num] = 'nXCVR'    # rev 0.3: on only while the cart is selected AND a read or write strobe is low (U10)
-    else:
-        bank, side, bit = int(name[0]), name[1], int(name[2])
-        d = (bank - 1) * 8 + bit - 1
-        U5[num] = ('CD' if side == 'A' else 'SD') + str(d)
-PARTS['U5'] = ('SN74LVC16245A', None, U5)
+# rev 0.5: the data bus goes through two SN74LVC4245A (U5 = D0-D7, U12 = D8-D15), A port on +5V so
+# the console only ever sees 5 V levels (reads drive 5 V CMOS, writes are taken at TTL levels), B port
+# on +3V3 for the SRAMs. DIR = cart /OE: low (read) B -> A, SRAM to console; high A -> B.
+def lvc4245(base):
+    m = {}
+    for num, name, _, _ in SYMBOLS['SN74LVC4245A'][0]:
+        if name == 'GND':
+            m[num] = 'GND'
+        elif name == 'VCCA':
+            m[num] = '+5V'
+        elif name == 'VCCB':
+            m[num] = '+3V3'
+        elif name == 'DIR':
+            m[num] = 'nOE'
+        elif name == 'nOE':
+            m[num] = 'nXCVR'   # on only while the cart is selected AND a read or write strobe is low (U10); R14 pulls it to +5V
+        else:
+            m[num] = ('CD' if name[0] == 'A' else 'SD') + str(base + int(name[1]) - 1)
+    return m
+PARTS['U5'] = ('SN74LVC4245A', None, lvc4245(0))
+PARTS['U12'] = ('SN74LVC4245A', None, lvc4245(8))
 
 PARTS['U6'] = ('SN74LVC08A', None, {
     '1': 'nLWR', '2': 'nUWR', '3': 'S_nWR',      # a byte strobe is low (not yet qualified by /CAS2: U11)
@@ -252,6 +277,7 @@ RES = [  # ref, value, net1, net2, why
     ('R11', '47k', 'VSRAM', 'S_nBHE', 'BHE at CMOS level in standby (datasheet)'),
     ('R12', '47k', 'VSRAM', 'S_nWE', 'no stray write while U6 is unpowered'),
     ('R13', '100k', '+5V', 'nCAS2', '/CAS2 high (no writes) if a console does not drive B21 (review, rev 0.4)'),
+    ('R14', '10k', '+5V', 'nXCVR', 'U5/U12 /OE high (off) while +3V3 and U10 come up: the LVC4245A wants /OE to ramp with VCCA (rev 0.5)'),
 ]
 for ref, val, a, b, why in RES:
     PARTS[ref] = ('R', val, {'1': a, '2': b})
@@ -263,8 +289,8 @@ CAPS = [  # ref, value, net, why
     ('C8', '100n', '+3V3', 'U3 pin 42'),
     ('C9', '100n', '+3V3', 'U4 pin 7'), ('C10', '100n', '+3V3', 'U4 pin 18'), ('C11', '100n', '+3V3', 'U4 pin 31'),
     ('C12', '100n', '+3V3', 'U4 pin 42'),
-    ('C13', '100n', '+3V3', 'U5 pin 7'), ('C14', '100n', '+3V3', 'U5 pin 18'), ('C15', '100n', '+3V3', 'U5 pin 31'),
-    ('C16', '100n', '+3V3', 'U5 pin 42'),
+    ('C13', '100n', '+5V', 'U5 VCCA (pin 1)'), ('C14', '100n', '+3V3', 'U5 VCCB (pins 23, 24)'), ('C15', '100n', '+5V', 'U12 VCCA (pin 1)'),
+    ('C16', '100n', '+3V3', 'U12 VCCB (pins 23, 24)'),
     ('C17', '100n', '+3V3', 'U6 pin 14'), ('C18', '100n', '+5V', 'U7 VDD / VDD2'),
     ('C19', '100n', '+3V3', 'U8 VDD'), ('C20', '1u', 'VSRAM', 'U8 VOUT'),
     ('C21', '2.2u', '+5V', 'U9 IN (datasheet: >= 1 uF; 2.2u for DC-bias derating)'),
@@ -296,6 +322,8 @@ LAYOUT = {
                                  1, 48, 25, 24),
                           right=S(2, 3, 5, 6, None, 8, 9, 11, 12, None, 13, 14, 16, 17, None, 19, 20, 22, 23),
                           top=S(7, 18, 31, 42), bottom=S(4, 10, 15, 21, 28, 34, 39, 45)),
+    'SN74LVC4245A': dict(left=S(3, 4, 5, 6, 7, 8, 9, 10, None, 2, 22), right=S(21, 20, 19, 18, 17, 16, 15, 14),
+                         top=S(1, 23, 24), bottom=S(11, 12, 13)),
     'SN74LVC16245A': dict(left=S(47, 46, 44, 43, 41, 40, 38, 37, None, 36, 35, 33, 32, 30, 29, 27, 26, None, 1, 48, 24, 25),
                           right=S(2, 3, 5, 6, 8, 9, 11, 12, None, 13, 14, 16, 17, 19, 20, 22, 23),
                           top=S(7, 18, 31, 42), bottom=S(4, 10, 15, 21, 28, 34, 39, 45)),
@@ -324,7 +352,7 @@ PLACE = {  # ref: (x, y)   centre of the symbol
     'J1': (52.07, 50.8),
     'U3': (125.73, 63.5), 'U4': (186.69, 63.5),
     'U1': (241.3, 63.5), 'U2': (292.1, 63.5),
-    'U5': (360.68, 63.5), 'U10': (393.7, 101.6),
+    'U5': (360.68, 50.8), 'U12': (360.68, 83.82), 'U10': (393.7, 101.6),
     'U6': (40.64, 210.82), 'U11': (93.98, 208.28),
     'U7': (171.45, 190.5), 'J2': (227.33, 195.58),
     'U9': (274.32, 151.13), 'U8': (350.52, 171.45), 'BT1': (320.04, 203.2),
@@ -333,7 +361,7 @@ PLACE = {  # ref: (x, y)   centre of the symbol
 PLACE_SMALL = {
     'R1': (67.31, 133.35), 'C27': (57.15, 133.35),
     'R6': (78.74, 180.34), 'R7': (88.9, 180.34), 'R8': (99.06, 180.34), 'R9': (109.22, 180.34),
-    'R10': (78.74, 233.68), 'R11': (88.9, 233.68), 'R12': (99.06, 233.68), 'R13': (111.76, 233.68),
+    'R10': (78.74, 233.68), 'R11': (88.9, 233.68), 'R12': (99.06, 233.68), 'R13': (111.76, 233.68), 'R14': (121.92, 233.68),
     'C17': (25.4, 254.0),
     'C5': (114.3, 111.76), 'C6': (121.92, 111.76), 'C7': (129.54, 111.76), 'C8': (137.16, 111.76),
     'C9': (175.26, 111.76), 'C10': (182.88, 111.76), 'C11': (190.5, 111.76), 'C12': (198.12, 111.76),
