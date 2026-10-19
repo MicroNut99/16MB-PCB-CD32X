@@ -296,7 +296,7 @@ CAPS = [  # ref, value, net, why
     ('C21', '2.2u', '+5V', 'U9 IN (datasheet: >= 1 uF; 2.2u for DC-bias derating)'),
     ('C22', '2.2u', '+3V3', 'U9 OUT (datasheet: >= 1 uF effective, X5R/X7R)'),
     ('C23', '10u', '+5V', 'bulk at the edge connector'),
-    ('C24', '100n', '+5V', 'U7 VDD2 (pin 7)'), ('C25', '10u', 'VSRAM', 'SRAM bulk'), ('C26', '100n', '+3V3', 'U10'), ('C28', '100n', '+3V3', 'U11'),
+    ('C24', '100n', '+5V', 'U7 VDD2 (pin 7)'), ('C25', '10u', 'VSRAM', 'SRAM bulk'), ('C26', '100n', '+3V3', 'U10'), ('C28', '100n', '+3V3', 'U11'), ('C29', '4.7u', '+5V', 'U5/U12 VCCA bulk, next to the 5 V drivers (review, rev 0.5)'),
     ('C27', '10n', 'nCART', '/CART: damps crosstalk from the bus onto this high-impedance line (review)'),
 ]
 for ref, val, net, why in CAPS:
@@ -370,7 +370,7 @@ PLACE_SMALL = {
     'C18': (152.4, 233.68), 'R4': (209.55, 167.64), 'R5': (217.17, 167.64),
     'C23': (254.0, 167.64), 'C21': (261.62, 167.64), 'C22': (294.64, 167.64),
     'R2': (317.5, 151.13), 'R3': (317.5, 166.37), 'C19': (373.38, 151.13), 'C20': (382.27, 189.23),
-    'C24': (160.02, 233.68), 'C25': (298.45, 111.76), 'C26': (402.59, 111.76), 'C28': (116.84, 208.28),
+    'C24': (160.02, 233.68), 'C25': (298.45, 111.76), 'C26': (402.59, 111.76), 'C28': (116.84, 208.28), 'C29': (124.46, 208.28),
 }
 # pins joined by a drawn wire instead of two labels (the net keeps one label, on the first pin)
 WIRES = [('R2.2', 'R3.1')]

@@ -28,6 +28,7 @@ C25,10u,Capacitor_SMD:C_0603_1608Metric,capacitor,10 V X5R 0603 (VSRAM)
 C26,100n,Capacitor_SMD:C_0603_1608Metric,capacitor,16 V X7R 0603 (+3V3)
 C27,10n,Capacitor_SMD:C_0603_1608Metric,capacitor,16 V X7R 0603 (nCART)
 C28,100n,Capacitor_SMD:C_0603_1608Metric,capacitor,16 V X7R 0603 (+3V3)
+C29,4.7u,Capacitor_SMD:C_0603_1608Metric,capacitor,16 V X5R 0603 (+5V)
 J1,MD cart edge,MegaDriveCart:md_cart_edge_conn,"cart edge (v01, MiGeRA)","board edge, no part"
 J2,GreenPAK I2C,Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical,programming header: 5V SDA SCL GND,"1x4 2.54 mm pin header, fit by hand"
 R1,4.7k,Resistor_SMD:R_0603_1608Metric,resistor,1 % 0603 0.1 W

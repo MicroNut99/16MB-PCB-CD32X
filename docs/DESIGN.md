@@ -69,7 +69,7 @@ and I can't produce that file.
 - U9 (TLV75533, 5 V → 3.3 V, needs ≥ 1 µF on IN and OUT; 2.2 µF fitted because of DC-bias derating) powers U3, U4, the B side (VCCB) of U5/U12, U6, U10, U11 and U8. The A side (VCCA) of U5/U12 is on +5V.
 - U8 (TPS3613-01) feeds the SRAMs from VOUT: from VDD (3.3 V) while the console is on, from the CR2450 when it's off.
 - When +5 V drops below 4.3 V (SENSE divider R2/R3, threshold 1.15 V), U8 blocks the chip enable and pulls CEOUT, and so /CE1 of both chips, up to VOUT. A write already in progress is allowed to finish (up to 15 µs, datasheet).
-- In battery mode the buffers and U6 are unpowered. Their outputs go high-Z (Ioff; U5/U12 have no Ioff figure, but with the SRAMs deselected nothing drives SD), and the resistors hold every SRAM input the datasheet requires at a CMOS level: CE2 low (R6, R7), A20 and A21 low (R8, R9), /BLE, /BHE and /WE high (R10-R12, 47k: LVC Ioff is up to ±10 µA per pin, so measure the voltages and the battery current on the first board).
+- In battery mode the buffers and U6 are unpowered. Their outputs go high-Z (Ioff; U5/U12 ±2 µA per datasheet rev K, and with the SRAMs deselected nothing drives SD), and the resistors hold every SRAM input the datasheet requires at a CMOS level: CE2 low (R6, R7), A20 and A21 low (R8, R9), /BLE, /BHE and /WE high (R10-R12, 47k: LVC Ioff is up to ±10 µA per pin, so measure the voltages and the battery current on the first board).
 - Battery current, estimated: 2 × 8 µA typ (SRAM ISB2) + 0.5 µA (U8) ≈ 17 µA, so a CR2450 (~540 mAh, rev 0.5; a CR2032 gave ~1.5 years) lasts about 3.6 years. The datasheet maximum is 48 µA per chip, which would be about 7 months. Measure it on the first board.
 
 ## Bus behaviour
@@ -101,10 +101,10 @@ and I can't produce that file.
   vias are tied to C4 and C3 by fixed 0.3 mm In2 links of about 4 mm (`u2_decoupling`). 0.15 mm
   tracks, at least 0.1 mm from anything else. Vias in the ball field are 0.5 / 0.2 mm, 0.13 mm
   from the balls (JLCPCB's BGA guide asks for 0.1).
-- **Rules:** signals 0.15 mm track / 0.1 mm clearance, power (+5V, +3V3, VSRAM, VBAT) 0.3 / 0.15,
+- **Rules:** signals 0.15 mm track / 0.105 mm clearance, power (+5V, +3V3, VSRAM, VBAT) 0.3 / 0.15,
   vias 0.5 / 0.2 (power 0.6 / 0.3), so other copper stays 0.25 mm from every drill. The two VSRAM
   vias in the ball field are 0.45 / 0.2, to stay 0.15 mm from the balls (0.28 mm from their drill to
-  the nearest copper). Copper 0.5 mm from the edge, 0.25 mm hole clearance and hole-to-hole (as v01).
+  the nearest copper). Copper 0.5 mm from the edge, 0.254 mm copper-to-hole (JLCPCB; was 0.25) and 0.25 mm hole-to-hole.
   The three GND fingers each get a 1 mm strap to two vias; the two +5V fingers a strap, a via and
   a 0.3 mm In2 track. GND is the plane and uses the default clearance. No vias in the finger strip, no
   tracks between fingers, no top copper under the coin cell.
@@ -168,8 +168,8 @@ SN74LVC4245APWR 8-bit dual-supply transceivers, TSSOP-24: U5 = D0-D7 (CD0-7 ↔ 
 - A port (console) on VCCA = +5V: TTL inputs (VIH 2.0 V, VIL 0.8 V), 5 V CMOS outputs (VOH ≥ 4.3 V
   at -100 µA, ≥ 3.7 V at -24 mA, VCCA 4.5 V). B port (SRAM) on VCCB = +3V3. DIR and /OE are
   referenced to VCCA with TTL thresholds, so the 3.3 V nXCVR from U10 is a valid high.
-- DIR = cart /OE and /OE = nXCVR (U10), as before. New R14 (10k, nXCVR to +5V): the datasheet asks
-  for /OE to ramp with VCCA, so the outputs stay off while +3V3 and U10 come up.
+- DIR = cart /OE and /OE = nXCVR (U10), as before. New R14 (10k, nXCVR to +5V): keeps /OE high
+  while +3V3 and U10 come up (datasheet rev I asked for it; rev K adds glitch-free power sequencing).
 - Decoupling: C13 (+5V, U5 VCCA), C14 (+3V3, U5 VCCB), C15 (+5V, U12 VCCA), C16 (+3V3, U12 VCCB).
 - Placement: U5 (139.6, 162.15) and U12 (139.6, 170.6) on top, in the old U5 spot; the caps and R14
   on the back under them.
@@ -177,7 +177,7 @@ SN74LVC4245APWR 8-bit dual-supply transceivers, TSSOP-24: U5 = D0-D7 (CD0-7 ↔ 
   U11 only drive the SRAMs or the transceivers, never the console, so they're unchanged. U7 runs at
   5 V and its pins on the console bus are inputs. In battery mode both supplies are off, the SRAMs
   are deselected and nothing drives SD.
-- Delays (datasheet SCAS375I, VCCA 5 V, VCCB 2.7-3.6 V, 50 pF): tpd A → B ≤ 6.7 ns, B → A ≤ 6.1 ns;
+- Delays (datasheet SCAS375 rev I, VCCA 5 V, VCCB 2.7-3.6 V, 50 pF): tpd A → B ≤ 6.7 ns, B → A ≤ 6.1 ns;
   /OE enable ≤ 9.0 ns (A) / 9.8 ns (B), disable ≤ 7.0 / 7.8 ns.
 
 ## Second review, Oct 17 (after routing)
@@ -220,3 +220,17 @@ the chip's /WE (and the same for gate 2).
 3. Check footprints in KiCad: the TSSOP and MSOP parts use KiCad's standard library; the BGA is generated from Figure 10 (tools/gen_bga_footprint.py).
 4. Check the timing on the first board, especially in Sega CD mode and with the 32X.
 5. Boot-stack command (≥ 67) for page switching.
+
+## Rev 0.5 final review (Fable, Oct 19)
+
+Fixed before the last routing run:
+- **Vias in SMD pads.** The fanout put GND/+3V3 vias inside neighbouring pads of the same net (U4
+  pins 25-28, U5/U12 pins 11-12 and 23-24): solder would drain into them. `fanout()` now keeps every
+  via clear of all SMD pads, never stacks two vias of one net, and lets neighbouring pins share one via.
+- **Decoupling paths.** Every +3V3 cap pad gets its own fixed via (C10 was 21.5 mm from U4 pin 42 by
+  copper). C1/C2 moved under U1 on the back with straight links to U1's VSRAM vias, and their GND
+  pads to U1's GND vias (U1's caps were 11-18 mm away by copper). U2's C3/C4 links stay.
+- **C29,** 4.7 µF on +5V beside U5/U12: the only other +5V bulk is at the regulator.
+- **Copper to drill** 0.254 mm (JLCPCB's figure): signal clearance 0.105 mm.
+- Datasheet: SN74LVC4245A is at revision K (May 2026): Ioff ±2 µA, VCC isolation, glitch-free power
+  sequencing. R14 stays as the defined state of /OE while U10 is unpowered.

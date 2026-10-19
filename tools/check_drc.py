@@ -20,7 +20,7 @@ cls = {c['name']: c for c in pro['net_settings']['classes']}
 pat = {p['pattern']: p['netclass'] for p in pro['net_settings']['netclass_patterns']}
 clear = lambda net: cls[pat.get(net, 'Default')]['clearance']
 LAYERS = ['F.Cu', 'In2.Cu', 'B.Cu']
-HOLE_CLR, EDGE_CLR, DRILL_GAP = 0.25, 0.5, 0.25   # as in the .kicad_pro (and v01)
+HOLE_CLR, EDGE_CLR, DRILL_GAP = 0.254, 0.5, 0.25   # 0.254: JLCPCB's copper-to-hole minimum (rev 0.5 review)   # as in the .kicad_pro (and v01)
 
 # items: (kind, net, layer, geometry). Capsule = ('c', ax, ay, bx, by, r); box = ('b', x1, y1, x2, y2)
 items = []

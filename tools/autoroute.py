@@ -288,6 +288,9 @@ def fanout(comps):
     returns [(net, layer, (x1, y1), (x2, y2))] and [(net, x, y)]"""
     pads = [(c, p) for c in comps for p in c['pads'] if p['layers']]
     stubs, vias, done = bga_fanout(comps)
+    C_ = {c['ref']: c for c in comps}
+    if 'U1' in C_ and 'U2' in C_ and abs(C_['U1']['X'] - C_['U2']['X']) > 0.01:
+        done |= {('C1', '2'), ('C2', '2')}   # their GND pads join U1's GND vias (u2_decoupling)
     def clear_pt(x, y, r, net, layers, bounds=True):
         if bounds and not (OUTLINE[0] + 0.5 + r < x < OUTLINE[2] - 0.5 - r and OUTLINE[1] + 0.5 + r < y < FINGER_TOP - 0.6 - r):
             return False
@@ -297,15 +300,22 @@ def fanout(comps):
         if layers == ['F.Cu'] and math.hypot(x - BT[0], y - BT[1]) < BT_R + r:   # top tracks only: tented vias may sit under the cell (rev 0.5)
             return False
         for c, p in pads:
-            if p['net'] == net or not set(layers) & set(p['layers']):
+            if not set(layers) & set(p['layers']):
                 continue
             dx = max(abs(x - p['x']) - p['w'] / 2, 0)
             dy = max(abs(y - p['y']) - p['h'] / 2, 0)
-            if math.hypot(dx, dy) < r + VIA_CLR:
+            # other nets: clearance. Same net (rev 0.5 review): no via in or touching an SMD pad
+            # either, so no paste drains through a via in a neighbouring pad of the same net
+            if p['net'] != net:
+                if math.hypot(dx, dy) < r + VIA_CLR:
+                    return False
+            elif r >= VIA_D / 2 - 1e-9 and math.hypot(dx, dy) < r + 0.05:   # a via, not a stub point
                 return False
         for n2, vx, vy in vias:
             if n2 != net and math.hypot(x - vx, y - vy) < VIA_D + VIA_CLR:
                 return False
+            if n2 == net and r >= VIA_D / 2 - 1e-9 and math.hypot(x - vx, y - vy) < VIA_D + 0.1:
+                return False   # no two vias of a net on top of each other (drill-to-drill)
         for n2, l2, (ax, ay), (bx, by), sw in stubs:
             if n2 == net or l2 not in layers:
                 continue
@@ -317,7 +327,9 @@ def fanout(comps):
             continue
         # GND: every SMD pad. +3V3 (routed, not a plane): the IC pins get a fixed stub and via too,
         # so the dense signal routing around the buffers can't shut a supply pin in
-        if not (p['net'] in PLANES or (p['net'] == '+3V3' and c['ref'].startswith('U')) or
+        # (rev 0.5 review: the +3V3 decoupling caps' pads too, so each cap reaches its pin through
+        # its own via, not along a chain of other caps)
+        if not (p['net'] in PLANES or (p['net'] == '+3V3' and c['ref'][0] in 'UC') or
                 (c['ref'] == 'J1' and p['net'] == '+5V')):
             continue
         layer = p['layers'][0]
@@ -364,8 +376,13 @@ def fanout(comps):
             for k in range(0, 12):
                 d = half + VIA_D / 2 + VIA_CLR + 0.05 + 0.15 * k
                 cands.append((p['x'] + dx * d, p['y'] + dy * d))
+        # an existing via of the same net within reach serves this pad too (rev 0.5 review: the GND
+        # runs of the TSSOPs, 0.5 mm apart, used to stack a via per pin on top of each other)
+        near = sorted((math.hypot(vx - p['x'], vy - p['y']), vx, vy) for n2, vx, vy in vias if n2 == p['net'])
+        cands = [(vx, vy) for d, vx, vy in near if d < 1.6] + cands
+        existing = {(vx, vy) for d, vx, vy in near if d < 1.6}
         for vx, vy in cands:
-            if not clear_pt(vx, vy, VIA_D / 2, p['net'], ['F.Cu', 'B.Cu']):
+            if (vx, vy) not in existing and not clear_pt(vx, vy, VIA_D / 2, p['net'], ['F.Cu', 'B.Cu']):
                 continue
             ok = True
             for t in (0.3, 0.5, 0.7, 0.9):
@@ -373,7 +390,8 @@ def fanout(comps):
                     ok = False
                     break
             if ok:
-                vias.append((p['net'], vx, vy))
+                if (vx, vy) not in existing:
+                    vias.append((p['net'], vx, vy))
                 stubs.append((p['net'], layer, (p['x'], p['y']), (vx, vy), STUB_W))
                 break
         else:
@@ -487,6 +505,20 @@ def u2_decoupling(C, stubs, vias):
     inner balls' escapes, so it isn't made.)"""
     if 'U2' not in C or 'U1' not in C or abs(C['U1']['X'] - C['U2']['X']) < 0.01:
         return
+    # U1 (rev 0.5 review): C1 and C2 sit on the back right under U1, VSRAM pad facing U1's west and
+    # east VSRAM vias (U1 centre -/+ 1.5 mm): a straight 0.3 mm B.Cu link each
+    X1, Y1 = C['U1']['X'], C['U1']['Y']
+    # and the GND pad (on the far side) dog-legs out to U1's GND via beside it (U1 centre -/+ 2.4 mm):
+    # there's no room for a via of its own under the BGA
+    for ref, tx, gx in (('C1', X1 - 1.5, X1 - 2.4), ('C2', X1 + 1.5, X1 + 2.4)):
+        if ref in C:
+            p = [q for q in C[ref]['pads'] if q['net'] == 'VSRAM'][0]
+            g = [q for q in C[ref]['pads'] if q['net'] == 'GND'][0]
+            stubs.append(('VSRAM', 'B.Cu', (p['x'], p['y']), (tx, Y1), 0.3))
+            k = (gx - g['x'], 0.875 if g['y'] > Y1 else -0.875)
+            mid = (gx, g['y'] - abs(k[0]) * (1 if g['y'] > Y1 else -1))
+            stubs.append(('GND', 'B.Cu', (g['x'], g['y']), mid, 0.3))
+            stubs.append(('GND', 'B.Cu', mid, (gx, Y1), 0.3))
     X, Y = C['U2']['X'], C['U2']['Y']
     vl, vr = (X - 1.5, Y), (X + 1.5, Y)
     def free(x, y):
@@ -554,7 +586,7 @@ def write_dsn(comps, path, stubs, fvias, routed=None):
     o.append(f'(keepout "coin" (polygon F.Cu 0 {ring}))')
     # (rev 0.5: vias are allowed under the cell, tented, for U2 on the back; top-side tracks are not)
     o.append('(via "Via[0-3]_500:200_um" "Via[0-3]_600:300_um")')
-    o.append('(rule (width 150) (clearance 100) (clearance 100 (type smd_smd)))')
+    o.append('(rule (width 150) (clearance 105) (clearance 105 (type smd_smd)))')
     o.append(')')
     o.append('(placement')
     for cpt in comps:
@@ -605,7 +637,7 @@ def write_dsn(comps, path, stubs, fvias, routed=None):
     sig = [n for n in nets if n not in POWER]
     pw = [n for n in nets if n in POWER]
     o.append('(class kicad_default ' + ' '.join(f'"{n}"' for n in sorted(sig)) +
-             ' (circuit (use_via "Via[0-3]_500:200_um")) (rule (width 150) (clearance 100)))')
+             ' (circuit (use_via "Via[0-3]_500:200_um")) (rule (width 150) (clearance 105)))')
     o.append('(class Power ' + ' '.join(f'"{n}"' for n in sorted(pw)) +
              ' (circuit (use_via "Via[0-3]_600:300_um")) (rule (width 300) (clearance 150)))')
     o.append(')')

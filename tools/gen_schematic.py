@@ -366,7 +366,7 @@ def bom_rating(ref, value, net):
     anything at +5V; the 10u parts lose most of their capacitance at a low rating), tolerance for the
     resistors, the exact part for the rest"""
     if ref.startswith('C'):
-        v = {'10u': '10 V X5R', '2.2u': '16 V X5R', '1u': '16 V X7R'}.get(value, '16 V X7R')
+        v = {'10u': '10 V X5R', '4.7u': '16 V X5R', '2.2u': '16 V X5R', '1u': '16 V X7R'}.get(value, '16 V X7R')
         return f'{v} 0603 ({net})'
     if ref.startswith('R'):
         return '1 % 0603 0.1 W'

@@ -11,7 +11,7 @@ wired that way. Every pin table below is generated from `tools/design.py`, the s
 and board are generated from, so the tables match `16mb_cd32x.kicad_sch` and `16mb_cd32x.kicad_pcb`.
 Design history and review notes are in [`docs/DESIGN.md`](docs/DESIGN.md).
 
-> **Status:** rev 0.5 (U2 under the coin cell, apart from U1; CR2450; no MD/CD switch; 5 V console data bus (2 × SN74LVC4245A); rev 0.4: every write needs /CAS2, as on MD-32X-RAM-Cart-32Bit). Fully routed (2463 track segments, 347 vias; connectivity and DRC clean in the repo's own checks; fill the zones in KiCad before plotting). Not built, not tested.
+> **Status:** rev 0.5 (U2 under the coin cell, apart from U1; CR2450; no MD/CD switch; 5 V console data bus (2 × SN74LVC4245A); rev 0.4: every write needs /CAS2, as on MD-32X-RAM-Cart-32Bit). Re-routing after the final review (board file unrouted until then). Not built, not tested.
 > The diagrams are drawn by `tools/gen_hw_diagrams.py`, the pin tables by `tools/gen_hw_readme.py`.
 > Both take their data from `tools/design.py`. The pinouts follow the manufacturers' top views. Numbers marked *estimate* are
 > reasoned, not measured.
@@ -604,7 +604,7 @@ The bidirectional data path between the console (A port) and the SRAMs (B port).
 Rev 0.5 replaced the single SN74LVC16245A (U5, TSSOP-48, 3.3 V only), which drove the console data
 bus at 3.3 V. The rule now is: no 3.3 V reads or writes on the console bus, ever.
 
-| Spec | Value (TI datasheet SCAS375I) |
+| Spec | Value (TI datasheet SCAS375, rev I figures; rev K of May 2026 updated some current values) |
 |---|---|
 | A port (console side) | VCCA = +5V (4.5-5.5 V). TTL inputs: VIH ≥ 2.0 V, VIL ≤ 0.8 V. 5 V CMOS outputs: VOH ≥ 4.3 V at -100 µA, ≥ 3.7 V at -24 mA (VCCA 4.5 V) |
 | B port (SRAM side) | VCCB = +3V3 (2.7-3.6 V). VIH ≥ 2.0 V. Outputs 3.3 V |
@@ -632,22 +632,24 @@ The address and control buffers (U3/U4, U6, U10, U11) only drive the SRAMs or th
 never the console bus, so they stay as they were. The GreenPAK (U7) runs at 5 V, and its pins on the
 console bus are inputs.
 
-**R14 (10k, nXCVR to +5V).** The datasheet's power-up rules: power the VCCA side first, and tie /OE
-to VCCA with a pull-up so it ramps with VCCA. Here +5V comes first and +3V3 follows from U9, so R14
-holds /OE high (outputs off) while +3V3 and U10 come up. While U10 drives nXCVR high, about
+**R14 (10k, nXCVR to +5V).** It holds /OE high (outputs off) while +3V3 and U10 come up: +5V comes
+first and +3V3 follows from U9, and an unpowered U10 doesn't drive nXCVR. (Datasheet revision I asked
+for exactly this, /OE pulled up to VCCA; revision K, May 2026, adds glitch-free power sequencing and
+VCC isolation, so R14 is now a belt-and-braces default for /OE.) While U10 drives nXCVR high, about
 (5 - 3.3) V / 10k ≈ 0.17 mA flows from +5V through R14 into U10's output; the pin stays at 3.3 V.
 DIR follows cart /OE, which the console holds high when idle.
 
 **Battery mode:** both supplies are off. The SRAMs are deselected by U8, so nothing drives SD, and
-the console is off, so nothing drives CD. (The LVC4245A has no Ioff figure in its datasheet; with
-nothing driving either port it doesn't need one.)
+the console is off, so nothing drives CD. (Datasheet revision K gives Ioff ±2 µA on both
+ports and puts all I/O at high impedance when either supply is off.)
 
 The enable (nXCVR) is rev 0.3, from the first review. Before it, the transceiver stayed on for all
 of /CE. At the end of a read, /OE rose and flipped DIR towards the SRAM while the SRAM's outputs were
 still on (tHZOE up to 20 ns), and both sides drove SD.
 
 Decoupling: C13 (+5V, U5 VCCA pin 1), C14 (+3V3, U5 VCCB pins 23, 24), C15 (+5V, U12 VCCA),
-C16 (+3V3, U12 VCCB), 100 nF each, on the back under the two parts. R14 is there too.
+C16 (+3V3, U12 VCCB), 100 nF each, on the back under the two parts. R14 is there too, and C29
+(4.7 µF on +5V, review), because the only other +5V bulk (C23) is at the regulator, far away.
 
 ![U5 and U12 pinout](hardware/img/u5_u12_lvc4245.svg)
 
@@ -931,7 +933,7 @@ strobed byte's /BLE or /BHE is low, so the SRAM only takes that byte.
 |---|---|---|---|
 | U1, U2 CY62187 | D6, E1 → VSRAM | D1, E6 | C1-C4 100 nF, C25 10 µF |
 | U3, U4 LVC16244 | 7, 18, 31, 42 → +3V3 | 4, 10, 15, 21, 28, 34, 39, 45 | 100 nF per VCC pin: C5-C8, C9-C12 |
-| U5, U12 LVC4245A | 1 VCCA → +5V; 23, 24 VCCB → +3V3 | 11, 12, 13 | U5: C13 (VCCA), C14 (VCCB); U12: C15 (VCCA), C16 (VCCB) |
+| U5, U12 LVC4245A | 1 VCCA → +5V; 23, 24 VCCB → +3V3 | 11, 12, 13 | U5: C13 (VCCA), C14 (VCCB); U12: C15 (VCCA), C16 (VCCB); C29 4.7 µF +5V bulk beside them |
 | U6 LVC08 | 14 → +3V3 | 7 | C17 |
 | U10 LVC1G32 | 5 → +3V3 | 3 | C26 |
 | U11 LVC1G32 | 5 → +3V3 | 3 | C28 |
@@ -995,8 +997,8 @@ strobed byte's /BLE or /BHE is low, so the SRAM only takes that byte.
    - /CE1 is held at VOUT by U8.
    - CE2, A20 and A21 are held low by R6-R9. /BLE, /BHE and /WE are held at VSRAM by R10-R12.
    - The buffers and the GreenPAK are unpowered, with their outputs high-impedance (Ioff on U3, U4,
-     U6, U10, U11). U5/U12 have no Ioff figure, but with the SRAMs deselected and the console off
-     nothing drives either side of them.
+     U6, U10, U11). U5/U12: Ioff ±2 µA, all I/O high-impedance with either supply off
+     (datasheet revision K), and with the SRAMs deselected and the console off nothing drives them.
    - This meets the datasheet's standby condition: CE1, CE2, A20, A21, BHE and BLE at CMOS levels.
 2. **Power on.**
    - +5 V rises and U9 brings +3V3 up.
@@ -1046,7 +1048,7 @@ used while the console is off.
 
 Propagation delays for the 3.3 V LVC parts are a few ns each (≤ ~5 ns, TI datasheets). U5/U12
 (LVC4245A, VCCA 5 V, VCCB 2.7-3.6 V, 50 pF): B → A ≤ 6.1 ns, A → B ≤ 6.7 ns, /OE enable ≤ 9.0 ns
-(to A) / 9.8 ns (to B), disable ≤ 7.0 / 7.8 ns (datasheet SCAS375I). The 68000 at 7.67 MHz gives a zero-wait-state cart read roughly 200-300 ns from address and strobes to
+(to A) / 9.8 ns (to B), disable ≤ 7.0 / 7.8 ns (datasheet SCAS375 rev I). The 68000 at 7.67 MHz gives a zero-wait-state cart read roughly 200-300 ns from address and strobes to
 data latched (*estimate*).
 
 | Path | Chain | Sum (*estimate*) |
@@ -1082,10 +1084,10 @@ Short version; the full details are in [`docs/DESIGN.md`](docs/DESIGN.md) under 
 
   | Item | Rule |
   |---|---|
-  | Signal tracks | 0.15 mm, 0.1 mm clearance |
+  | Signal tracks | 0.15 mm, 0.105 mm clearance |
   | Power tracks (+5V, +3V3, VSRAM, VBAT) | 0.3 mm, 0.15 mm clearance |
   | Vias | 0.5 / 0.2 mm (power 0.6 / 0.3) |
-  | Copper to drill | ≥ 0.25 mm |
+  | Copper to drill | ≥ 0.254 mm (JLCPCB's minimum) |
   | Copper to edge | ≥ 0.5 mm |
 
   The fingers have no vias below y = 177.6 mm and no tracks between them. There are no top-side
@@ -1119,7 +1121,7 @@ Short version; the full details are in [`docs/DESIGN.md`](docs/DESIGN.md) under 
    and `hardware/16mb_cd32x-pos.csv`. LCSC part numbers aren't filled in; pick them at order time.
    J2 isn't in the placement file: it's a through-hole header, fitted by hand if wanted.
 5. In the fab's placement preview, check the rotation of U2 (bottom BGA: ball A1 must sit on the
-   A1 mark of the footprint), U8 (MSOP-10), U9/U10/U11 (SOT-23-5), U3-U7 and U12 (TSSOP) and BT1. KiCad
+   A1 mark of the footprint), U8 (MSOP-10), U9/U10/U11 (SOT-23-5), U3-U7 and U12 (TSSOP). KiCad
    and JLCPCB use different zero rotations for some packages.
 6. U1/U2 (CY62187EV30LL-55BAXI) may not be stocked by the assembler: supply them or fit them
    yourself. BT1 (tabbed CR2450) is soldered by hand after assembly. U7 must be programmed, either before assembly or through J2.
@@ -1246,6 +1248,7 @@ The 4 MB v01 board is the one for that chip.
 | C25 | 10u | VSRAM – GND | SRAM bulk |
 | C26 | 100n | +3V3 – GND | U10 |
 | C28 | 100n | +3V3 – GND | U11 |
+| C29 | 4.7u | +5V – GND | U5/U12 VCCA bulk, next to the 5 V drivers (review, rev 0.5) |
 | C27 | 10n | nCART – GND | /CART: damps crosstalk from the bus onto this high-impedance line (review) |
 
 ## 12. Open points to verify on the first board
@@ -1295,7 +1298,7 @@ waits on a 4-clock minimum (about 520 ns at 7.67 MHz). The SH2 reading the base 
 ---
 
 Sources: Infineon CY62187EV30 datasheet 001-48998 Rev *N; TI datasheets for SN74LVC16244A,
-SN74LVC4245A (SCAS375I), SN74LVC08A, SN74LVC1G32, [TPS3613-01](https://ti.com/lit/gpn/TPS3613-01) and
+SN74LVC4245A (SCAS375K), SN74LVC08A, SN74LVC1G32, [TPS3613-01](https://ti.com/lit/gpn/TPS3613-01) and
 TLV755P; Renesas SLG46826 datasheet; MiGeRA's Mega RAM-Cart 4MB v01 (CERN OHL v1.2) for the cart
 edge and outline.
 
@@ -1352,5 +1355,5 @@ From then on, KiCad is the source and `design.py` is only the record of rev 0.3.
 ### Datasheets used (not included here; links)
 
 - [CY62187EV30](https://www.infineon.com/dgdl/Infineon-CY62187EV30_MoBL_64-Mbit_(4M_x_16)_Static_RAM-DataSheet-v15_00-EN.pdf) Rev *N: ball map Figure 1, package Figure 10
-- [SN74LVC16244A](https://ti.com/lit/gpn/SN74LVC16244A), [SN74LVC4245A](https://ti.com/lit/gpn/SN74LVC4245A) (SCAS375I; rev 0.5, replaces the SN74LVC16245A of rev 0.4), [SN74LVC08A](https://www.ti.com/document-viewer/lit/html/SCES480E/GUID-D9D71D99-1948-495A-ACCD-4E277DA76F02), [SN74LVC1G32](https://ti.com/lit/gpn/SN74LVC1G32)
+- [SN74LVC16244A](https://ti.com/lit/gpn/SN74LVC16244A), [SN74LVC4245A](https://ti.com/lit/gpn/SN74LVC4245A) (SCAS375K; rev 0.5, replaces the SN74LVC16245A of rev 0.4), [SN74LVC08A](https://www.ti.com/document-viewer/lit/html/SCES480E/GUID-D9D71D99-1948-495A-ACCD-4E277DA76F02), [SN74LVC1G32](https://ti.com/lit/gpn/SN74LVC1G32)
 - [SLG46826](https://www.renesas.com/en/document/dst/slg46826-datasheet), [TPS3613-01](https://ti.com/lit/gpn/TPS3613-01), [TLV755P](https://www.ti.com.cn/cn/lit/gpn/tlv755p)
