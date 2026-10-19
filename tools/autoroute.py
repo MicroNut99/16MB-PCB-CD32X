@@ -476,7 +476,8 @@ def preroutes(comps, stubs, vias):
     pts = grid_route(comps, stubs, vias, '+5V', start, (j21['x'], j21['y']), 'In2.Cu', 0.3, 0.15)
     for a, b in zip(pts, pts[1:]):
         stubs.append(('+5V', 'In2.Cu', a, b, 0.3))
-    u2_decoupling(C, stubs, vias)
+    if not os.environ.get('NO_U2_DECOUPLING'):
+        u2_decoupling(C, stubs, vias)
 
 def u2_decoupling(C, stubs, vias):
     """Rev 0.5 review: U2's VSRAM caps (C4 west, C3 east, on the back) get their own short 0.3 mm
