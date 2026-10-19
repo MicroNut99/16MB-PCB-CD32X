@@ -115,7 +115,7 @@ class Footprint:
         mir = ' (justify mirror)' if back else ''
         rx, ry = ref_off
         o.append(f'(property "Reference" {q(ref)} (at {f(rx)} {f(ry * my)} {f(rot)}) (layer {q(L("F.SilkS"))}) (uuid {q(uid())}) '
-                 f'(effects (font (size 0.8 0.8) (thickness 0.12)){mir}))')
+                 f'(effects (font (size 1 1) (thickness 0.16)){mir}))')   # place_refs sets the final size
         o.append(f'(property "Value" {q(value)} (at 0 0 {f(rot)}) (layer {q(L("F.Fab"))}) (hide yes) (uuid {q(uid())}) (effects (font (size 0.8 0.8) (thickness 0.12)){mir}))')
         o.append(f'(property "Footprint" {q(fpid)} (at 0 0 0) (layer {q(L("F.Fab"))}) (hide yes) (uuid {q(uid())}) (effects (font (size 1.27 1.27) (thickness 0.15)){mir}))')
         o.append(f'(property "Datasheet" "" (at 0 0 0) (layer {q(L("F.Fab"))}) (hide yes) (uuid {q(uid())}) (effects (font (size 1.27 1.27) (thickness 0.15)){mir}))')
@@ -215,7 +215,7 @@ FP_FILES = {
 
 NETNUM = {}
 
-def place_refs(body):
+def place_refs(body, first=()):
     """Puts each reference designator where its silkscreen box clears every pad, the other references,
     the mounting holes, the board edge and the finger strip: inside the part (between pad rows), else
     above, below, left or right of its courtyard, horizontal or vertical. A reference with no free spot
@@ -253,36 +253,42 @@ def place_refs(body):
         xs, ys = [p[0] for p in fp['crt']], [p[1] for p in fp['crt']]
         return min(xs), min(ys), max(xs), max(ys)
     bodies = [(fp['ref'], fp['side'], cbox(fp)) for fp in fps if fp['crt'] and fp['ref'] != 'J1' and not fp['ref'].startswith('DRL')]
-    placed, hidden, new = [], [], body
+    placed, hidden, small, new = [], [], [], body
     hit = lambda a, b: a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]
-    for fp in sorted(fps, key=lambda d: d['ref']):
+    for fp in sorted(fps, key=lambda d: (d['ref'] not in first, d['ref'])):   # `first`: placed before the rest
         if fp['ref'] in ('J1',) or fp['ref'].startswith('DRL') or not fp['crt']:
             continue
         xs, ys = [p[0] for p in fp['crt']], [p[1] for p in fp['crt']]
         x1, y1, x2, y2 = min(xs), min(ys), max(xs), max(ys)
         cx, cy = (x1 + x2) / 2, (y1 + y2) / 2
-        L = len(fp['ref']) * 0.72 + 0.12   # 0.8 mm stroke font, 0.12 line
-        H = 0.95
-        cands = [(cx, cy, 0), (cx, cy, 90), (cx, y1 - H / 2 - 0.15, 0), (cx, y2 + H / 2 + 0.15, 0),
-                 (x1 - L / 2 - 0.15, cy, 0), (x2 + L / 2 + 0.15, cy, 0),
-                 (x1 - H / 2 - 0.15, cy, 90), (x2 + H / 2 + 0.15, cy, 90)]
-        for tx, ty, ang in cands:
-            w, h = (L, H) if ang == 0 else (H, L)
-            box = (tx - w / 2, ty - h / 2, tx + w / 2, ty + h / 2)
-            grow = (box[0] - 0.1, box[1] - 0.1, box[2] + 0.1, box[3] + 0.1)
-            if box[0] < OUT[0] + 0.4 or box[2] > OUT[2] - 0.4 or box[1] < OUT[1] + 0.4 or box[3] > FT - 0.2:
-                continue
-            if any(math.hypot(min(max(hx, box[0]), box[2]) - hx, min(max(hy, box[1]), box[3]) - hy) < 4.2 for hx, hy in HOLES):
-                continue
-            if any(fp['side'] in sd and hit(grow, p) for p, sd0 in allpads for sd in [p[4]]):
-                continue
-            if any(sd == fp['side'] and hit(grow, b2) for b2, sd in placed):
-                continue
-            # not on another part's body (it would be covered once assembled); BT1's courtyard is
-            # mostly empty board, only its tabs and the cell circle count
-            if any(r != fp['ref'] and sd == fp['side'] and r != 'BT1' and hit(box, bx) for r, sd, bx in bodies):
-                continue
-            if fp['side'] == 'F' and math.hypot(min(max(105.5, box[0]), box[2]) - 105.5, min(max(163.25, box[1]), box[3]) - 163.25) < 10.2:
+        # JLC's minimum silkscreen text is 1.0 mm high, 0.153 mm line: try that first, and fall back to
+        # 0.8 mm (prints, just thin) rather than hide a reference where 1.0 mm has no room
+        for fs, lw in ((1.0, 0.16), (0.8, 0.12)):
+            L = len(fp['ref']) * 0.9 * fs + 0.16   # stroke font: ~0.9 x height per character
+            H = 1.2 * fs
+            cands = [(cx, cy, 0), (cx, cy, 90), (cx, y1 - H / 2 - 0.15, 0), (cx, y2 + H / 2 + 0.15, 0),
+                     (x1 - L / 2 - 0.15, cy, 0), (x2 + L / 2 + 0.15, cy, 0),
+                     (x1 - H / 2 - 0.15, cy, 90), (x2 + H / 2 + 0.15, cy, 90)]
+            for tx, ty, ang in cands:
+                w, h = (L, H) if ang == 0 else (H, L)
+                box = (tx - w / 2, ty - h / 2, tx + w / 2, ty + h / 2)
+                grow = (box[0] - 0.1, box[1] - 0.1, box[2] + 0.1, box[3] + 0.1)
+                if box[0] < OUT[0] + 0.4 or box[2] > OUT[2] - 0.4 or box[1] < OUT[1] + 0.4 or box[3] > FT - 0.2:
+                    continue
+                if any(math.hypot(min(max(hx, box[0]), box[2]) - hx, min(max(hy, box[1]), box[3]) - hy) < 4.2 for hx, hy in HOLES):
+                    continue
+                if any(fp['side'] in sd and hit(grow, p) for p, sd0 in allpads for sd in [p[4]]):
+                    continue
+                if any(sd == fp['side'] and hit(grow, b2) for b2, sd in placed):
+                    continue
+                # not on another part's body (it would be covered once assembled); BT1's courtyard is
+                # mostly empty board, only its tabs and the cell circle count
+                if any(r != fp['ref'] and sd == fp['side'] and r != 'BT1' and hit(box, bx) for r, sd, bx in bodies):
+                    continue
+                if fp['side'] == 'F' and math.hypot(min(max(105.5, box[0]), box[2]) - 105.5, min(max(163.25, box[1]), box[3]) - 163.25) < 10.2:
+                    continue
+                break
+            else:
                 continue
             break
         else:
@@ -295,8 +301,13 @@ def place_refs(body):
         dx, dy = tx - fp['X'], ty - fp['Y']
         lx, ly = dx * math.cos(t) - dy * math.sin(t), dx * math.sin(t) + dy * math.cos(t)
         nb = re.sub(r'\(property "Reference" "([^"]+)" \(at [^)]*\)', lambda m: f'(property "Reference" "{m.group(1)}" (at {f(lx)} {f(ly)} {ang})', fp['b'], count=1)
+        i = nb.index('(property "Reference"')
+        j = nb.index('(effects (font (size', i)
+        nb = nb[:j] + re.sub(r'\(size [\d.]+ [\d.]+\) \(thickness [\d.]+\)', f'(size {fs:g} {fs:g}) (thickness {lw:g})', nb[j:], count=1)
+        if fs < 1:
+            small.append(fp['ref'])
         new = new.replace(fp['b'], nb, 1)
-    return new, hidden
+    return new, hidden, small
 
 def main():
     sch = open(os.path.join(HW, '16mb_cd32x.kicad_sch')).read()
@@ -401,8 +412,14 @@ def main():
             f'(placement (enabled no) (sheetname "")) (fill (thermal_gap 0.5) (thermal_bridge_width 0.5)) (polygon (pts {pts})))')
     body = head + nettxt + '\n'.join(out_fp) + '\n' + '\n'.join(edge) + '\n' + zone('GND', 'In1.Cu') + '\n' + \
         zone('+3V3', 'In2.Cu') + '\n' + keep + '\n(embedded_fonts no)\n)\n'
-    body, hidden = place_refs(body)
+    body0 = body
+    body, hidden, small = place_refs(body0)
+    if hidden:   # give the ones that found no room first pick, if that hides nothing else
+        b2, h2, s2 = place_refs(body0, first=hidden)
+        if len(h2) < len(hidden):
+            body, hidden, small = b2, h2, s2
     open(os.path.join(HW, '16mb_cd32x.kicad_pcb'), 'w').write(body)
-    print(f'{len(out_fp)} footprints, {len(nets)} nets' + (f'; references hidden (no room on the silkscreen): {" ".join(hidden)}' if hidden else ''))
+    print(f'{len(out_fp)} footprints, {len(nets)} nets' + (f'; references hidden (no room on the silkscreen): {" ".join(hidden)}' if hidden else '')
+          + (f'; references at 0.8 mm (no room at 1.0 mm): {" ".join(small)}' if small else ''))
 
 main()

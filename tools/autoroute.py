@@ -682,7 +682,7 @@ def prune(segs, vias, comps):
     """Trims what the router left unused: a fixed escape or stub whose far end leads nowhere because the
     router joined the net further in. A loose track end is cut back to the last point where something
     else of its net touches the track, or the piece is dropped; a signal via that joins fewer than two
-    things is dropped. Repeats until nothing changes."""
+    things, or only one layer, is dropped. Repeats until nothing changes."""
     E = 0.02
     pads = {}
     for c in comps:
@@ -738,7 +738,12 @@ def prune(segs, vias, comps):
                 continue
             n = sum(1 for g in segs if g[0] == net and seg_dist(x, y, *g[3], *g[4]) <= 0.05)
             n += 1 if on_pad(net, None, x, y) else 0
-            if n < 2:
+            # the layers it joins: a via whose copper is all on one layer (a track running straight
+            # through it, say) joins nothing (rev 0.5 review)
+            lay = {g[1] for g in segs if g[0] == net and seg_dist(x, y, *g[3], *g[4]) <= 0.05}
+            lay |= {l for p in pads.get(net, []) for l in p['layers']
+                    if abs(x - p['x']) <= p['w'] / 2 + E and abs(y - p['y']) <= p['h'] / 2 + E}
+            if n < 2 or len(lay) < 2:
                 del vias[k]
                 changed = True
                 break

@@ -233,6 +233,25 @@ Fixed before the last routing run:
 - **C1/C2 are 0402** (after routing): under U1 they sit between U1's GND via stubs and its fan-out
   vias, and an 0603 pad was 0.025 mm from the SA14 / SA6 vias. As 0402 parts at the same spots, with
   the GND pad running out in an L to U1's GND via, everything clears. 100 nF 0402 X7R is a JLC basic part.
+
+Final review of the routed board (Fable, commit 4b91a10): **ready for fab, no must-fix.** The old
+must-fix is confirmed gone (no via touches any pad, any net, any layer). Acted on:
+- Three vias the router left joining only one layer (SD10, SA12, one of the right +5V strap pair)
+  are pruned on import: 365 vias.
+- Silkscreen references at JLC's minimum, 1.0 mm / 0.16 mm line (were 0.8 / 0.12). C17 and C18
+  have no room at 1.0 mm and stay at 0.8 mm; none is hidden.
+
+Left as they are (notes for the fab order and the first board):
+- **Hole to hole:** 19 different-net via pairs are 0.40-0.50 mm apart (closest SD3/SD4 at
+  (140.09, 162.84)). JLC lists 0.5 mm for different nets; if their DFM check flags it, these are
+  the pairs. Fixing it means re-routing.
+- **C15** (U12 VCCA) is 8.7 mm of 0.3 mm track from U12 pin 1, though 1.3 mm away in a straight
+  line: nOE on the top and SD6/SD7 on In2 box in its pad. C29 (4.7 uF) sits beside U12 too.
+- **Long detours** round the coin cell (CD0 98 mm, nCAS2 76 mm, SD8/SD14 about 110 mm). That's
+  harmless for 55 ns SRAM on a 7.6 MHz bus.
+- **Parallel runs** to watch on the first board: S_nBHE beside SA3 (63 mm, In2), S_CE2_1 beside
+  S_nOE (21 mm), nCAS2 beside CD0 (22 mm).
+- **BT1's tabs** have tracks 0.11-0.16 mm away under the mask, so solder the tabs neatly.
 - **C29,** 4.7 µF on +5V beside U5/U12: the only other +5V bulk is at the regulator.
 - **Copper to drill** 0.254 mm (JLCPCB's figure): signal clearance 0.105 mm.
 - Datasheet: SN74LVC4245A is at revision K (May 2026): Ioff ±2 µA, VCC isolation, glitch-free power
