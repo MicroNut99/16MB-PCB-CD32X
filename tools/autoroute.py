@@ -480,8 +480,10 @@ def preroutes(comps, stubs, vias):
 
 def u2_decoupling(C, stubs, vias):
     """Rev 0.5 review: U2's VSRAM caps (C4 west, C3 east, on the back) get their own short 0.3 mm
-    links on In2.Cu to U2's two VSRAM vias, and the two vias are joined, so the router can't leave
-    them hanging off a long star from U1's side. Each cap's VSRAM pad gets a via next to it."""
+    links on In2.Cu to U2's two VSRAM vias (C4 to the west one, C3 to the east one), so the router
+    can't leave them hanging off a long star from U1's side. Each cap's VSRAM pad gets a via next to
+    it. (A direct link between the two VSRAM vias would cross the ball field on In2 and wall in the
+    inner balls' escapes, so it isn't made.)"""
     if 'U2' not in C or 'U1' not in C or abs(C['U1']['X'] - C['U2']['X']) < 0.01:
         return
     X, Y = C['U2']['X'], C['U2']['Y']
@@ -519,9 +521,6 @@ def u2_decoupling(C, stubs, vias):
         pts = grid_route(list(C.values()), stubs, vias, 'VSRAM', v, target, 'In2.Cu', 0.3, 0.15)
         for a, b in zip(pts, pts[1:]):
             stubs.append(('VSRAM', 'In2.Cu', a, b, 0.3))
-    pts = grid_route(list(C.values()), stubs, vias, 'VSRAM', vl, vr, 'In2.Cu', 0.3, 0.15)
-    for a, b in zip(pts, pts[1:]):
-        stubs.append(('VSRAM', 'In2.Cu', a, b, 0.3))
 
 def write_dsn(comps, path, stubs, fvias, routed=None):
     padstacks, images, nets = {}, [], {}
