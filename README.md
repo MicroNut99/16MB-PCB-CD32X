@@ -1253,6 +1253,11 @@ The 4 MB v01 board is the one for that chip.
 The bus voltages aren't on this list: they're settled by design (rev 0.5, [U5, U12](#u5-u12-ti-sn74lvc4245apwr-8-bit-dual-supply-bus-transceiver-tssop-24-rev-05)).
 The console side is 5 V, the SRAMs see only 3.3 V.
 
+The data buffers' direction comes from the cart /OE, not from the write strobes. Sega asked for the
+same change on its own SRAM development boards before they could be used with the 32X: their 245
+buffers' DIR pins were moved from /LWR and /UWR to B16 (/OE), because the boards misread data on
+the SH2 side when the 68000 and the SH2 both ran (32X hardware information, May 27 1994).
+
 SH2 read timing is settled too. A read through this board takes about 70 ns from the strobe (/BLE
 and /BHE come from /OE through U6, so tDBE = 55 ns sets it, not tDOE = 25 ns). The 32X hardware
 manual (section 4.1, "32X Mode and Cartridge ROM") gives SH2 cart accesses 6 to 15 wait states on a
@@ -1278,7 +1283,10 @@ waits on a 4-clock minimum (about 520 ns at 7.67 MHz). The SH2 reading the base 
   register), and the Sonic CD / Kobo 32X port writes the cart on real hardware with ADEN = 1 by
   setting RV = 1 (bit 0 of 0xA15107) around the copy (`safe_cart_xfer` in `cd32x/kobo/hw_md.s`). So
   the expected way is the same: write the page registers with RV = 1, or before enabling the
-  adapter. Test both on the first board. (With RV = 1 the SH2s can't reach the cart, so they must
+  adapter. Sega's own 32X development carts (the 2M SRAM + 256K BUP and EPROM cart manuals) put
+  their bank registers at 0xA130F1-FF, odd bytes on /LWR, and Sega's 32X technical information
+  sets them with a `BankSet` routine with interrupts off; so /TIME-area writes did reach those
+  carts in 32X development. Ours are on the even bytes (/UWR). Test both on the first board. (With RV = 1 the SH2s can't reach the cart, so they must
   stay off the cart while pages change, and purge their cache after.)
 - **/CAS2 through the 32X:** check on a scope that /CAS2 at B21 covers the /LWR and /UWR pulses of
   a cart write in Sega CD + 32X mode.
