@@ -1,7 +1,7 @@
 Designator,Val,Package,Mid X,Mid Y,Rotation,Layer
 C1,100n,C_0603_1608Metric,57.9192mm,23.5138mm,90.0,Bottom
-C2,100n,C_0603_1608Metric,47.3192mm,20.0138mm,90.0,Bottom
-C3,100n,C_0603_1608Metric,57.9192mm,16.5138mm,90.0,Bottom
+C2,100n,C_0603_1608Metric,57.9192mm,16.5138mm,90.0,Bottom
+C3,100n,C_0603_1608Metric,47.3192mm,20.0138mm,90.0,Bottom
 C4,100n,C_0603_1608Metric,36.3192mm,23.5138mm,90.0,Bottom
 C5,100n,C_0603_1608Metric,2.3192mm,24.5138mm,0.0,Bottom
 C6,100n,C_0603_1608Metric,8.7192mm,24.5138mm,0.0,Bottom

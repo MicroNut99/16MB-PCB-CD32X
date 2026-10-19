@@ -476,6 +476,52 @@ def preroutes(comps, stubs, vias):
     pts = grid_route(comps, stubs, vias, '+5V', start, (j21['x'], j21['y']), 'In2.Cu', 0.3, 0.15)
     for a, b in zip(pts, pts[1:]):
         stubs.append(('+5V', 'In2.Cu', a, b, 0.3))
+    u2_decoupling(C, stubs, vias)
+
+def u2_decoupling(C, stubs, vias):
+    """Rev 0.5 review: U2's VSRAM caps (C4 west, C3 east, on the back) get their own short 0.3 mm
+    links on In2.Cu to U2's two VSRAM vias, and the two vias are joined, so the router can't leave
+    them hanging off a long star from U1's side. Each cap's VSRAM pad gets a via next to it."""
+    if 'U2' not in C or 'U1' not in C or abs(C['U1']['X'] - C['U2']['X']) < 0.01:
+        return
+    X, Y = C['U2']['X'], C['U2']['Y']
+    vl, vr = (X - 1.5, Y), (X + 1.5, Y)
+    def free(x, y):
+        for n2, vx, vy in vias:
+            if n2 != 'VSRAM' and math.hypot(x - vx, y - vy) < VIA_D + VIA_CLR:
+                return False
+        for cp in C.values():
+            for p in cp['pads']:
+                if p['net'] == 'VSRAM' or not p['layers']:
+                    continue
+                dx = max(abs(x - p['x']) - p['w'] / 2, 0)
+                dy = max(abs(y - p['y']) - p['h'] / 2, 0)
+                if math.hypot(dx, dy) < VIA_D / 2 + VIA_CLR:
+                    return False
+        for n2, l2, (ax, ay), (bx, by), sw in stubs:
+            if n2 != 'VSRAM' and seg_dist(x, y, ax, ay, bx, by) < VIA_D / 2 + sw / 2 + VIA_CLR:
+                return False
+        return True
+    for ref, target in (('C4', vl), ('C3', vr)):
+        if ref not in C:
+            continue
+        p = [q for q in C[ref]['pads'] if q['net'] == 'VSRAM'][0]
+        for d in (0.95, 1.2, 1.5):
+            spots = [(p['x'] + sx * d, p['y'] + sy * d) for sx, sy in ((0, -1), (0, 1), (-1, 0), (1, 0))]
+            spots.sort(key=lambda v: math.hypot(v[0] - target[0], v[1] - target[1]))
+            v = next((s for s in spots if free(*s)), None)
+            if v:
+                break
+        else:
+            raise SystemExit(f'u2_decoupling: no room for a via next to {ref}')
+        vias.append(('VSRAM', *v))
+        stubs.append(('VSRAM', p['layers'][0], (p['x'], p['y']), v, 0.3))
+        pts = grid_route(list(C.values()), stubs, vias, 'VSRAM', v, target, 'In2.Cu', 0.3, 0.15)
+        for a, b in zip(pts, pts[1:]):
+            stubs.append(('VSRAM', 'In2.Cu', a, b, 0.3))
+    pts = grid_route(list(C.values()), stubs, vias, 'VSRAM', vl, vr, 'In2.Cu', 0.3, 0.15)
+    for a, b in zip(pts, pts[1:]):
+        stubs.append(('VSRAM', 'In2.Cu', a, b, 0.3))
 
 def write_dsn(comps, path, stubs, fvias, routed=None):
     padstacks, images, nets = {}, [], {}

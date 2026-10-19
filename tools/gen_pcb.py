@@ -168,7 +168,7 @@ def blocks(s, tag):
 # ---------------- placement (board coordinates of v01: outline x 63.68..147.48, y 136.01..185.01)
 # side F = top, B = bottom. rot in degrees.
 PCB_PLACE = {
-    # top: v01 positions for the switch and the battery. The address fingers are on the left half of
+    # top: the v01 position for the battery. The address fingers are on the left half of
     # the edge and the data fingers on the right, so the address buffers U3/U4 sit on the left and
     # the data buffer U5 with BGA U1 on the right; only the SA bus crosses the board (on the back).
     'BT1': (105.5, 163.25, 0, 'F'),
@@ -185,7 +185,7 @@ PCB_PLACE = {
 }
 SMALL_B = {  # 0603 parts on the back: ref -> (x, y, rot)
     # SRAM decoupling just outside the BGA escape fans (tools/autoroute.py bga_escape_paths)
-    'C1': (121.6, 161.5, 90), 'C2': (111.0, 165.0, 90), 'C3': (121.6, 168.5, 90), 'C4': (100.0, 161.5, 90),
+    'C1': (121.6, 161.5, 90), 'C2': (121.6, 168.5, 90), 'C3': (111.0, 165.0, 90), 'C4': (100.0, 161.5, 90),   # C1/C2 U1, C3/C4 U2 (as design.py)
     'C5': (66.0, 160.5, 0), 'C6': (72.4, 160.5, 0), 'C7': (66.0, 171.5, 0), 'C8': (72.4, 171.5, 0),
     'C9': (77.0, 160.5, 0), 'C10': (83.4, 160.5, 0), 'C11': (77.0, 171.5, 0), 'C12': (83.4, 171.5, 0),
     'C13': (136.4, 160.5, 0), 'C14': (142.8, 160.5, 0), 'C15': (136.4, 171.5, 0), 'C16': (142.8, 171.5, 0),
@@ -208,7 +208,6 @@ FP_FILES = {
     'Resistor_SMD:R_0603_1608Metric': 'Resistor_SMD.pretty/R_0603_1608Metric',
     'Capacitor_SMD:C_0603_1608Metric': 'Capacitor_SMD.pretty/C_0603_1608Metric',
     'Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical': 'Connector_PinHeader_2.54mm.pretty/PinHeader_1x04_P2.54mm_Vertical',
-    'Button_Switch_SMD:SW_DPDT_CK_JS202011JCQN': 'Button_Switch_SMD.pretty/SW_DPDT_CK_JS202011JCQN',
 }
 
 NETNUM = {}

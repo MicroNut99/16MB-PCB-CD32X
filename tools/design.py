@@ -122,8 +122,6 @@ LVC1G32 = [P(1, 'A', 'input', 'L'), P(2, 'B', 'input', 'L'), P(3, 'GND', 'power_
            P(5, 'VCC', 'power_in', 'R')]
 TWO = [P(1, '1', 'passive', 'L'), P(2, '2', 'passive', 'R')]
 BAT = [P(1, '+', 'passive', 'R'), P(2, '-', 'passive', 'R')]
-SW_DPDT = [P(1, 'A1', 'passive', 'L'), P(2, 'C1', 'passive', 'L'), P(3, 'B1', 'passive', 'L'),
-           P(4, 'A2', 'passive', 'R'), P(5, 'C2', 'passive', 'R'), P(6, 'B2', 'passive', 'R')]
 HDR4 = [P(1, '1', 'passive', 'R'), P(2, '2', 'passive', 'R'), P(3, '3', 'passive', 'R'), P(4, '4', 'passive', 'R')]
 
 # symbol name -> (pins, footprint, default value, reference prefix, description)
@@ -143,7 +141,6 @@ SYMBOLS = {
     'R': (TWO, 'Resistor_SMD:R_0603_1608Metric', '100k', 'R', 'resistor'),
     'C': (TWO, 'Capacitor_SMD:C_0603_1608Metric', '100n', 'C', 'capacitor'),
     'BATTERY': (BAT, '16MB_CD32X:BT_CR2450_Tabbed', 'CR2450', 'BT', 'CR2450 with solder tabs, insulated, soldered by hand (as the Sega CD Backup RAM cart)'),
-    'SW_DPDT': (SW_DPDT, 'Button_Switch_SMD:SW_DPDT_CK_JS202011JCQN', 'JS202011JCQN', 'SW', 'MD/CD switch (as v01)'),
     'HEADER4': (HDR4, 'Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical', 'GreenPAK I2C', 'J',
                 'programming header: 5V SDA SCL GND'),
 }
@@ -309,7 +306,6 @@ LAYOUT = {
     'TPS3613-01': dict(left=S(10, 8, 4, 5), right=S(1, 6, 7, 9), top=S(2), bottom=S(3)),
     'TLV75533P': dict(left=S(1, 3), right=S(5, 4), top=[], bottom=S(2)),
     'SN74LVC1G32': dict(left=S(1, 2), right=S(4), top=S(5), bottom=S(3)),
-    'SW_DPDT': dict(left=S(1, 2, 3), right=S(4, 5, 6), top=[], bottom=[]),
     'HEADER4': dict(left=[], right=S(1, 2, 3, 4), top=[], bottom=[]),
 }
 POWER_NETS = ['+5V', '+3V3', 'VSRAM', 'VBAT', 'GND']

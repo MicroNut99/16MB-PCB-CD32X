@@ -1,11 +1,11 @@
 # 16MB-PCB-CD32X: hardware reference
 
-A technical reference for the rev 0.4 board: every chip, every pin, every connection, and why it's
+A technical reference for the rev 0.5 board: every chip, every pin, every connection, and why it's
 wired that way. Every pin table below is generated from `tools/design.py`, the same data the schematic
 and board are generated from, so the tables match `16mb_cd32x.kicad_sch` and `16mb_cd32x.kicad_pcb`.
 Design history and review notes are in [`docs/DESIGN.md`](../docs/DESIGN.md).
 
-> **Status:** rev 0.5 (U2 under the coin cell, apart from U1; CR2450; no MD/CD switch; rev 0.4: every write needs /CAS2, as on MD-32X-RAM-Cart-32Bit). Fully routed (2460 track segments, 352 vias; connectivity and DRC clean in the repo's own checks; fill the zones in KiCad before plotting). Not built, not tested.
+> **Status:** rev 0.5 (U2 under the coin cell, apart from U1; CR2450; no MD/CD switch; rev 0.4: every write needs /CAS2, as on MD-32X-RAM-Cart-32Bit). Re-routing after the rev 0.5 review (board file unrouted until then). Not built, not tested.
 > The diagrams are drawn by `tools/gen_hw_diagrams.py`, the pin tables by `tools/gen_hw_readme.py`.
 > Both take their data from `tools/design.py`. The pinouts follow the manufacturers' top views. Numbers marked *estimate* are
 > reasoned, not measured.
@@ -701,7 +701,7 @@ Short version; the full details are in [`docs/DESIGN.md`](../docs/DESIGN.md) und
   | Copper to drill | ≥ 0.25 mm |
   | Copper to edge | ≥ 0.5 mm |
 
-  The fingers have no vias below y = 177.6 mm and no tracks between them. There is no top-side
+  The fingers have no vias below y = 177.6 mm and no tracks between them. There are no top-side
   tracks under the coin cell. Tented vias are allowed there (U2's): the cell comes in an insulating
   sleeve.
 - **BGA escape:**
