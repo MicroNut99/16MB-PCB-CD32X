@@ -216,13 +216,13 @@ def wire(s, pts, col, label=None, lx=None, ly=None, arrow=True, sw=2.2, anchor='
         s.text(x, y, label, 11, anchor=anchor, fill=col)
 
 def block():
-    W, H = 1400, 830
+    W, H = 1400, 870
     s = SVG(W, H)
-    s.text(20, 30, '16MB-PCB-CD32X · block diagram (rev 0.3)', 18, weight='bold', font=SANS)
-    s.text(20, 50, 'Left: 5 V cart edge. Middle: 3.3 V logic (the GreenPAK runs at 5 V). Right: VSRAM, battery-backed.', 12, fill=COL['gnd'], font=SANS)
-    s.rect(15, 70, 225, 745, fill='#fff8f0', stroke=COL['soft'], sw=1, rx=8)
+    s.text(20, 30, '16MB-PCB-CD32X · block diagram (rev 0.5)', 18, weight='bold', font=SANS)
+    s.text(20, 50, 'Left: 5 V cart edge. Middle: 3.3 V logic (the GreenPAK and the A ports of U5/U12 run at 5 V). Right: VSRAM, battery-backed.', 12, fill=COL['gnd'], font=SANS)
+    s.rect(15, 70, 225, 785, fill='#fff8f0', stroke=COL['soft'], sw=1, rx=8)
     s.text(127, 90, 'cart edge J1 (5 V)', 12, anchor='middle', weight='bold', font=SANS)
-    s.rect(1090, 70, 295, 745, fill='#f3f0ff', stroke=COL['soft'], sw=1, rx=8)
+    s.rect(1090, 70, 295, 785, fill='#f3f0ff', stroke=COL['soft'], sw=1, rx=8)
     s.text(1237, 90, 'VSRAM domain (battery-backed)', 12, anchor='middle', weight='bold', font=SANS)
     A, Dt, C, P, Pw = COL['addr'], COL['data'], COL['ctrl'], COL['page'], COL['power']
     box(s, 1110, 110, 240, 430, 'U1 + U2', 'CY62187EV30 × 2, 4M × 16 each\nU1 front (pages 0-3)\nU2 back (pages 4-7)\nunder the coin cell\n\nstandby pulls R6-R12:\nCE2, A20, A21 low\n/BLE, /BHE, /WE high')
@@ -232,9 +232,10 @@ def block():
     box(s, 790, 262, 200, 70, 'U8 TPS3613-01', 'CE gating +\nbattery switch-over', fill='#fff0f0', stroke=Pw)
     box(s, 520, 520, 200, 70, 'U6 08 + U11 1G32', '/WE (needs /CAS2) /BLE /BHE, nACC')
     box(s, 790, 520, 150, 70, 'U10 74LVC1G32', 'nXCVR = /CE OR nACC')
-    box(s, 520, 650, 200, 70, 'U5 74LVC16245', 'CD ↔ SD, DIR = /OE')
-    box(s, 520, 750, 200, 55, 'U9 TLV75533', '+5V → +3V3, 500 mA', fill='#fff0f0', stroke=Pw)
-    box(s, 1110, 735, 240, 60, 'BT1 CR2450', 'VBAT ≈ 3.0 V, 540-620 mAh', fill='#fff0f0', stroke=Pw)
+    box(s, 520, 640, 200, 50, 'U5 74LVC4245A', 'D0-D7 · A 5 V / B 3.3 V')
+    box(s, 520, 700, 200, 50, 'U12 74LVC4245A', 'D8-D15 · A 5 V / B 3.3 V')
+    box(s, 520, 790, 200, 55, 'U9 TLV75533', '+5V → +3V3, 500 mA', fill='#fff0f0', stroke=Pw)
+    box(s, 1110, 775, 240, 60, 'BT1 CR2450', 'VBAT ≈ 3.0 V, 540-620 mAh', fill='#fff0f0', stroke=Pw)
     def lab(t, y, k):
         s.text(30, y + 4, t, 12, fill=COL[k], weight='bold')
         return 30 + len(t) * 7.3 + 6
@@ -251,14 +252,17 @@ def block():
     wire(s, [(460, 420), (490, 420), (490, 260), (520, 260)], P, 'PG20/21, PCS0/1', 492, 380, anchor='start')
     # edge → U6, U5, U9
     wire(s, [(lab('/LWR /UWR /OE /CAS2', 555, 'ctrl'), 555), (520, 555)], C)
-    wire(s, [(lab('CD0-CD15', 685, 'data'), 685), (520, 685)], Dt, arrow=False)
-    s.text(380, 680, '↔', 14, fill=Dt)
-    wire(s, [(lab('+5V (A02, A31)', 778, 'power'), 778), (520, 778)], Pw)
-    s.text(30, 806, 'GND: A01, A18, A32 → In1.Cu plane', 12, fill=COL['gnd'], weight='bold')
+    wire(s, [(lab('CD0-CD7', 665, 'data'), 665), (520, 665)], Dt, arrow=False)
+    s.text(380, 660, '↔', 14, fill=Dt)
+    wire(s, [(lab('CD8-CD15', 725, 'data'), 725), (520, 725)], Dt, arrow=False)
+    s.text(380, 720, '↔', 14, fill=Dt)
+    wire(s, [(lab('+5V (A02, A31)', 818, 'power'), 818), (520, 818)], Pw)
+    s.text(300, 810, 'also → U5/U12 VCCA, U7, R14', 11, fill=Pw)
+    s.text(30, 846, 'GND: A01, A18, A32 → In1.Cu plane', 12, fill=COL['gnd'], weight='bold')
     # /CE branch to U10
     s.circle(250, 300, 3, fill=C, stroke=C)
-    wire(s, [(250, 300), (250, 615), (865, 615), (865, 590)], C)
-    s.text(400, 609, '/CE also → U10', 11, fill=C)
+    wire(s, [(250, 300), (250, 605), (865, 605), (865, 590)], C)
+    s.text(400, 599, '/CE also → U10', 11, fill=C)
     # U3/U4 → SRAM
     wire(s, [(720, 140), (1110, 140)], A, 'SA0-SA15', 915)
     wire(s, [(720, 215), (1110, 215)], A, 'SA16-SA21', 915)
@@ -270,14 +274,18 @@ def block():
     # U6
     wire(s, [(720, 535), (760, 535), (760, 450), (1110, 450)], C, 'S_nWE, S_nBLE, S_nBHE', 940, 444)
     wire(s, [(720, 570), (790, 570)], C, 'nACC', 755, 564)
-    wire(s, [(900, 590), (900, 635), (620, 635), (620, 650)], C, 'nXCVR → U5 /OE', 760, 650)
-    # U5 data
-    wire(s, [(720, 685), (1230, 685), (1230, 540)], Dt, 'SD0-SD15', 1000, 679)
+    wire(s, [(900, 590), (900, 628), (620, 628), (620, 640)], C, 'nXCVR → U5, U12 /OE (R14 to +5V)', 760, 622)
+    s.line(620, 690, 620, 700, stroke=C, sw=2.2)
+    s.text(732, 690, 'A 5 V (console) ↔ B 3.3 V (SRAM)', 11, fill=Dt)
+    s.text(732, 706, 'DIR = cart /OE, /OE = nXCVR', 11, fill=C)
+    # U5, U12 data
+    wire(s, [(720, 665), (1210, 665), (1210, 540)], Dt, 'SD0-SD7', 1000, 659)
+    wire(s, [(720, 725), (1250, 725), (1250, 540)], Dt, 'SD8-SD15', 1000, 719)
     # power
     wire(s, [(990, 318), (1040, 318), (1040, 505), (1110, 505)], Pw, 'VOUT = VSRAM', 1046, 490, anchor='start')
-    wire(s, [(1110, 765), (970, 765), (970, 332)], Pw, 'VBAT', 1040, 759)
-    wire(s, [(720, 778), (760, 778)], Pw)
-    s.text(766, 782, '+3V3 → U3, U4, U5, U6, U10, U8 VDD', 11, fill=Pw)
+    wire(s, [(1110, 805), (970, 805), (970, 332)], Pw, 'VBAT', 1040, 799)
+    wire(s, [(720, 818), (760, 818)], Pw)
+    s.text(766, 822, '+3V3 → U3, U4, U5/U12 VCCB, U6, U10, U11, U8 VDD', 11, fill=Pw)
     s.save('block.svg')
 
 # ---------------------------------------------------------------- strobe logic (U6, U10)
@@ -310,7 +318,7 @@ def strobes():
     gate(s, 260, 175, 'AND', 'U6-2', [('/LWR (4)', C), ('/OE (5)', C)], ('S_nBLE (6) → SRAM /BLE  (IO0-IO7)', C))
     gate(s, 260, 260, 'AND', 'U6-3', [('/UWR (9)', C), ('/OE (10)', C)], ('S_nBHE (8) → SRAM /BHE  (IO8-IO15)', C))
     gate(s, 260, 345, 'AND', 'U6-4', [('/OE (12)', C), ('S_nWE (13)', C)], ('nACC (11) → U10 pin 2', C))
-    gate(s, 780, 430, 'OR', 'U10', [('/CE (1), cart edge B17', C), ('nACC (2), from U6-4', C)], ('nXCVR (4) → U5 1OE, 2OE', C))
+    gate(s, 780, 430, 'OR', 'U10', [('/CE (1), cart edge B17', C), ('nACC (2), from U6-4', C)], ('nXCVR (4) → U5, U12 /OE (R14 10k to +5V)', C))
     rows = ['S_nWR = /LWR · /UWR       low when either write strobe is low',
             '/WE  = S_nWR + /CAS2      low only while a strobe AND /CAS2 (cart access) are low (rev 0.4)',
             '/BLE = /LWR · /OE         low on a low-byte write or on any read',
@@ -541,21 +549,21 @@ def bus_timing():
     s.text(20, 66, 'Word read', 14, weight='bold', font=SANS)
     wave(s, x0, 80, w, 'CA1-CA21', [(0, 0.08, ('bus', '')), (0.08, 0.9, ('bus', 'address valid')), (0.9, 1, ('bus', ''))], A)
     wave(s, x0, 110, w, '/CE', [(0, 0.14, 1), (0.14, 0.86, 0), (0.86, 1, 1)], C)
-    wave(s, x0, 140, w, '/OE = U5 DIR', [(0, 0.16, 1), (0.16, 0.86, 0), (0.86, 1, 1)], C)
+    wave(s, x0, 140, w, '/OE = U5/U12 DIR', [(0, 0.16, 1), (0.16, 0.86, 0), (0.86, 1, 1)], C)
     wave(s, x0, 170, w, '/BLE /BHE', [(0, 0.18, 1), (0.18, 0.87, 0), (0.87, 1, 1)], C)
-    wave(s, x0, 200, w, 'nXCVR (U5 on)', [(0, 0.19, 1), (0.19, 0.88, 0), (0.88, 1, 1)], C)
-    wave(s, x0, 230, w, 'SD (SRAM out)', [(0, 0.2, 'z'), (0.2, 0.35, ('bus', '…')), (0.35, 0.87, ('bus', 'data (tAA/tACE/tDBE 55 ns)')), (0.87, 1, 'z')], Dt)
-    wave(s, x0, 260, w, 'CD (to 68000)', [(0, 0.2, 'z'), (0.2, 0.37, ('bus', '…')), (0.37, 0.88, ('bus', 'data valid ≈ 65-100 ns after address')), (0.88, 1, 'z')], Dt)
+    wave(s, x0, 200, w, 'nXCVR (U5/U12 on)', [(0, 0.19, 1), (0.19, 0.88, 0), (0.88, 1, 1)], C)
+    wave(s, x0, 230, w, 'SD (3.3 V, SRAM out)', [(0, 0.2, 'z'), (0.2, 0.35, ('bus', '…')), (0.35, 0.87, ('bus', 'data (tAA/tACE/tDBE 55 ns)')), (0.87, 1, 'z')], Dt)
+    wave(s, x0, 260, w, 'CD (5 V, to 68000)', [(0, 0.2, 'z'), (0.2, 0.37, ('bus', '…')), (0.37, 0.88, ('bus', 'data valid ≈ 65-100 ns after address')), (0.88, 1, 'z')], Dt)
     vline(s, x0 + 0.37 * w, 76, 284, '≈ 65 ns (≈ 100 ns via CA21 → GreenPAK)')
     s.text(20, 330, 'Byte or word write (/LWR = odd byte D0-D7, /UWR = even byte D8-D15)', 14, weight='bold', font=SANS)
     wave(s, x0, 344, w, 'CA1-CA21', [(0, 0.08, ('bus', '')), (0.08, 0.9, ('bus', 'address valid')), (0.9, 1, ('bus', ''))], A)
     wave(s, x0, 374, w, '/CE', [(0, 0.14, 1), (0.14, 0.86, 0), (0.86, 1, 1)], C)
-    wave(s, x0, 404, w, 'CD (from 68000)', [(0, 0.24, 'z'), (0.24, 0.9, ('bus', 'data valid from S3')), (0.9, 1, 'z')], Dt)
+    wave(s, x0, 404, w, 'CD (5 V, from 68000)', [(0, 0.24, 'z'), (0.24, 0.9, ('bus', 'data valid from S3')), (0.9, 1, 'z')], Dt)
     wave(s, x0, 434, w, '/LWR, /UWR', [(0, 0.36, 1), (0.36, 0.8, 0), (0.8, 1, 1)], C)
     wave(s, x0, 464, w, '/WE, /BLE|/BHE', [(0, 0.37, 1), (0.37, 0.805, 0), (0.805, 1, 1)], C)
-    wave(s, x0, 494, w, 'nXCVR (U5 A→B)', [(0, 0.38, 1), (0.38, 0.82, 0), (0.82, 1, 1)], C)
-    wave(s, x0, 524, w, 'SD (to SRAM)', [(0, 0.39, 'z'), (0.39, 0.83, ('bus', 'data (setup tSD ≥ 25 ns before /WE rises)')), (0.83, 1, 'z')], Dt)
-    vline(s, x0 + 0.805 * w, 340, 548, 'write ends: /WE rises one gate before U5 turns off (tHD = 0)')
+    wave(s, x0, 494, w, 'nXCVR (U5/U12 A→B)', [(0, 0.38, 1), (0.38, 0.82, 0), (0.82, 1, 1)], C)
+    wave(s, x0, 524, w, 'SD (3.3 V, to SRAM)', [(0, 0.39, 'z'), (0.39, 0.83, ('bus', 'data (setup tSD ≥ 25 ns before /WE rises)')), (0.83, 1, 'z')], Dt)
+    vline(s, x0 + 0.805 * w, 340, 548, 'write ends: /WE rises two gates before U5/U12 turn off (tHD = 0)')
     s.text(20, 594, 'Page-register write (68000 move.b #p,$A130F0 or $A130F2)', 14, weight='bold', font=SANS)
     wave(s, x0, 608, w, '/TIME, CA1, CA2', [(0, 0.12, ('bus', '')), (0.12, 0.9, ('bus', '/TIME low, CA2 = 0, CA1 = register')), (0.9, 1, ('bus', ''))], P)
     wave(s, x0, 638, w, 'D8-D10', [(0, 0.24, 'z'), (0.24, 0.9, ('bus', 'page number 0-7')), (0.9, 1, 'z')], Dt)
@@ -637,9 +645,12 @@ dil('u3_u4_lvc16244.svg', ['U3', 'U4'], 'U3, U4 · TI SN74LVC16244A 16-bit buffe
     notes=['All four /OE tied low (always driving). VCC +3V3 on 7, 18, 31, 42; GND on 4, 10, 15, 21, 28, 34, 39, 45.',
            'Inputs 5 V tolerant; outputs 3.3 V; Ioff: outputs high-impedance when unpowered (battery mode).',
            'U4: unused inputs 3A3, 3A4, 4A1-4A4 grounded; their outputs left open.'])
-dil('u5_lvc16245.svg', ['U5'], 'U5 · TI SN74LVC16245A 16-bit bus transceiver', 'TSSOP-48 (DGG)', 'pinout per TI datasheet',
-    notes=['A port = console side (CD0-CD15), B port = SRAM side (SD0-SD15).',
-           'DIR = cart /OE: low (read) B→A, high (write) A→B. /OE = nXCVR: on only while /CE and a strobe are low.'])
+dil('u5_u12_lvc4245.svg', ['U5', 'U12'], 'U5, U12 · TI SN74LVC4245A 8-bit dual-supply bus transceiver', 'TSSOP-24 (PW)',
+    'pinout per TI datasheet SCAS375',
+    notes=['A port = console side on VCCA = +5V (U5 CD0-CD7, U12 CD8-CD15): TTL inputs, 5 V CMOS outputs.',
+           'B port = SRAM side on VCCB = +3V3 (SD0-SD7, SD8-SD15). DIR and /OE are TTL inputs referenced to VCCA.',
+           'DIR = cart /OE: low (read) B→A, high (write) A→B. /OE = nXCVR (U10): on only while /CE and a strobe are low.',
+           'R14 10k pulls /OE to +5V, so the outputs stay off while +3V3 and U10 come up. C13/C15 on VCCA, C14/C16 on VCCB.'])
 dil('u6_lvc08.svg', ['U6'], 'U6 · TI SN74LVC08A quad 2-input AND', 'TSSOP-14 (PW)', 'pinout per TI datasheet',
     notes=['VCC +3V3 on 14, GND on 7. Inputs from the 5 V cart edge (5 V tolerant).'])
 dil('u7_slg46826.svg', ['U7'], 'U7 · Renesas SLG46826 GreenPAK (the page mapper)', 'TSSOP-20', 'pinout per Renesas datasheet',
@@ -651,7 +662,7 @@ dil('u11_lvc1g32.svg', ['U11'], 'U11 · TI SN74LVC1G32 single 2-input OR (rev 0.
 dil('u9_tlv75533.svg', ['U9'], 'U9 · TI TLV75533P 3.3 V 500 mA LDO', 'SOT-23-5 (DBV)', 'pinout per TI datasheet', sot5=True,
     notes=['C21 2.2 µF on IN, C22 2.2 µF on OUT (datasheet minimum 1 µF effective).'])
 dil('u10_lvc1g32.svg', ['U10'], 'U10 · TI SN74LVC1G32 single 2-input OR', 'SOT-23-5 (DBV)', 'pinout per TI datasheet', sot5=True,
-    notes=['nXCVR = /CE OR nACC → U5 1OE, 2OE. C26 on VCC.'])
+    notes=['nXCVR = /CE OR nACC → U5, U12 /OE (pin 22); R14 10k pull-up to +5V. C26 on VCC.'])
 bga('u1_cy62187.svg', 'U1', 'U1 · Infineon CY62187EV30 64 Mbit (4M × 16) SRAM · nets of U1 (front)')
 bga('u2_cy62187.svg', 'U2', 'U2 · Infineon CY62187EV30 · nets of U2 (back), in the chip\'s own top view')
 edge()

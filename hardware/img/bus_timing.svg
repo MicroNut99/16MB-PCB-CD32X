@@ -13,7 +13,7 @@
 <line x1="1052.8" y1="110.0" x2="1190.0" y2="110.0" stroke="#bf5700" stroke-width="2"/>
 <line x1="347.2" y1="110.0" x2="347.2" y2="128.0" stroke="#bf5700" stroke-width="2"/>
 <line x1="1052.8" y1="110.0" x2="1052.8" y2="128.0" stroke="#bf5700" stroke-width="2"/>
-<text x="200.0" y="153.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#bf5700" font-weight="bold" xml:space="preserve">/OE = U5 DIR</text>
+<text x="200.0" y="153.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#bf5700" font-weight="bold" xml:space="preserve">/OE = U5/U12 DIR</text>
 <line x1="210.0" y1="140.0" x2="366.8" y2="140.0" stroke="#bf5700" stroke-width="2"/>
 <line x1="366.8" y1="158.0" x2="1052.8" y2="158.0" stroke="#bf5700" stroke-width="2"/>
 <line x1="1052.8" y1="140.0" x2="1190.0" y2="140.0" stroke="#bf5700" stroke-width="2"/>
@@ -25,20 +25,20 @@
 <line x1="1062.6" y1="170.0" x2="1190.0" y2="170.0" stroke="#bf5700" stroke-width="2"/>
 <line x1="386.4" y1="170.0" x2="386.4" y2="188.0" stroke="#bf5700" stroke-width="2"/>
 <line x1="1062.6" y1="170.0" x2="1062.6" y2="188.0" stroke="#bf5700" stroke-width="2"/>
-<text x="200.0" y="213.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#bf5700" font-weight="bold" xml:space="preserve">nXCVR (U5 on)</text>
+<text x="200.0" y="213.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#bf5700" font-weight="bold" xml:space="preserve">nXCVR (U5/U12 on)</text>
 <line x1="210.0" y1="200.0" x2="396.2" y2="200.0" stroke="#bf5700" stroke-width="2"/>
 <line x1="396.2" y1="218.0" x2="1072.4" y2="218.0" stroke="#bf5700" stroke-width="2"/>
 <line x1="1072.4" y1="200.0" x2="1190.0" y2="200.0" stroke="#bf5700" stroke-width="2"/>
 <line x1="396.2" y1="200.0" x2="396.2" y2="218.0" stroke="#bf5700" stroke-width="2"/>
 <line x1="1072.4" y1="200.0" x2="1072.4" y2="218.0" stroke="#bf5700" stroke-width="2"/>
-<text x="200.0" y="243.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#1a7f37" font-weight="bold" xml:space="preserve">SD (SRAM out)</text>
+<text x="200.0" y="243.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#1a7f37" font-weight="bold" xml:space="preserve">SD (3.3 V, SRAM out)</text>
 <line x1="210.0" y1="239.0" x2="406.0" y2="239.0" stroke="#8c959f" stroke-width="2" stroke-dasharray="4,3"/>
 <path d="M410.0,230 L549.0,230 L553.0,239.0 L549.0,248 L410.0,248 L406.0,239.0 z" fill="#1a7f3722" stroke="#1a7f37" stroke-width="1.5"/>
 <text x="479.5" y="243.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="middle" fill="#1a7f37" font-weight="normal" xml:space="preserve">…</text>
 <path d="M557.0,230 L1058.6,230 L1062.6,239.0 L1058.6,248 L557.0,248 L553.0,239.0 z" fill="#1a7f3722" stroke="#1a7f37" stroke-width="1.5"/>
 <text x="807.8" y="243.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="middle" fill="#1a7f37" font-weight="normal" xml:space="preserve">data (tAA/tACE/tDBE 55 ns)</text>
 <line x1="1062.6" y1="239.0" x2="1190.0" y2="239.0" stroke="#8c959f" stroke-width="2" stroke-dasharray="4,3"/>
-<text x="200.0" y="273.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#1a7f37" font-weight="bold" xml:space="preserve">CD (to 68000)</text>
+<text x="200.0" y="273.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#1a7f37" font-weight="bold" xml:space="preserve">CD (5 V, to 68000)</text>
 <line x1="210.0" y1="269.0" x2="406.0" y2="269.0" stroke="#8c959f" stroke-width="2" stroke-dasharray="4,3"/>
 <path d="M410.0,260 L568.6,260 L572.6,269.0 L568.6,278 L410.0,278 L406.0,269.0 z" fill="#1a7f3722" stroke="#1a7f37" stroke-width="1.5"/>
 <text x="489.3" y="273.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="middle" fill="#1a7f37" font-weight="normal" xml:space="preserve">…</text>
@@ -61,7 +61,7 @@
 <line x1="1052.8" y1="374.0" x2="1190.0" y2="374.0" stroke="#bf5700" stroke-width="2"/>
 <line x1="347.2" y1="374.0" x2="347.2" y2="392.0" stroke="#bf5700" stroke-width="2"/>
 <line x1="1052.8" y1="374.0" x2="1052.8" y2="392.0" stroke="#bf5700" stroke-width="2"/>
-<text x="200.0" y="417.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#1a7f37" font-weight="bold" xml:space="preserve">CD (from 68000)</text>
+<text x="200.0" y="417.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#1a7f37" font-weight="bold" xml:space="preserve">CD (5 V, from 68000)</text>
 <line x1="210.0" y1="413.0" x2="445.2" y2="413.0" stroke="#8c959f" stroke-width="2" stroke-dasharray="4,3"/>
 <path d="M449.2,404 L1088.0,404 L1092.0,413.0 L1088.0,422 L449.2,422 L445.2,413.0 z" fill="#1a7f3722" stroke="#1a7f37" stroke-width="1.5"/>
 <text x="768.6" y="417.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="middle" fill="#1a7f37" font-weight="normal" xml:space="preserve">data valid from S3</text>
@@ -78,19 +78,19 @@
 <line x1="998.9" y1="464.0" x2="1190.0" y2="464.0" stroke="#bf5700" stroke-width="2"/>
 <line x1="572.6" y1="464.0" x2="572.6" y2="482.0" stroke="#bf5700" stroke-width="2"/>
 <line x1="998.9" y1="464.0" x2="998.9" y2="482.0" stroke="#bf5700" stroke-width="2"/>
-<text x="200.0" y="507.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#bf5700" font-weight="bold" xml:space="preserve">nXCVR (U5 A→B)</text>
+<text x="200.0" y="507.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#bf5700" font-weight="bold" xml:space="preserve">nXCVR (U5/U12 A→B)</text>
 <line x1="210.0" y1="494.0" x2="582.4" y2="494.0" stroke="#bf5700" stroke-width="2"/>
 <line x1="582.4" y1="512.0" x2="1013.6" y2="512.0" stroke="#bf5700" stroke-width="2"/>
 <line x1="1013.6" y1="494.0" x2="1190.0" y2="494.0" stroke="#bf5700" stroke-width="2"/>
 <line x1="582.4" y1="494.0" x2="582.4" y2="512.0" stroke="#bf5700" stroke-width="2"/>
 <line x1="1013.6" y1="494.0" x2="1013.6" y2="512.0" stroke="#bf5700" stroke-width="2"/>
-<text x="200.0" y="537.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#1a7f37" font-weight="bold" xml:space="preserve">SD (to SRAM)</text>
+<text x="200.0" y="537.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#1a7f37" font-weight="bold" xml:space="preserve">SD (3.3 V, to SRAM)</text>
 <line x1="210.0" y1="533.0" x2="592.2" y2="533.0" stroke="#8c959f" stroke-width="2" stroke-dasharray="4,3"/>
 <path d="M596.2,524 L1019.4,524 L1023.4,533.0 L1019.4,542 L596.2,542 L592.2,533.0 z" fill="#1a7f3722" stroke="#1a7f37" stroke-width="1.5"/>
 <text x="807.8" y="537.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" text-anchor="middle" fill="#1a7f37" font-weight="normal" xml:space="preserve">data (setup tSD ≥ 25 ns before /WE rises)</text>
 <line x1="1023.4" y1="533.0" x2="1190.0" y2="533.0" stroke="#8c959f" stroke-width="2" stroke-dasharray="4,3"/>
 <line x1="998.9" y1="340.0" x2="998.9" y2="548.0" stroke="#d0d7de" stroke-width="1" stroke-dasharray="3,3"/>
-<text x="998.9" y="336.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">write ends: /WE rises one gate before U5 turns off (tHD = 0)</text>
+<text x="998.9" y="336.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" text-anchor="middle" fill="#57606a" font-weight="normal" xml:space="preserve">write ends: /WE rises two gates before U5/U12 turn off (tHD = 0)</text>
 <text x="20.0" y="594.0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14" text-anchor="start" fill="#1f2328" font-weight="bold" xml:space="preserve">Page-register write (68000 move.b #p,$A130F0 or $A130F2)</text>
 <text x="200.0" y="621.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="end" fill="#8250df" font-weight="bold" xml:space="preserve">/TIME, CA1, CA2</text>
 <path d="M214,608 L323.6,608 L327.6,617.0 L323.6,626 L214,626 L210,617.0 z" fill="#8250df22" stroke="#8250df" stroke-width="1.5"/>

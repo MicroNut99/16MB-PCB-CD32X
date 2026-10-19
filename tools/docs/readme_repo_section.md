@@ -49,5 +49,5 @@ From then on, KiCad is the source and `design.py` is only the record of rev 0.3.
 ### Datasheets used (not included here; links)
 
 - [CY62187EV30](https://www.infineon.com/dgdl/Infineon-CY62187EV30_MoBL_64-Mbit_(4M_x_16)_Static_RAM-DataSheet-v15_00-EN.pdf) Rev *N: ball map Figure 1, package Figure 10
-- [SN74LVC16244A](https://ti.com/lit/gpn/SN74LVC16244A), [SN74LVC16245A](https://ti.com/lit/gpn/SN74LVC16245A), [SN74LVC08A](https://www.ti.com/document-viewer/lit/html/SCES480E/GUID-D9D71D99-1948-495A-ACCD-4E277DA76F02), [SN74LVC1G32](https://ti.com/lit/gpn/SN74LVC1G32)
+- [SN74LVC16244A](https://ti.com/lit/gpn/SN74LVC16244A), [SN74LVC4245A](https://ti.com/lit/gpn/SN74LVC4245A) (SCAS375I; rev 0.5, replaces the SN74LVC16245A of rev 0.4), [SN74LVC08A](https://www.ti.com/document-viewer/lit/html/SCES480E/GUID-D9D71D99-1948-495A-ACCD-4E277DA76F02), [SN74LVC1G32](https://ti.com/lit/gpn/SN74LVC1G32)
 - [SLG46826](https://www.renesas.com/en/document/dst/slg46826-datasheet), [TPS3613-01](https://ti.com/lit/gpn/TPS3613-01), [TLV755P](https://www.ti.com.cn/cn/lit/gpn/tlv755p)

@@ -31,7 +31,7 @@ def sram_func(num, name, net):
         return 'word address (cart CA lines via U3/U4)'
     if name.startswith('IO'):
         k = int(name[2:])
-        return ('low byte' if k < 8 else 'high byte') + ' data (via U5)'
+        return ('low byte' if k < 8 else 'high byte') + (' data (via U5)' if k < 8 else ' data (via U12)')
     return {
         'nCE1': 'chip enable 1, active low: the cart /CE after the TPS3613 gate (both chips)',
         'CE2': 'chip enable 2, active high: picks this chip (GreenPAK PCS via U4); 100k pull-down',
@@ -88,17 +88,19 @@ def u4_func(num, name, net):
         'S_nOE': 'SRAM /OE (both chips)'}.get(net, f'SRAM {net.replace("SA", "A")} (both chips)')
 
 def u5_func(num, name, net):
-    if name in ('1DIR', '2DIR'):
-        return 'direction = cart /OE: low (read) B→A, SRAM to console; high (write) A→B'
-    if name in ('1OE', '2OE'):
-        return 'output enable, active low: nXCVR from U10 (on only while /CE and a strobe are low)'
-    if name == 'VCC':
-        return '+3.3 V'
+    if name == 'DIR':
+        return 'direction = cart /OE (5 V; TTL input on VCCA): low (read) B→A, SRAM to console; high (write) A→B'
+    if name == 'nOE':
+        return 'output enable, active low: nXCVR from U10 (on only while /CE and a strobe are low); R14 10k to +5V. TTL input on VCCA'
+    if name == 'VCCA':
+        return '+5 V: A port (console side) and the DIR, /OE inputs (C13 on U5, C15 on U12)'
+    if name == 'VCCB':
+        return '+3.3 V: B port (SRAM side) (C14 on U5, C16 on U12)'
     if name == 'GND':
         return 'ground'
-    if name[1] == 'A':
-        return f'console side, cart data D{net[2:]}'
-    return f'SRAM side, SRAM data bus {net}'
+    if name[0] == 'A':
+        return f'console side, cart data D{net[2:]}: TTL input on writes, 5 V CMOS output on reads'
+    return f'SRAM side, SRAM data bus {net} (3.3 V)'
 
 def u6_func(num, name, net):
     return {
@@ -142,7 +144,7 @@ def u8_func(num, name, net):
 
 def u9_func(num, name, net):
     return {'IN': '+5 V from the cart edge (C21 2.2 µF)', 'GND': 'ground', 'EN': 'enable, tied to +5 V',
-            'NC': 'not connected', 'OUT': '+3.3 V for the buffers, U6, U10 and U8 (C22 2.2 µF)'}[name]
+            'NC': 'not connected', 'OUT': '+3.3 V for U3, U4, the B side of U5/U12, U6, U10, U11 and U8 (C22 2.2 µF)'}[name]
 
 def u11_func(num, name, net):
     return {'A': 'S_nWR from U6 gate 1 (/LWR AND /UWR)', 'B': '/CAS2 from cart edge B21 (5 V; 5 V tolerant input)',
@@ -151,7 +153,7 @@ def u11_func(num, name, net):
 
 def u10_func(num, name, net):
     return {'A': 'cart /CE', 'B': 'nACC from U6 gate 4', 'GND': 'ground', 'VCC': '+3.3 V (C26)',
-            'Y': 'nXCVR = /CE OR nACC: low only while the cart is selected AND a read or write strobe is low → U5 1OE/2OE'}[name]
+            'Y': 'nXCVR = /CE OR nACC: low only while the cart is selected AND a read or write strobe is low → U5, U12 /OE (pin 22); R14 10k to +5V'}[name]
 
 def edge_table():
     names = {}
@@ -159,14 +161,14 @@ def edge_table():
         pass
     func = {
         'nCE': ('in', 'cart chip enable (/CE0): low while the 68000 addresses the cart area', 'U10 A, U4 3A1 → U8 CEIN → SRAM /CE1'),
-        'nOE': ('in', 'output enable: low on reads', 'U4 3A2 → SRAM /OE; U5 DIR; U6 gates 2-4'),
+        'nOE': ('in', 'output enable: low on reads', 'U4 3A2 → SRAM /OE; U5, U12 DIR; U6 gates 2-4'),
         'nLWR': ('in', 'lower (odd) byte write strobe, D0-D7', 'U6 gates 1, 2'),
         'nCAS2': ('in', '/CAS2: low on a 68000 access to 0x000000-0x7FFFFF; qualifies every SRAM write', 'U11 B → SRAM /WE; R13 100k pull-up'),
         'nUWR': ('in', 'upper (even) byte write strobe, D8-D15', 'U6 gates 1, 3; GreenPAK IO1 (register clock)'),
         'nTIME': ('in', 'low for accesses to 0xA13000-0xA130FF', 'GreenPAK IO0'),
         'nRESET': ('in', 'system reset', 'GreenPAK IO5'),
         'nCART': ('out', 'held high: a Sega CD boots from CD, cart at 0x400000', 'R1 4.7k pull-up (always high: Sega CD mode), C27 10 nF'),
-        '+5V': ('power', 'console 5 V', 'U9, U7, R1, R2, R4, R5, J2; C23 10 µF bulk'),
+        '+5V': ('power', 'console 5 V', 'U9, U7, U5/U12 VCCA, R1, R2, R4, R5, R13, R14, J2; C23 10 µF bulk'),
         'GND': ('power', 'ground', 'In1.Cu plane (each finger: 1 mm strap, two vias)'),
     }
     rows = ['| Pad | Net | Dir | Signal | Goes to |', '|---|---|---|---|---|']
@@ -182,7 +184,7 @@ def edge_table():
             rows.append(f'| {pad} | {net} | in | 68000 A{n} | {to} |')
         elif net.startswith('CD'):
             n = int(net[2:])
-            to = f'U5 {"1" if n < 8 else "2"}A{n % 8 + 1} ↔ SD{n}'
+            to = f'{"U5" if n < 8 else "U12"} A{n % 8 + 1} ↔ SD{n}'
             if n in (8, 9, 10):
                 to += f', GreenPAK IO{n} (page bit {n - 8})'
             rows.append(f'| {pad} | {net} | in/out | 68000 D{n} | {to} |')
@@ -214,6 +216,7 @@ T['sram'] = sram_table()
 T['u3'] = table('U3', u3_func)
 T['u4'] = table('U4', u4_func)
 T['u5'] = table('U5', u5_func)
+T['u12'] = table('U12', u5_func)
 T['u6'] = table('U6', u6_func)
 T['u7'] = table('U7', u7_func)
 T['u8'] = table('U8', u8_func)

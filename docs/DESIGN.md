@@ -16,8 +16,10 @@ Rev 0.3 takes in an independent review (section *Review, Oct 17*).
  /CE ─────────────────────────────────────────► U4 ─► S_CEIN ─► U8 TPS3613 CEIN → CEOUT ─► /CE1 (U1, U2)
  /OE ─────────────────────────────────────────► U4 ─► S_nOE ───────────────────► /OE
  /LWR /UWR /OE ───────────────────────► U6 74LVC08 ─► /WE /BLE /BHE ─────────────► /WE /BLE /BHE
- CD0..CD15 ◄──────────────────────────► U5 74LVC16245 ◄──► SD0..SD15 ◄──────────► IO0..IO15
-                       (on while /CE and a strobe are low, U6 + U10; direction = /OE: low = read)
+ CD0..CD7  ◄──── A 5 V ───────────────► U5  74LVC4245A ◄──► SD0..SD7  ◄──────────► IO0..IO7
+ CD8..CD15 ◄──── A 5 V ───────────────► U12 74LVC4245A ◄──► SD8..SD15 ◄──────────► IO8..IO15
+                       (A port on +5V, B port on +3V3; on while /CE and a strobe are low, U6 + U10,
+                        R14 10k pull-up to +5V; direction = /OE: low = read)
  +5V ─► U9 TLV75533 ─► +3V3 ─► U8 VDD ─► VOUT = VSRAM ◄── VBAT (CR2450)
  +5V ─► R2/R3 ─► U8 SENSE (power fail below 4.3 V)
 ```
@@ -64,17 +66,17 @@ and I can't produce that file.
 
 ## Power and battery backup
 
-- U9 (TLV75533, 5 V → 3.3 V, needs ≥ 1 µF on IN and OUT; 2.2 µF fitted because of DC-bias derating) powers the buffers, U6, U10 and U8.
+- U9 (TLV75533, 5 V → 3.3 V, needs ≥ 1 µF on IN and OUT; 2.2 µF fitted because of DC-bias derating) powers U3, U4, the B side (VCCB) of U5/U12, U6, U10, U11 and U8. The A side (VCCA) of U5/U12 is on +5V.
 - U8 (TPS3613-01) feeds the SRAMs from VOUT: from VDD (3.3 V) while the console is on, from the CR2450 when it's off.
 - When +5 V drops below 4.3 V (SENSE divider R2/R3, threshold 1.15 V), U8 blocks the chip enable and pulls CEOUT, and so /CE1 of both chips, up to VOUT. A write already in progress is allowed to finish (up to 15 µs, datasheet).
-- In battery mode the buffers and U6 are unpowered. Their outputs go high-Z (Ioff), and the resistors hold every SRAM input the datasheet requires at a CMOS level: CE2 low (R6, R7), A20 and A21 low (R8, R9), /BLE, /BHE and /WE high (R10-R12, 47k: LVC Ioff is up to ±10 µA per pin, so measure the voltages and the battery current on the first board).
+- In battery mode the buffers and U6 are unpowered. Their outputs go high-Z (Ioff; U5/U12 have no Ioff figure, but with the SRAMs deselected nothing drives SD), and the resistors hold every SRAM input the datasheet requires at a CMOS level: CE2 low (R6, R7), A20 and A21 low (R8, R9), /BLE, /BHE and /WE high (R10-R12, 47k: LVC Ioff is up to ±10 µA per pin, so measure the voltages and the battery current on the first board).
 - Battery current, estimated: 2 × 8 µA typ (SRAM ISB2) + 0.5 µA (U8) ≈ 17 µA, so a CR2450 (~540 mAh, rev 0.5; a CR2032 gave ~1.5 years) lasts about 3.6 years. The datasheet maximum is 48 µA per chip, which would be about 7 months. Measure it on the first board.
 
 ## Bus behaviour
 
-- **Reads:** /CE low and /OE low. U5 turns on (U6 gate 4 + U10: /CE low and a strobe low), pointing B → A (SRAM → cart). U6 pulls /BLE and /BHE low, so both bytes are read.
-- **Writes:** /OE high, so U5 points A → B. /WE goes low when either /LWR or /UWR does, and only the strobed byte is enabled. Byte writes work.
-- **Not selected, or between strobes:** U5 is off and nothing drives the console bus. Rev 0.3: U5 used to stay on for the whole of /CE. At the end of a read it then turned towards the SRAM while the SRAM's outputs were still on (up to 20 ns, tHZOE), and both sides drove the data lines.
+- **Reads:** /CE low and /OE low. U5 and U12 turn on (U6 gate 4 + U10: /CE low and a strobe low), pointing B → A (SRAM → cart). The A ports drive the console bus at 5 V CMOS levels. U6 pulls /BLE and /BHE low, so both bytes are read.
+- **Writes:** /OE high, so U5 and U12 point A → B. The A ports take the console's data at TTL levels (VIH 2.0 V); the SRAMs get it at 3.3 V. /WE goes low when either /LWR or /UWR does, and only the strobed byte is enabled. Byte writes work.
+- **Not selected, or between strobes:** U5 and U12 are off and nothing drives the console bus. Rev 0.3: the transceiver used to stay on for the whole of /CE. At the end of a read it then turned towards the SRAM while the SRAM's outputs were still on (up to 20 ns, tHZOE), and both sides drove the data lines.
 - Every write needs /CE1 (from the cart's /CE) **and** /CAS2 (U11, rev 0.4), as on MD-32X-RAM-Cart-32Bit, the base design: /CE alone isn't enough through the 32X (see *Rev 0.4* below).
 
 ## Board layout
@@ -84,7 +86,7 @@ and I can't produce that file.
   with no balls on it. +3V3 is routed as tracks (0.3 mm), and the In2
   zone fills whatever the signals leave (press B in KiCad).
 - **Placement:** the address fingers are on the left half of the edge and the data fingers on the
-  right, so the address buffers U3/U4 sit on the left, and U5 with the BGAs on the right. Only the
+  right, so the address buffers U3/U4 sit on the left, and U5/U12 with the BGAs on the right. Only the
   SA bus crosses the board (mostly on the back, under the coin cell).
 - **U2 placement (rev 0.5):** U2 is on the back, centred under the coin cell, 23 mm from U1. Up to
   rev 0.4 it sat directly under U1 with a pin swap so stacked balls shared vias; JLCPCB can't X-ray
@@ -125,10 +127,11 @@ estimate, not a measurement.
 Checked and found right: every IC pin against its datasheet (CY62187 ball map ball for ball), the
 cart edge against v01 and an independent Mega Drive pinout, the address/page mapping, the byte-write
 logic, the TPS3613 switch-over and the standby pulls. Changed in rev 0.3: the mapper registers
-(even byte, edge-triggered), U5's enable (U10), 47k standby pull-ups, more decoupling (C24 on U7
-VDD2, C25 10 µF on VSRAM, 2.2 µF on the LDO). Still open, to check on the first board:
+(even byte, edge-triggered), the transceiver enable (U10), 47k standby pull-ups, more decoupling (C24 on U7
+VDD2, C25 10 µF on VSRAM, 2.2 µF on the LDO). The review's data-levels point (3.3 V on the console
+bus) is closed by rev 0.5: the console side is 5 V (reads at 5 V CMOS, writes taken at TTL levels),
+the SRAMs see only 3.3 V. Still open, to check on the first board:
 - **Power-on:** U8 holds /CE1 high for 60-140 ms after +5 V comes up. In CD mode the BIOS boots first, so that's harmless. Booting a plain Mega Drive straight from this cart may not work.
-- **Data levels:** U5 drives the console's data lines at 3.3 V. That's fine for the 68000 (TTL levels). It's unverified for the 32X / Sega CD bus inputs; a 74LVC4245A pair with a 5 V A side would remove the doubt.
 - **Read timing:** /BLE and /BHE come from /OE through U6, so a read takes 55 ns (tDBE) from /OE rather than 25 ns (tDOE). Fine for the 68000. Unverified for 32X SH2 cart reads.
 - **BGA footprint orientation:** Figure 10 shows the PIN 1 DOT top-left in the top view, with the columns 1-6 left to right and A1 = top-left. The footprint uses exactly that (tools/gen_bga_footprint.py). Check it once more against the part when ordering.
 
@@ -145,7 +148,7 @@ needed only /CE low and a strobe. Through the 32X, /CE can be low during an SH2 
 68000 writes elsewhere (VDP, work RAM), and that write's /LWR or /UWR also reaches the cart edge, so
 it would have written garbage into the SRAM. Rev 0.4 adds U11 (74LVC1G32): SRAM /WE =
 (/LWR AND /UWR) OR /CAS2, so a write needs /CAS2 low, as on MD-32X-RAM-Cart-32Bit. The qualified /WE also
-feeds U6 gate 4 (nACC), so a stray strobe can't turn U5 on. The GreenPAK (U7) is unchanged: its
+feeds U6 gate 4 (nACC), so a stray strobe can't turn the transceiver (U5) on. The GreenPAK (U7) is unchanged: its
 registers only listen at 0xA130xx (/TIME). Earlier notes here said the /CE gating made /CAS2
 unnecessary; that was wrong.
 
@@ -156,6 +159,26 @@ from the cart as built (some 74HCT08 and 138 pins unrouted, the 08's output shor
 its logic is taken from the user's description. Open, for the first board: whether the page
 registers can be written with the 32X adapter enabled (/TIME area writes reportedly don't pulse /LWR
 then), /CAS2 timing through the 32X, and the 32-bit diagnostic ROMs.
+
+## Rev 0.5, Oct 18: 5 V data bus
+
+Requirement: no 3.3 V reads or writes on the console bus, ever. The single SN74LVC16245A (U5,
+TSSOP-48, 3.3 V only, which drove the console data bus at 3.3 V) is replaced by two TI
+SN74LVC4245APWR 8-bit dual-supply transceivers, TSSOP-24: U5 = D0-D7 (CD0-7 ↔ SD0-7), U12 = D8-D15.
+- A port (console) on VCCA = +5V: TTL inputs (VIH 2.0 V, VIL 0.8 V), 5 V CMOS outputs (VOH ≥ 4.3 V
+  at -100 µA, ≥ 3.7 V at -24 mA, VCCA 4.5 V). B port (SRAM) on VCCB = +3V3. DIR and /OE are
+  referenced to VCCA with TTL thresholds, so the 3.3 V nXCVR from U10 is a valid high.
+- DIR = cart /OE and /OE = nXCVR (U10), as before. New R14 (10k, nXCVR to +5V): the datasheet asks
+  for /OE to ramp with VCCA, so the outputs stay off while +3V3 and U10 come up.
+- Decoupling: C13 (+5V, U5 VCCA), C14 (+3V3, U5 VCCB), C15 (+5V, U12 VCCA), C16 (+3V3, U12 VCCB).
+- Placement: U5 (139.6, 162.15) and U12 (139.6, 170.6) on top, in the old U5 spot; the caps and R14
+  on the back under them.
+- Result: the console bus only ever sees 5 V levels; the SRAMs only see 3.3 V. U3/U4, U6, U10 and
+  U11 only drive the SRAMs or the transceivers, never the console, so they're unchanged. U7 runs at
+  5 V and its pins on the console bus are inputs. In battery mode both supplies are off, the SRAMs
+  are deselected and nothing drives SD.
+- Delays (datasheet SCAS375I, VCCA 5 V, VCCB 2.7-3.6 V, 50 pF): tpd A → B ≤ 6.7 ns, B → A ≤ 6.1 ns;
+  /OE enable ≤ 9.0 ns (A) / 9.8 ns (B), disable ≤ 7.0 / 7.8 ns.
 
 ## Second review, Oct 17 (after routing)
 
