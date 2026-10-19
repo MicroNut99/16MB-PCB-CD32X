@@ -1272,8 +1272,9 @@ waits on a 4-clock minimum (about 520 ns at 7.67 MHz). The SH2 reading the base 
   off.
 - **CE2 crosstalk.** Look at CE2 with a scope during writes. A glitch high on the deselected chip's
   CE2 while /WE is low would write both chips. The second review estimated the risk as low.
-- **The GreenPAK project** has to be made in GreenPAK Designer from the logic in
-  [section 2](#why-each-line-goes-to-the-greenpak-u7).
+- **The GreenPAK project** is done (16 MB build, Oct 19): the logic of
+  [section 2](#why-each-line-goes-to-the-greenpak-u7), Rule Checker clean. The project file is
+  kept private, not in this repository. Program U7 and read it back before fitting it.
 - **The fab's hole-to-copper minimum** must be 0.25 mm or less.
 - **32-bit word and long reads and writes:** run the two diagnostic ROMs from MD-32X-RAM-Cart-32Bit
   (`32bit_Longs_only_Diag.zip`): they should pass on this board as they do on the base cart.
