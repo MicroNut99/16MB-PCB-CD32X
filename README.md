@@ -10,7 +10,7 @@ wired that way. Every pin table below is generated from `tools/design.py`, the s
 and board are generated from, so the tables match `16mb_cd32x.kicad_sch` and `16mb_cd32x.kicad_pcb`.
 Design history and review notes are in [`docs/DESIGN.md`](docs/DESIGN.md).
 
-> **Status:** rev 0.5 (U2 moved under the coin cell, apart from U1; rev 0.4: every write needs /CAS2, as on MD-32X-RAM-Cart-32Bit). Routing in progress. Not built, not tested.
+> **Status:** rev 0.5 (U2 under the coin cell, apart from U1; CR2450; no MD/CD switch; rev 0.4: every write needs /CAS2, as on MD-32X-RAM-Cart-32Bit). Fully routed (2460 track segments, 352 vias; connectivity and DRC clean in the repo's own checks; fill the zones in KiCad before plotting). Not built, not tested.
 > The diagrams are drawn by `tools/gen_hw_diagrams.py`, the pin tables by `tools/gen_hw_readme.py`.
 > Both take their data from `tools/design.py`. The pinouts follow the manufacturers' top views. Numbers marked *estimate* are
 > reasoned, not measured.
@@ -1260,7 +1260,7 @@ The board is regenerated unrouted by `gen_pcb.py`. The routing comes from one Fr
 to get exactly this board back, regenerate and import that SES:
 
 ```
-python3 tools/gen_pcb.py && python3 tools/autoroute.py --import hardware/routing/16mb_cd32x_rev04.ses
+python3 tools/gen_pcb.py && python3 tools/autoroute.py --import hardware/routing/16mb_cd32x_rev05.ses
 python3 tools/check_routing.py && python3 tools/check_drc.py
 ```
 
