@@ -230,6 +230,9 @@ Fixed before the last routing run:
 - **Decoupling paths.** Every +3V3 cap pad gets its own fixed via (C10 was 21.5 mm from U4 pin 42 by
   copper). C1/C2 moved under U1 on the back with straight links to U1's VSRAM vias, and their GND
   pads to U1's GND vias (U1's caps were 11-18 mm away by copper). U2's C3/C4 links stay.
+- **C1/C2 are 0402** (after routing): under U1 they sit between U1's GND via stubs and its fan-out
+  vias, and an 0603 pad was 0.025 mm from the SA14 / SA6 vias. As 0402 parts at the same spots, with
+  the GND pad running out in an L to U1's GND via, everything clears. 100 nF 0402 X7R is a JLC basic part.
 - **C29,** 4.7 µF on +5V beside U5/U12: the only other +5V bulk is at the regulator.
 - **Copper to drill** 0.254 mm (JLCPCB's figure): signal clearance 0.105 mm.
 - Datasheet: SN74LVC4245A is at revision K (May 2026): Ioff ±2 µA, VCC isolation, glitch-free power

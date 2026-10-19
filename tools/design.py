@@ -302,6 +302,10 @@ CAPS = [  # ref, value, net, why
 for ref, val, net, why in CAPS:
     PARTS[ref] = ('C', val, {'1': net, '2': 'GND'})
 
+# parts whose footprint differs from their symbol's default. C1 and C2 sit on the back right under U1,
+# between its GND via stubs and its fan-out vias, where an 0603 pad leaves no clearance (rev 0.5 DRC)
+FP_OVERRIDE = {'C1': 'Capacitor_SMD:C_0402_1005Metric', 'C2': 'Capacitor_SMD:C_0402_1005Metric'}
+
 # nets with no output-type driver in the schematic, marked with a PWR_FLAG for the ERC
 PWR_FLAGS = ['VBAT']
 

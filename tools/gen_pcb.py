@@ -185,7 +185,7 @@ PCB_PLACE = {
     # be X-rayed); decoupling and pulls under the parts they belong to
     'U2': (105.5, 163.25, 0, 'B'),
 }
-SMALL_B = {  # 0603 parts on the back: ref -> (x, y, rot)
+SMALL_B = {  # 0603 parts on the back (C1/C2 0402, see design.FP_OVERRIDE): ref -> (x, y, rot)
     # SRAM decoupling just outside the BGA escape fans (tools/autoroute.py bga_escape_paths)
     'C1': (127.1, 167.4, 270), 'C2': (130.1, 162.6, 90), 'C3': (111.0, 165.0, 90), 'C4': (100.0, 161.5, 90),   # C1/C2 U1 (rev 0.5 review: under U1, next to its VSRAM vias), C3/C4 U2 (as design.py)
     'C5': (66.0, 160.5, 0), 'C6': (72.4, 160.5, 0), 'C7': (66.0, 171.5, 0), 'C8': (72.4, 171.5, 0),
@@ -209,6 +209,7 @@ FP_FILES = {
     'Package_TO_SOT_SMD:SOT-23-5': 'Package_TO_SOT_SMD.pretty/SOT-23-5',
     'Resistor_SMD:R_0603_1608Metric': 'Resistor_SMD.pretty/R_0603_1608Metric',
     'Capacitor_SMD:C_0603_1608Metric': 'Capacitor_SMD.pretty/C_0603_1608Metric',
+    'Capacitor_SMD:C_0402_1005Metric': 'Capacitor_SMD.pretty/C_0402_1005Metric',
     'Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical': 'Connector_PinHeader_2.54mm.pretty/PinHeader_1x04_P2.54mm_Vertical',
 }
 
@@ -328,7 +329,7 @@ def main():
             con = re.sub(r'\(pad "[^"]*" smd[\s\S]*?\(uuid "[^"]*"\)\s*\)', fixpad, con)
             out_fp.append(con)
             continue
-        fpid = D.SYMBOLS[sname][1]
+        fpid = D.FP_OVERRIDE.get(ref, D.SYMBOLS[sname][1])
         if ref in PCB_PLACE:
             X, Y, rot, side = PCB_PLACE[ref]
         elif ref in SMALL_B:

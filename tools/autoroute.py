@@ -508,15 +508,14 @@ def u2_decoupling(C, stubs, vias):
     # U1 (rev 0.5 review): C1 and C2 sit on the back right under U1, VSRAM pad facing U1's west and
     # east VSRAM vias (U1 centre -/+ 1.5 mm): a straight 0.3 mm B.Cu link each
     X1, Y1 = C['U1']['X'], C['U1']['Y']
-    # and the GND pad (on the far side) dog-legs out to U1's GND via beside it (U1 centre -/+ 2.4 mm):
+    # and the GND pad (on the far side) runs out in an L to U1's GND via beside it (U1 centre -/+ 2.4 mm):
     # there's no room for a via of its own under the BGA
     for ref, tx, gx in (('C1', X1 - 1.5, X1 - 2.4), ('C2', X1 + 1.5, X1 + 2.4)):
         if ref in C:
             p = [q for q in C[ref]['pads'] if q['net'] == 'VSRAM'][0]
             g = [q for q in C[ref]['pads'] if q['net'] == 'GND'][0]
             stubs.append(('VSRAM', 'B.Cu', (p['x'], p['y']), (tx, Y1), 0.3))
-            k = (gx - g['x'], 0.875 if g['y'] > Y1 else -0.875)
-            mid = (gx, g['y'] - abs(k[0]) * (1 if g['y'] > Y1 else -1))
+            mid = (gx, g['y'])   # straight out sideways, then along to the via: a 45 degree leg would clip the 0402 VSRAM pad
             stubs.append(('GND', 'B.Cu', (g['x'], g['y']), mid, 0.3))
             stubs.append(('GND', 'B.Cu', mid, (gx, Y1), 0.3))
     X, Y = C['U2']['X'], C['U2']['Y']

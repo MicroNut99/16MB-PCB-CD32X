@@ -1,7 +1,7 @@
 Reference,Value,Footprint,Description,Rating / part
 BT1,CR2450,16MB_CD32X:BT_CR2450_Tabbed,"CR2450 with solder tabs, insulated, soldered by hand (as the Sega CD Backup RAM cart)","CR2450 with solder tabs, fit by hand after assembly"
-C1,100n,Capacitor_SMD:C_0603_1608Metric,capacitor,16 V X7R 0603 (VSRAM)
-C2,100n,Capacitor_SMD:C_0603_1608Metric,capacitor,16 V X7R 0603 (VSRAM)
+C1,100n,Capacitor_SMD:C_0402_1005Metric,capacitor,16 V X7R 0402 (VSRAM)
+C2,100n,Capacitor_SMD:C_0402_1005Metric,capacitor,16 V X7R 0402 (VSRAM)
 C3,100n,Capacitor_SMD:C_0603_1608Metric,capacitor,16 V X7R 0603 (VSRAM)
 C4,100n,Capacitor_SMD:C_0603_1608Metric,capacitor,16 V X7R 0603 (VSRAM)
 C5,100n,Capacitor_SMD:C_0603_1608Metric,capacitor,16 V X7R 0603 (+3V3)

@@ -236,9 +236,9 @@ class Sheet:
 def place_part(sh, ref, sym, value, conn, X, Y, skip=()):
     is_two = isinstance(sym, TwoPin)
     if is_two:
-        sh.symbol(f'{LIB}:{sym.name}', ref, value, sym.fp, X, Y, list(sym.pos), ref_xy=(X + 2.0, Y - 0.6), val_xy=(X + 2.0, Y + 1.9))
+        sh.symbol(f'{LIB}:{sym.name}', ref, value, D.FP_OVERRIDE.get(ref, sym.fp), X, Y, list(sym.pos), ref_xy=(X + 2.0, Y - 0.6), val_xy=(X + 2.0, Y + 1.9))
     else:
-        sh.symbol(f'{LIB}:{sym.name}', ref, value, sym.fp, X, Y, list(sym.pos),
+        sh.symbol(f'{LIB}:{sym.name}', ref, value, D.FP_OVERRIDE.get(ref, sym.fp), X, Y, list(sym.pos),
                   ref_xy=(X - sym.w / 2, Y - sym.top - 1.27), val_xy=(X, Y - sym.bottom - 1.27),
                   ref_just='left bottom', val_just='bottom')
     # power pins on the top / bottom edge: bus them with a wire, one power symbol at the end
@@ -358,7 +358,7 @@ def main():
         for ref in sorted(parts, key=natkey):
             sname, value, _ = parts[ref]
             s = syms[sname]
-            w.writerow([ref, value or s.value, s.fp, s.descr, bom_rating(ref, value or s.value, caps.get(ref))])
+            w.writerow([ref, value or s.value, D.FP_OVERRIDE.get(ref, s.fp), s.descr, bom_rating(ref, value or s.value, caps.get(ref))])
     print(f'{len(parts)} parts, {len(nets)} nets')
 
 def bom_rating(ref, value, net):
@@ -367,7 +367,7 @@ def bom_rating(ref, value, net):
     resistors, the exact part for the rest"""
     if ref.startswith('C'):
         v = {'10u': '10 V X5R', '4.7u': '16 V X5R', '2.2u': '16 V X5R', '1u': '16 V X7R'}.get(value, '16 V X7R')
-        return f'{v} 0603 ({net})'
+        return f'{v} {"0402" if "0402" in D.FP_OVERRIDE.get(ref, "") else "0603"} ({net})'
     if ref.startswith('R'):
         return '1 % 0603 0.1 W'
     return {'BT1': 'CR2450 with solder tabs, fit by hand after assembly', 'J2': '1x4 2.54 mm pin header, fit by hand',
