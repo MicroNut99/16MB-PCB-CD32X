@@ -1116,9 +1116,11 @@ Short version; the full details are in [`docs/DESIGN.md`](docs/DESIGN.md) under 
 2. Run KiCad's DRC and save.
 3. Plot the Gerbers and drill files with "Use auxiliary axis as origin" (already set in the board
    file). The aux origin is the board's lower-left corner, the same origin as
-   `hardware/16mb_cd32x-pos.csv`.
-4. Assembly files: `BOM.csv` (the last column gives the voltage and dielectric for the capacitors)
-   and `hardware/16mb_cd32x-pos.csv`. LCSC part numbers aren't filled in; pick them at order time.
+   `hardware/jlc/16mb_cd32x-cpl.csv`.
+4. Assembly files: upload `hardware/jlc/16mb_cd32x-bom.csv` and `hardware/jlc/16mb_cd32x-cpl.csv`
+   (JLC's own templates; JLC rejected KiCad's .pos export). LCSC numbers are filled in where
+   confirmed. Blank: U1/U2 (CY62187, not at LCSC: global sourcing or supply them), U8 (TPS3613) and
+   R3 (120k): pick them in JLC's parts-selection page. `BOM.csv` gives voltage and dielectric per cap.
    J2 isn't in the placement file: it's a through-hole header, fitted by hand if wanted.
 5. In the fab's placement preview, check the rotation of U2 (bottom BGA: ball A1 must sit on the
    A1 mark of the footprint), U8 (MSOP-10), U9/U10/U11 (SOT-23-5), U3-U7 and U12 (TSSOP). KiCad
@@ -1318,7 +1320,7 @@ edge and outline.
 | `docs/DESIGN.md` | how it works: memory map, mapper registers, GreenPAK logic, battery backup, open items |
 | `docs/NETLIST.md` | every net and its pins, for checking against the datasheets |
 | `BOM.csv` | parts list |
-| `hardware/16mb_cd32x-pos.csv` | pick-and-place, written by `tools/gen_pos.py` (JLCPCB CPL style: designator, X/Y from the board's lower-left corner, rotation, side). Check the rotations in the fab's preview |
+| `hardware/jlc/` | JLCPCB BOM and CPL (pick-and-place) in JLC's templates, written by `tools/gen_pos.py`. Check U2's rotation in JLC's placement preview |
 | `tools/design.py` | **the circuit as data**; the schematic is generated from it |
 | `tools/gen_schematic.py`, `tools/gen_bga_footprint.py`, `tools/gen_battery_footprint.py` | generators |
 | `tools/check_schematic.py` | reads the schematic back and checks it against `design.py` |

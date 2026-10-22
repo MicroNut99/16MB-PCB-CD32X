@@ -788,9 +788,11 @@ Short version; the full details are in [`docs/DESIGN.md`](../docs/DESIGN.md) und
 2. Run KiCad's DRC and save.
 3. Plot the Gerbers and drill files with "Use auxiliary axis as origin" (already set in the board
    file). The aux origin is the board's lower-left corner, the same origin as
-   `hardware/16mb_cd32x-pos.csv`.
-4. Assembly files: `BOM.csv` (the last column gives the voltage and dielectric for the capacitors)
-   and `hardware/16mb_cd32x-pos.csv`. LCSC part numbers aren't filled in; pick them at order time.
+   `hardware/jlc/16mb_cd32x-cpl.csv`.
+4. Assembly files: upload `hardware/jlc/16mb_cd32x-bom.csv` and `hardware/jlc/16mb_cd32x-cpl.csv`
+   (JLC's own templates; JLC rejected KiCad's .pos export). LCSC numbers are filled in where
+   confirmed. Blank: U1/U2 (CY62187, not at LCSC: global sourcing or supply them), U8 (TPS3613) and
+   R3 (120k): pick them in JLC's parts-selection page. `BOM.csv` gives voltage and dielectric per cap.
    J2 isn't in the placement file: it's a through-hole header, fitted by hand if wanted.
 5. In the fab's placement preview, check the rotation of U2 (bottom BGA: ball A1 must sit on the
    A1 mark of the footprint), U8 (MSOP-10), U9/U10/U11 (SOT-23-5), U3-U7 and U12 (TSSOP). KiCad
