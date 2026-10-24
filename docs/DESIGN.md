@@ -252,6 +252,11 @@ Left as they are (notes for the fab order and the first board):
 - **Parallel runs** to watch on the first board: S_nBHE beside SA3 (63 mm, In2), S_CE2_1 beside
   S_nOE (21 mm), nCAS2 beside CD0 (22 mm).
 - **BT1's tabs** have tracks 0.11-0.16 mm away under the mask, so solder the tabs neatly.
+
+**Mounting holes (DRL1/DRL2):** 6.75 mm, 70.0 mm apart, centred on the fingers, 35.5 mm above the
+finger edge. That's the Genesis / Mega Drive pattern, the same as smdCart's 1 MB board. Checked
+against a regular Genesis cart: fits almost perfectly, so they stay. A 32X game shell seems to use a
+wider hole pattern (not measured), so this board is meant for a Genesis / Mega Drive shell.
 - **C29,** 4.7 µF on +5V beside U5/U12: the only other +5V bulk is at the regulator.
 - **Copper to drill** 0.254 mm (JLCPCB's figure): signal clearance 0.105 mm.
 - Datasheet: SN74LVC4245A is at revision K (May 2026): Ioff ±2 µA, VCC isolation, glitch-free power
