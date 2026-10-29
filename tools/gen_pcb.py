@@ -333,6 +333,9 @@ def main():
                 pad = m.group(0)
                 num = re.match(r'\(pad "([^"]*)"', pad).group(1)
                 pad = re.sub(r'\s*\(net \d+ "[^"]*"\)', '', pad)
+                # gold fingers get no solder paste: v01's pads carried the paste layers (hand-built),
+                # and JLC cuts the stencil from them (final review)
+                pad = pad.replace('"F.Mask" "F.Paste"', '"F.Mask"').replace('"B.Mask" "B.Paste"', '"B.Mask"')
                 net = conn.get(num)
                 if net:
                     pad = pad.replace('(pintype', f'(net {NETNUM[net]} {q(net)})\n\t\t\t(pintype', 1)

@@ -253,6 +253,18 @@ Left as they are (notes for the fab order and the first board):
   S_nOE (21 mm), nCAS2 beside CD0 (22 mm).
 - **BT1's tabs** have tracks 0.11-0.16 mm away under the mask, so solder the tabs neatly.
 
+**Pre-order look-over (Fable, Oct 29):** circuit re-read end to end against the netlist (edge map,
+U3/U4 buffers, U5/U12 transceivers and their enable, U6/U11 write logic, U7 pins, U8 CE gating and
+switchover order, U9, pulls and decoupling): consistent, nothing to change. One defect found in the
+board file: J1's 64 finger pads still carried F.Paste / B.Paste from v01 (hand-built, no stencil).
+JLC cuts the stencil from the paste layers, so the fingers would have been printed with solder.
+`gen_pcb.py` now strips the paste layers from J1; nothing else moved, so the routing, CPL and BOM are
+unchanged. Fingers end 0.51 mm from the edge: enough for a 45 degree bevel, borderline for 30 degree
+(JLC trims the fingers themselves if their margin is short). The finger window is mask-open (1 mm
+margin). First-board measurement to add: battery current with the console off. The datasheet's
+CMOS-standby figure assumes every SRAM input at a CMOS level; SA0-SA19 and SD0-SD15 float there
+(U3/U5/U12 unpowered, Ioff), relying on CE1-high powering the input buffers down.
+
 **Mounting holes (DRL1/DRL2):** 6.75 mm, 70.0 mm apart, centred on the fingers, 35.5 mm above the
 finger edge. That's the Genesis / Mega Drive pattern, the same as smdCart's 1 MB board. Checked
 against a regular Genesis cart: fits almost perfectly, so they stay. A 32X game shell seems to use a
