@@ -1,8 +1,15 @@
+# KiCad session files
 *-backups/
 *.kicad_prl
-fp-info-cache
-__pycache__/
 *.lck
-logs/
+__pycache__/
+fp-info-cache
+hardware/*-backups/
 hardware/*.dsn
+hardware/*.kicad_prl
 hardware/*.ses
+hardware/fp-info-cache
+hardware/gerber/
+hardware/gerbers.zip
+hardware/~*.lck
+logs/

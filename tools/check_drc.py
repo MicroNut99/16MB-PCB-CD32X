@@ -8,13 +8,15 @@ The In1.Cu GND plane and the In2.Cu +3V3 zone are left out: KiCad cuts them arou
 they're filled. Run KiCad's own DRC as well once the zones are filled.
 
   python3 tools/check_drc.py"""
-import os, re, sys, math, json
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import pcbtext, re, sys, math, json
 from collections import defaultdict
 sys.path.insert(0, os.path.dirname(__file__))
 from autoroute import read_board, blocks, seg_dist, OUTLINE   # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
-s = open(os.path.join(ROOT, 'hardware', '16mb_cd32x.kicad_pcb')).read()
+s = pcbtext.read(os.path.join(ROOT, 'hardware', '16mb_cd32x.kicad_pcb'))
 pro = json.load(open(os.path.join(ROOT, 'hardware', '16mb_cd32x.kicad_pro')))
 cls = {c['name']: c for c in pro['net_settings']['classes']}
 pat = {p['pattern']: p['netclass'] for p in pro['net_settings']['netclass_patterns']}

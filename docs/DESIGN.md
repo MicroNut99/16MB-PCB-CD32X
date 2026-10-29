@@ -265,6 +265,13 @@ margin). First-board measurement to add: battery current with the console off. T
 CMOS-standby figure assumes every SRAM input at a CMOS level; SA0-SA19 and SD0-SD15 float there
 (U3/U5/U12 unpowered, Ioff), relying on CE1-high powering the input buffers down.
 
+**The board file is now KiCad's (Oct 29).** `hardware/16mb_cd32x.kicad_pcb` is the copy saved from
+KiCad 9: zones filled, and the tracks that ran along the top of the finger strip (y 178.3) nudged
+up by hand, out of the fingers' 1 mm solder-mask window (KiCad DRC), 2698 segments. The paste
+layers are stripped from J1 there too. Re-running `gen_pcb.py` + `autoroute.py --import` would
+rebuild the generated board (2662 segments, no fills) and drop those hand edits, so don't, unless
+the layout changes for real; then redo them. The checkers read either format (tools/pcbtext.py).
+
 **Mounting holes (DRL1/DRL2):** 6.75 mm, 70.0 mm apart, centred on the fingers, 35.5 mm above the
 finger edge. That's the Genesis / Mega Drive pattern, the same as smdCart's 1 MB board. Checked
 against a regular Genesis cart: fits almost perfectly, so they stay. A 32X game shell seems to use a

@@ -3,12 +3,14 @@
 GND) the inner plane? Also flags loose track ends, vias that join nothing, and copper in the\nfinger strip. Prints the nets that are still split, like KiCad's 'unrouted' count.
 
   python3 tools/check_routing.py"""
-import os, re, sys, math
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import pcbtext, re, sys, math
 sys.path.insert(0, os.path.dirname(__file__))
 from autoroute import read_board, PLANES  # noqa: E402  (autoroute only runs main() as a script)
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
-s = open(os.path.join(ROOT, 'hardware', '16mb_cd32x.kicad_pcb')).read()
+s = pcbtext.read(os.path.join(ROOT, 'hardware', '16mb_cd32x.kicad_pcb'))
 comps = read_board(s)
 names = {m.group(1): m.group(2) for m in re.finditer(r'^\t\(net (\d+) "([^"]*)"\)', s, re.M)}
 segs = [(names[m.group(7)], m.group(6), float(m.group(1)), float(m.group(2)), float(m.group(3)), float(m.group(4)), float(m.group(5)))

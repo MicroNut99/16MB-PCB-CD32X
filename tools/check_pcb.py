@@ -4,12 +4,14 @@ footprint inside the outline, clear of the mounting holes and the edge-connector
 courtyards overlapping on the same side. With --png FILE also draws the top and bottom placement.
 
   python3 tools/check_pcb.py [--png placement.png]"""
-import os, re, sys, math
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import pcbtext, re, sys, math
 sys.path.insert(0, os.path.dirname(__file__))
 import design as D
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
-s = open(os.path.join(ROOT, 'hardware', '16mb_cd32x.kicad_pcb')).read()
+s = pcbtext.read(os.path.join(ROOT, 'hardware', '16mb_cd32x.kicad_pcb'))
 
 def blocks(text, tag):
     out, i = [], 0
